@@ -63,6 +63,8 @@ _What's actively being worked on right now. Keep this short (1–3 items)._
 | ✅ | Date events: `TimeMode` receives month/day; `FrameTable` ORs in event overlays | 2026-12-13. Checked with a temporary event: bits match the old hand-written `am.rs` constants |
 | ⬜ | Real dates for `am` events | Commented out in `layouts/am.toml` until the dates are known |
 | ⬜ | Way to set the date (button combo? set on flash?) | Issue #7 |
+| ✅ | Night dimming moved to 9 PM – 4:59 AM (was 10 PM – 5:59 AM), the same hours as the default face's "AT NIGHT" | 2026-12-13, `config/mod.rs` |
+| ⬜ | Runtime settings: brightness and night hours adjustable on the clock | Plan: (1) group the `config/mod.rs` constants into a `Settings` struct with `Settings::DEFAULT` as the factory defaults; (2) keep the active settings in RTIC shared state and have the render loop read them; (3) save to a reserved flash page (the STM32F303 has no EEPROM, the DS3231 has no general-purpose memory; about 10,000 writes is plenty); (4) settings menu with the two buttons. Choose one convention for hour ranges a user edits: dimming's end hour is exclusive, layout periods' is inclusive |
 | ⬜ | Bring `am` layout back in sync with #6 changes | Deferred until `DefaultMode` is done. `default.rs` was updated in #6 and `am.rs` was not; `mode-am` doesn't compile (issue #3) |
 | ⬜ | Replace `.unwrap()` on SPI/I2C writes with error handling / recovery | `clock.rs` — a bus glitch currently panics |
 | ⬜ | Standalone panic handler (e.g. `panic-halt` / reset) for builds without a debugger | `panic-semihosting` faults when no debugger is attached |
@@ -156,6 +158,8 @@ _Notable design decisions so the reasoning isn't lost._
 | 2026-12-13 | Time of day follows the actual hour, not the shown hour | 4:40 → "TWENTY TO FIVE AT NIGHT" |
 | 2026-12-13 | Time-of-day ranges: morning 5–11, afternoon 12–16, evening 17–20, night 21–4 | Everyday usage; previously 7–11 / 12–15 / 16–20 / 21–6, so 6 AM said "AT NIGHT" and 4 PM said "IN THE EVENING" |
 | 2026-12-13 | Special configurations are layout files with `extends` + `[[event]]` (date → extra words, lit all day) | Still plain data, so it fits the format; the face can't drift between base and special layouts |
+| 2026-12-13 | Dimming settings stay in firmware (`config/mod.rs`), not in layout files | Brightness depends on hardware and the room, not on the face. Once settings are adjustable on the clock, these are only factory defaults, and the `Settings` struct is where they're defined |
+| 2026-12-13 | Default night dimming 21:00–4:59, matching "AT NIGHT" | Owner decision. They're still separate settings, so dimming can change later without changing the wording |
 | 2026-12-13 | Event words may not share letters with time words | Otherwise the sentence is garbled; the build reports the clash so you can move a word |
 
 ---
