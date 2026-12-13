@@ -17,8 +17,8 @@ Feature list and open feature decisions: [`FEATURES.md`](FEATURES.md).
 
 _What's actively being worked on right now. Keep this short (1–3 items)._
 
-- 🚧 **`DefaultMode`** (`firmware/src/config/default.rs`): finish and polish the primary layout first. `am` waits until this is done.
-- 🚧 **Layout pipeline:** words, time rules and date events all live in `layouts/*.toml`; every build writes a readable report of each layout ✅. Next: real dates for `am`'s events; a way to set the date (issue #7); `layoutgen` for SVG.
+- 🚧 **r1 schematic changes:** owner works through `schematics/r1-change-list.md` in KiCad, one group at a time; Claude re-checks the netlist after each group. Fixes Issues #8, #9, #12–#17.
+- 🚧 **Face LEDs:** owner to check stock and price for the Lumileds LUXEON 2835 Commercial 4000 K 80 CRI (fallback: Cree JB2835).
 
 ---
 
