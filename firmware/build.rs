@@ -1,12 +1,13 @@
-//! Generates LED bitmask constants from the layout files in `../layouts/`.
+//! Generates the clock face from the layout files in `../layouts/`.
 //!
-//! Each `layouts/<name>.toml` becomes `$OUT_DIR/layout_<name>.rs`, containing one
-//! `pub const WORD: crate::times::Phrase` per word and, if the file has a `[time]`
-//! section, a `pub static TABLE: crate::times::FrameTable<N>`. A display mode pulls it in
-//! with `include!(concat!(env!("OUT_DIR"), "/layout_<name>.rs"))`.
+//! `WORDCLOCK_LAYOUT` (default `default`, set in `.cargo/config.toml`) names the layout
+//! to build into the firmware: `layouts/<name>.toml` becomes `$OUT_DIR/layout.rs`,
+//! containing one `pub const WORD: crate::times::Phrase` per word and, if the file has a
+//! `[time]` section, `pub static TABLE: crate::times::FrameTable<N>` (see `src/layout.rs`).
 //!
-//! It also writes a readable report of every time each layout can show (from midnight),
-//! its events, and which letters are used, next to the firmware binary:
+//! Every layout is checked on every build, even the ones not selected, so a broken
+//! layout is caught early. Each also gets a readable report of every time it can show
+//! (from midnight), its events, and which letters it uses, next to the firmware binary:
 //! `target/<triple>/<profile>/layouts/<name>.txt`.
 
 use std::{env, fs, path::PathBuf};
@@ -20,22 +21,26 @@ fn main() {
     let report_dir = out_dir.ancestors().nth(3).unwrap().join("layouts");
     fs::create_dir_all(&report_dir).unwrap();
 
+    println!("cargo:rerun-if-env-changed=WORDCLOCK_LAYOUT");
     println!("cargo:rerun-if-changed={}", layouts_dir.display());
+    let selected = env::var("WORDCLOCK_LAYOUT").unwrap_or_else(|_| "default".into());
 
-    let mut entries: Vec<_> = fs::read_dir(&layouts_dir)
+    let mut paths: Vec<_> = fs::read_dir(&layouts_dir)
         .unwrap_or_else(|e| panic!("reading {}: {e}", layouts_dir.display()))
         .map(|e| e.unwrap().path())
         .filter(|p| p.extension().is_some_and(|x| x == "toml"))
         .collect();
-    entries.sort();
+    paths.sort();
 
-    for path in entries {
+    let mut names = Vec::new();
+    let mut selected_rust = None;
+    for path in paths {
         println!("cargo:rerun-if-changed={}", path.display());
         let layout = Layout::load(&path).unwrap_or_else(|e| {
             panic!("\n\nlayout error in {}:\n{e}\n\n", path.display());
         });
 
-        let stem = path.file_stem().unwrap().to_str().unwrap();
+        let stem = path.file_stem().unwrap().to_str().unwrap().to_string();
         if layout.name != stem {
             panic!(
                 "{}: `name = \"{}\"` must match the file name `{stem}`",
@@ -44,8 +49,21 @@ fn main() {
             );
         }
 
-        let out = out_dir.join(format!("layout_{stem}.rs"));
-        fs::write(&out, layout.to_rust("crate::times")).unwrap();
         fs::write(report_dir.join(format!("{stem}.txt")), layout.report()).unwrap();
+        if stem == selected {
+            if layout.time.is_none() {
+                panic!("\n\nWORDCLOCK_LAYOUT={}: layouts/{}.toml has no [time] section\n\n", selected, stem);
+            }
+            selected_rust = Some(layout.to_rust("crate::times"));
+        }
+        names.push(stem);
     }
+
+    let rust = selected_rust.unwrap_or_else(|| {
+        panic!(
+            "\n\nWORDCLOCK_LAYOUT={selected}: no layouts/{selected}.toml. Available: {}\n\n",
+            names.join(", ")
+        )
+    });
+    fs::write(out_dir.join("layout.rs"), rust).unwrap();
 }

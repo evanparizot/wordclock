@@ -19,7 +19,8 @@ cargo build
 
 cargo build --release
 
-cargo build --release --features "mode-default"
+# Build a different layout (any layouts/<name>.toml; default is "default")
+WORDCLOCK_LAYOUT=am cargo build --release
 ```
 
 ## Start OpenOCD

@@ -3,36 +3,16 @@
 
 // This needs to exist otherwise an error will be thrown
 use panic_semihosting as _;
-extern crate alloc;
 
 mod clock;
 mod config;
-mod modes;
+mod layout;
 mod setup;
 mod times;
 
 use rtic_monotonics::systick::prelude::*;
 
 systick_monotonic!(Mono, 1000);
-
-use crate::times::TimeMode;
-use alloc::boxed::Box;
-use modes::{make_by_name, REGISTRY};
-
-#[cfg(not(any(feature = "mode-default", feature = "mode-am")))]
-compile_error!("Enable at least one `mode-*` feature.");
-
-const BUILD_MODE: Option<&'static str> = option_env!("WORDCLOCK_MODE");
-
-fn make_mode() -> Box<dyn TimeMode + Send> {
-    if let Some(sel) = BUILD_MODE {
-        if let Some(m) = make_by_name(sel) {
-            return m;
-        }
-    }
-
-    (REGISTRY[0].make)()
-}
 
 #[rtic::app(device = hal::pac, peripherals = true, dispatchers = [EXTI1])]
 mod app {
@@ -81,11 +61,7 @@ mod app {
     fn init(ctx: init::Context) -> (Shared, Local) {
         hprintln!("Initializing!");
 
-        crate::setup::init_allocator();
-
-        let mode = crate::make_mode();
-
-        let (clock, hour_button, minute_button) = crate::setup::init(ctx.core, ctx.device, mode);
+        let (clock, hour_button, minute_button) = crate::setup::init(ctx.core, ctx.device);
 
         let _ = render_tick::spawn();
 

@@ -1,23 +1,4 @@
-extern crate alloc;
-
-use alloc_cortex_m::CortexMHeap;
-
-#[global_allocator]
-static ALLOCATOR: CortexMHeap = CortexMHeap::empty();
-
-const HEAP_SIZE: usize = 8 * 1024;
-
-#[link_section = ".uninit"]
-static mut HEAP: [u8; HEAP_SIZE] = [0; HEAP_SIZE];
-
-pub fn init_allocator() {
-    unsafe { ALLOCATOR.init(HEAP.as_ptr() as usize, HEAP_SIZE) };
-}
-
-// ------------------------------------------------------------------------------
-
-use crate::{clock::Clock, times::TimeMode, Mono, Monotonic};
-use alloc::boxed::Box;
+use crate::{clock::Clock, Mono, Monotonic};
 
 use ds323x::Ds323x;
 use hal::gpio::Gpiob;
@@ -33,7 +14,6 @@ use max7219::MAX7219;
 pub fn init(
     cp: cortex_m::Peripherals,
     dp: hal::pac::Peripherals,
-    mode: Box<dyn TimeMode + Send>,
 ) -> (Clock, Pin<Gpioa, U<0>, Input>, Pin<Gpiob, U<3>, Input>) {
     Mono::start(cp.SYST, 64_000_000);
 
@@ -173,7 +153,6 @@ pub fn init(
             display,
             clock,
             // delay,
-            mode,
             last_frame: [[0; 8]; 4],
         },
         hour_button,

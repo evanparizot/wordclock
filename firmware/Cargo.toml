@@ -20,17 +20,11 @@ name = "wordclock"
 test = false
 bench = false
 
-[features]
-default = ["mode-default"]
-mode-default = []
-mode-am = []
-
 [build-dependencies]
 wordclock-layout = { path = "../tools/layout" }
 
 [dependencies]
 volatile = "0.4.3"
-alloc-cortex-m = "0.4.4"
 cortex-m = "0.7.7"
 cortex-m-rt = "0.7.3"
 fugit = "0.3.7"

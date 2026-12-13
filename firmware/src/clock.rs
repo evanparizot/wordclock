@@ -1,5 +1,3 @@
-extern crate alloc;
-use alloc::boxed::Box;
 use cortex_m::prelude::_embedded_hal_blocking_delay_DelayMs;
 use ds323x::{ic::DS3231, interface::I2cInterface, DateTimeAccess, Datelike, Ds323x, Timelike, Rtcc};
 use ds323x::Hours::H24;
@@ -10,8 +8,6 @@ use hal::{
     spi::Spi, delay::Delay,
 };
 use max7219::{connectors::SpiConnectorSW, MAX7219};
-
-use crate::times::TimeMode;
 
 pub struct Clock {
     pub(crate) display: MAX7219<
@@ -39,7 +35,6 @@ pub struct Clock {
         >,
         DS3231,
     >,
-    pub(crate) mode: Box<dyn TimeMode + Send>,
     pub(crate) last_frame: [[u8; 8]; 4],
 }
 
@@ -47,7 +42,7 @@ impl Clock {
     pub fn update_display_time(&mut self) {
         // Date is needed for layout events (birthdays etc.), not just the time.
         let now = self.clock.datetime().unwrap();
-        let to_write = self.mode.get_time_arrays(now.month(), now.day(), now.hour(), now.minute());
+        let to_write = crate::layout::TABLE.frame(now.month(), now.day(), now.hour(), now.minute());
 
         self.last_frame = to_write;
 

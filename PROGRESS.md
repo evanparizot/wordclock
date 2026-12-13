@@ -54,18 +54,18 @@ _What's actively being worked on right now. Keep this short (1–3 items)._
 | ✅ | Render loop: re-render only on minute change | #6 |
 | ✅ | Heartbeat pixel blink | #6 |
 | ✅ | Day/night auto-dimming (`config/mod.rs` constants) | #6 |
-| ✅ | Mode registry + `WORDCLOCK_MODE` compile-time selection (`modes.rs`) | #6 |
+| ✅ | ~~Mode registry + `WORDCLOCK_MODE` compile-time selection (`modes.rs`)~~ | #6. Replaced 2026-12-13 by `WORDCLOCK_LAYOUT` |
 | ✅ | Sub-5-minute indicator LEDs (PA1–PA4) with blink | #6 |
 | ✅ | Hold-to-repeat for hour/minute buttons | #6 |
 | ✅ | `build.rs` generates word constants from `layouts/*.toml` | 2026-12-13 |
 | ✅ | Time logic moved into the layout's `[time]` section; `build.rs` precomputes all 288 frames; `DefaultMode` is a table lookup | 2026-12-13. Compared with the original code for all 1,440 minutes: only the 96 :31–:34 bug-fix minutes differ. About 9 KB of flash |
 | ✅ | `am` is now `layouts/am.toml` (`extends = "default"` + HAPPY, BIRTHDAY, ANNIVERSARY, ADRIAN, AND, MORGAN); `mode-am` builds again | 2026-12-13 |
-| ✅ | Date events: `TimeMode` receives month/day; `FrameTable` ORs in event overlays | 2026-12-13. Checked with a temporary event: bits match the old hand-written `am.rs` constants |
+| ✅ | Date events: the clock reads month/day; `FrameTable` ORs in event overlays | 2026-12-13. Checked with a temporary event: bits match the old hand-written `am.rs` constants |
+| ✅ | Layout chosen by `WORDCLOCK_LAYOUT` (default in `.cargo/config.toml`); removed `config/default.rs`, `config/am.rs`, `modes.rs`, the `mode-*` features, `TimeMode`, and the heap allocator | 2026-12-13. Generated tables byte-identical to before; RAM 8,376 → 148 bytes, flash 44,920 → 40,732 bytes. Unknown layout names now fail the build (they used to fall back to default silently) |
 | ⬜ | Real dates for `am` events | Commented out in `layouts/am.toml` until the dates are known |
 | ⬜ | Way to set the date (button combo? set on flash?) | Issue #7 |
 | ✅ | Night dimming moved to 9 PM – 4:59 AM (was 10 PM – 5:59 AM), the same hours as the default face's "AT NIGHT" | 2026-12-13, `config/mod.rs` |
 | ⬜ | Runtime settings: brightness and night hours adjustable on the clock | Plan: (1) group the `config/mod.rs` constants into a `Settings` struct with `Settings::DEFAULT` as the factory defaults; (2) keep the active settings in RTIC shared state and have the render loop read them; (3) save to a reserved flash page (the STM32F303 has no EEPROM, the DS3231 has no general-purpose memory; about 10,000 writes is plenty); (4) settings menu with the two buttons. Choose one convention for hour ranges a user edits: dimming's end hour is exclusive, layout periods' is inclusive |
-| ⬜ | Bring `am` layout back in sync with #6 changes | Deferred until `DefaultMode` is done. `default.rs` was updated in #6 and `am.rs` was not; `mode-am` doesn't compile (issue #3) |
 | ⬜ | Replace `.unwrap()` on SPI/I2C writes with error handling / recovery | `clock.rs` — a bus glitch currently panics |
 | ⬜ | Standalone panic handler (e.g. `panic-halt` / reset) for builds without a debugger | `panic-semihosting` faults when no debugger is attached |
 | ⬜ | Reset seconds when setting time via buttons | Confirm desired behavior |
@@ -151,6 +151,7 @@ _Notable design decisions so the reasoning isn't lost._
 | 2025-10 | Upgrade to RTIC v2 with systick monotonic | #6 — async render loop and hold-repeat |
 | 2025-10 | Mode chosen via Cargo features + `WORDCLOCK_MODE` registry | #6 — keeps unused layouts out of the binary |
 | 2026-12-13 | Display mode stays a build-time choice; no runtime switching | Owner decision |
+| 2026-12-13 | One build-time switch (`WORDCLOCK_LAYOUT`) picks a layout file; no per-mode Rust files, features, registry, trait or heap | Every mode was the same boilerplate around a generated table. Adding a layout is now just a TOML file. If a face ever needs hand-written logic, bring back a small trait then |
 | 2026-12-13 | Work on `DefaultMode` first; `am` is deferred, not dropped | Owner decision |
 | 2026-12-13 | The `am.rs` 16×16 grid is the working base layout | Closest to final |
 | 2026-12-13 | One TOML file per layout feeds both firmware (via `build.rs`) and artwork (via `layoutgen`) | Face and firmware can't drift |
@@ -181,3 +182,6 @@ _Newest first. One short entry per working session: what changed, what's next._
 - Added `[[event]]`, `extends`, the per-layout report (written by every build) and the `layout-report` command. `am` is now `layouts/am.toml`; `mode-am` builds again.
 - Found: nothing ever sets the RTC date (issue #7).
 - **Next:** real event dates; decide how to set the date.
+
+### 2026-12-13 (cleanup)
+- Replaced Cargo-feature mode selection with `WORDCLOCK_LAYOUT`; removed per-mode Rust files, the mode registry, `TimeMode` and the heap. Generated output unchanged; frees 8 KB of RAM.

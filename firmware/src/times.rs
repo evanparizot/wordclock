@@ -1,10 +1,5 @@
 pub type Phrase = [[u8; 8]; 4];
 
-pub const EMPTY: [u8; 8] = [u8::MIN; 8];
-pub const FULL: [u8; 8] = [u8::MAX; 8];
-pub const BLANK: Phrase = [EMPTY, EMPTY, EMPTY, EMPTY];
-pub const ALL: Phrase = [FULL, FULL, FULL, FULL];
-
 /// Every frame a layout can show, generated at build time from its `[time]` section
 /// (see `build.rs` and `layouts/*.toml`): `frames[hour][minute / step]`, plus the
 /// layout's `[[event]]` overlays.
@@ -34,9 +29,4 @@ impl<const SLOTS: usize> FrameTable<SLOTS> {
         }
         frame
     }
-}
-
-pub trait TimeMode {
-    /// The frame to show on `month` (1–12) / `day` (1–31) at `hours:minutes` (24-hour).
-    fn get_time_arrays(&self, month: u32, day: u32, hours: u32, minutes: u32) -> Phrase;
 }

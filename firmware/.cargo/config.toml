@@ -9,3 +9,8 @@ rustflags = [
 [build]
 target = "thumbv7em-none-eabihf"
 
+
+[env]
+# Which layouts/<name>.toml to build into the firmware. Override per build:
+#   WORDCLOCK_LAYOUT=am cargo build
+WORDCLOCK_LAYOUT = "default"

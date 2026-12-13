@@ -17,14 +17,11 @@ A DIY word clock that spells out the time using words (e.g., "IT IS FIVE PAST TH
 All commands run from `firmware/`:
 
 ```bash
-# Build (default mode)
+# Build (layouts/default.toml)
 cargo build
 
-# Build with a specific display mode
-cargo build --no-default-features --features mode-am
-
-# Select mode at runtime via env var
-WORDCLOCK_MODE=am cargo build --features mode-default,mode-am
+# Build a different layout (any layouts/<name>.toml)
+WORDCLOCK_LAYOUT=am cargo build
 
 # Flash to device (requires OpenOCD running in a separate terminal)
 ./ocd.sh          # terminal 1: start OpenOCD with ST-Link v2-1
@@ -33,7 +30,7 @@ cargo run         # terminal 2: builds, flashes via gdb-multiarch + openocd.gdb
 
 Every build also writes a readable report per layout — face usage, every time from midnight, events — to `firmware/target/thumbv7em-none-eabihf/<profile>/layouts/<name>.txt`. To see it without building the firmware: `cargo run --bin layout-report -- ../../layouts/<name>.toml` from `tools/layout/`.
 
-The `.cargo/config.toml` sets the build target to `thumbv7em-none-eabihf` and the runner to `gdb-multiarch -q -x openocd.gdb`. Firmware tests are disabled in `Cargo.toml`; host-side tests for the layout tool run with `cargo test` from `tools/layout/`.
+The `.cargo/config.toml` sets the build target to `thumbv7em-none-eabihf`, the runner to `gdb-multiarch -q -x openocd.gdb`, and the default `WORDCLOCK_LAYOUT` (a value set in the shell overrides it). An unknown layout name fails the build and lists the available ones. Firmware tests are disabled in `Cargo.toml`; host-side tests for the layout tool run with `cargo test` from `tools/layout/`.
 
 ## Architecture
 
@@ -51,19 +48,19 @@ The firmware uses **RTIC v2** (Real-Time Interrupt-driven Concurrency) with a sy
 | File | Purpose |
 |------|---------|
 | `main.rs` | RTIC app — shared state, tasks, button ISRs, render loop |
-| `clock.rs` | `Clock` struct wrapping MAX7219 display + DS3231 RTC + active `TimeMode` |
-| `setup.rs` | Hardware init (clocks, GPIO, SPI, I2C, heap allocator) |
-| `times.rs` | `TimeMode` trait, `Phrase` type (`[[u8;8];4]` — 4 MAX7219 modules × 8 rows), generic `FrameTable` |
-| `modes.rs` | `REGISTRY` of named `TimeMode` factories; `make_by_name()` |
-| `config/mod.rs` | Brightness constants: `DAY_INTENSITY`, `NIGHT_INTENSITY`, `NIGHT_START_HOUR`, `NIGHT_END_HOUR` |
-| `config/default.rs` | `DefaultMode` — thin wrapper that looks up the generated frame table from `layouts/default.toml` |
-| `config/am.rs` | `AdrianMorgan` — frame table from `layouts/am.toml` (extends default, adds event words) |
+| `clock.rs` | `Clock` struct wrapping MAX7219 display + DS3231 RTC |
+| `setup.rs` | Hardware init (clocks, GPIO, SPI, I2C) |
+| `times.rs` | `Phrase` type (`[[u8;8];4]` — 4 MAX7219 modules × 8 rows), `FrameTable`, `Event` |
+| `layout.rs` | Includes the generated face for `WORDCLOCK_LAYOUT`: word constants and `TABLE` |
+| `config.rs` | Brightness defaults: `DAY_INTENSITY`, `NIGHT_INTENSITY`, `NIGHT_START_HOUR`, `NIGHT_END_HOUR` (device behavior, deliberately not in layout files) |
+
+There is no heap and no `alloc`.
 
 ### Display Model
 
 A `Phrase` is `[[u8; 8]; 4]`: 4 MAX7219 modules, each with 8 rows of 8 bits. Each bit maps to one LED on the clock face. Frames are precomputed at build time from the layout file (see below).
 
-`Clock::update_display_time()` reads the full date and time from the DS3231, calls `mode.get_time_arrays(month, day, hour, minutes)`, then writes all 4 modules via SPI.
+`Clock::update_display_time()` reads the full date and time from the DS3231, calls `layout::TABLE.frame(month, day, hour, minutes)`, then writes all 4 modules via SPI.
 
 ### Layouts (`layouts/*.toml`)
 
@@ -73,16 +70,13 @@ Each layout file is the single source of truth for a clock face:
 - `extends = "other"` — start from `layouts/other.toml`; tables (`[words]`, `[time]`) merge key by key, everything else (`grid`, lists, `[[event]]`) replaces. Words are located after merging, so a special configuration can swap the grid.
 - `[time]` — which words light for each time: `always`, a `minutes` table (one entry per slot; 12 = 5-minute steps), `next_hour_from` (slot where "TO" phrases start naming the next hour), `hours` (indexed by hour % 12), and `[[time.period]]` hour ranges (may wrap midnight).
 
-`firmware/build.rs` uses `tools/layout` to turn every `layouts/<name>.toml` into `$OUT_DIR/layout_<name>.rs`: one `pub const WORD: Phrase` per word plus `pub static TABLE: FrameTable<N>` with every frame precomputed (`frames[hour][minute / step]`, each commented with its sentence) plus event overlays. A mode pulls it in via `include!` and calls `TABLE.frame(month, day, h, m)`.
+`firmware/build.rs` uses `tools/layout` to check every layout and write its report, then turns the one named by `WORDCLOCK_LAYOUT` into `$OUT_DIR/layout.rs`: one `pub const WORD: Phrase` per word plus `pub static TABLE: FrameTable<N>` with every frame precomputed (`frames[hour][minute / step]`, each commented with its sentence) plus event overlays. `src/layout.rs` `include!`s it.
 
-The time logic lives only in `tools/layout` (`TimeRules::words_at`), so firmware, tests and future previews agree. Grid→LED mapping lives only in `tools/layout::led_position` (module = `(row/8)*2 + col/8`, leftmost letter = MSB). To change what the clock says, edit the TOML — don't hand-write bitmasks or time logic in Rust. Logic the format can't express belongs in a hand-written `TimeMode`, not in new format features.
+The time logic lives only in `tools/layout` (`TimeRules::words_at`), so firmware, tests and future previews agree. Grid→LED mapping lives only in `tools/layout::led_position` (module = `(row/8)*2 + col/8`, leftmost letter = MSB). To change what the clock says, edit the TOML — don't hand-write bitmasks or time logic in Rust. Don't grow the format into a programming language: if a future face needs logic it can't express, reintroduce a small Rust trait for hand-written modes (removed 2026-12-13 because nothing used it).
 
-### Adding a New Display Mode
+### Adding a New Layout
 
-1. Create `layouts/your_mode.toml` (grid, words, `[time]`), then `firmware/src/config/your_mode.rs` with a `TimeMode` that includes `layout_your_mode.rs` and calls `TABLE.frame()` (copy `default.rs`).
-2. Add `pub mod your_mode;` in `config/mod.rs`.
-3. Add a `mode-your-mode` feature in `Cargo.toml`.
-4. Register it in `modes.rs` `REGISTRY`.
+Create `layouts/<name>.toml` (grid, words, `[time]`, or `extends = "default"` plus additions) and build with `WORDCLOCK_LAYOUT=<name> cargo build`. No Rust changes are needed.
 
 ### RTIC Tasks
 
@@ -99,14 +93,6 @@ The time logic lives only in `tools/layout` (`TimeRules::words_at`), so firmware
 - `HOLD_MS = 700` — hold duration before auto-repeat
 - `REPEAT_MS = 120` — auto-repeat interval
 - `RENDER_PERIOD_MS = 500` — render loop tick
-
-### Feature Flags
-- `mode-default` (default) — enables `DefaultMode`
-- `mode-am` — enables `AdrianMorgan` alternate mode
-
-Each `config/<mode>.rs` module is compiled only when its feature is enabled.
-
-At least one `mode-*` feature must be enabled or the build will `compile_error!`.
 
 ## Progress Tracking
 

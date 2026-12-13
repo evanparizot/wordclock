@@ -1,8 +1,3 @@
-#[cfg(feature = "mode-default")]
-pub mod default;
-#[cfg(feature = "mode-am")]
-pub mod am;
-
 // Brightness. These are device behavior, not face content, so they stay here rather
 // than in layouts/*.toml. They'll become the factory defaults once brightness is
 // adjustable on the clock (see PROGRESS.md).
