@@ -93,8 +93,8 @@ mod app {
 
     #[task(priority = 1, shared = [clock, last_rendered])]
     async fn render_tick(mut ctx: render_tick::Context) {
-        // Blink state last written to the LEDs, so the heartbeat and minute
-        // LEDs are only written when it changes (or after a redraw).
+        // Blink state last written to the minute LEDs, so they are only
+        // written when it changes (or after a redraw).
         let mut last_blink: Option<bool> = None;
 
         loop {
@@ -128,13 +128,12 @@ mod app {
                     );
                     c.update_display_time();
                 });
-                // The redraw cleared the heartbeat bit; write it again below.
+                // The minute changed: update the minute LEDs below.
                 last_blink = None;
             }
 
             if last_blink != Some(blink_on) {
                 last_blink = Some(blink_on);
-                ctx.shared.clock.lock(|c| c.set_heartbeat(blink_on));
 
                 // Minute LEDs: one per minute past the five. The earlier ones
                 // stay on; the newest one blinks with the seconds.

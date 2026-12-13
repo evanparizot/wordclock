@@ -109,11 +109,11 @@ _What's actively being worked on right now. Keep this short (1–3 items)._
 | ✅ | Printed face SVG generated from each layout (`<name>.svg` next to the firmware; `layout-report --svg`) | 2026-12-13. Real size from the wordclock-r1 PCB (350 mm, 20 mm pitch, LED grid centred); letters checked against LED centres. Not yet opened in a viewer: no SVG renderer is installed here |
 | ✅ | Face construction options documented (`graphics/face-construction.md`) | 2026-12-13. Plan: cut vinyl letters on acrylic. Recommended: clear acrylic, blackout vinyl on the back (mirrored cut), diffuser, baffle grid |
 | ✅ | Mirrored face SVG (`<name>-mirrored.svg`; `layout-report --mirrored-svg`) | 2026-12-13. For vinyl applied to the back of the acrylic |
-| ⬜ | Decide front vs back vinyl, font, and status LED hole | See `graphics/face-construction.md`, "Open decisions" |
+| ⬜ | Decide front vs back vinyl and font | See `graphics/face-construction.md`, "Open decisions". Status LED: decided, no face hole (2026-12-13) |
 | ⬜ | Check cutter width: face 350 mm, letters about 310 mm | Most hobby cutters take 12–13 in material |
 | ⬜ | Baffle grid file (laser-cut interlocking strips at the 20 mm pitch) | Could be generated from `[face]` |
 | ✅ | Retire `graphics/text_layout.svg` | Removed 2026-12-13; superseded by the generated face SVG (still in git history) |
-| ⬜ | Hole or marker for the status LED on the face? | The r1 board has a 257th LED near the centre, between letter cells (about 180.6, 182.2 mm from the top-left board corner) |
+| ✅ | ~~Hole or marker for the status LED on the face?~~ | No: status LEDs go on the back of the board (2026-12-13) |
 
 ### Docs
 
@@ -144,7 +144,7 @@ _What's actively being worked on right now. Keep this short (1–3 items)._
 | 10 | r1 mounting holes are not symmetric (up to 3.6 mm off) and sit in the corners where the minute LEDs will go; proposed new positions on baffle-wall intersections, e.g. (35, 35) mm. USB-C and SW1 are at the board centre on the back | Hardware/Mechanical | ⬜ Open |
 | 11 | Firmware and r1 board disagree on pins: I2C1 SCL is PB8 on the board (firmware PB6); PA2 is the board's status LED (firmware uses it for minute LED 2). Firmware should follow the board | Firmware | ⬜ Open |
 | 12 | KiCad 10 can't find the custom `Evan` library (U7, MP2359 buck). Move it into the repo as a project library | Hardware | ⬜ Open |
-| 5 | Heartbeat (`clock.rs`: module 3, row 7, bit 7) is probably grid (15, 8), the **N** of NIGHT, not a corner; it can't be seen blinking while AT NIGHT is lit. Not checked on hardware | Firmware | ⬜ Open |
+| 5 | ~~Heartbeat (`clock.rs`: module 3, row 7, bit 7) is probably the **N** of NIGHT~~: the face heartbeat was removed (2026-12-13) | Firmware | ✅ Resolved |
 
 ---
 
@@ -231,3 +231,4 @@ _Newest first. One short entry per working session: what changed, what's next._
 - Decision (D3): keep the minute LEDs, **white**, one in each **corner**. Consequences: drive from 5 V via MOSFETs with PWM (TIM2 CH1–4 on PA5/PA1/PA2/PA3, status LED to PA4); mounting holes must leave the corners (proposed: baffle-wall intersections); face SVG needs the corner dots.
 - Face SVG now cuts the four minute dots (4 mm, 7.5 mm from the edges, +1 top-left then clockwise), configurable in `[face]`. Mounting holes left on the r1 board for now as placeholders; they move when the board is re-laid out (Issue #10).
 - Decision (D4): add an **I2C ambient-light sensor** at the bottom centre of the border, fixed night hours as fallback. Face SVG now cuts its 3 mm hole (`[face]` `light_sensor…`).
+- Decision (D9): status LED(s) on the **back** of the board, several if useful, covered by a back plate; no face opening. **Removed the heartbeat letter** from the firmware (resolves Issue #5).

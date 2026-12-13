@@ -86,20 +86,6 @@ impl Clock {
         (hour, minute, seconds)
     }
 
-    pub fn set_heartbeat(&mut self, on: bool) {
-        const MODULE: usize = 3;
-        const ROW: usize = 7;
-        const COL: u8 = 7;
-
-        let bit: u8 = 1 << COL;
-
-        let mut module_rows = self.last_frame[MODULE];
-        let base = module_rows[ROW];
-        module_rows[ROW] = if on { base | bit } else { base & !bit };
-
-        self.display.write_raw(MODULE, &module_rows).unwrap();
-    }
-
     pub fn apply_time_based_brightness (
         &mut self, night_start: u8, night_end: u8, day: u8, night: u8,
     ) -> u8 {

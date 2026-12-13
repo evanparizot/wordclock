@@ -114,7 +114,6 @@ cutters take 12–13 inch material, so the face may not fit in one piece. Check 
 - **Front or back application.** This decides which SVG to cut.
 - **Font.** The default is DejaVu Sans Bold (falling back to Arial or Helvetica where it isn't installed).
   Convert to paths before cutting so the font choice is fixed. Bold sans-serif letters let the most light through.
-- **Status LED.** The r1 board has a 257th LED near the centre, between letter cells (about
-  180.6, 182.2 mm from the board's top-left corner). The face covers it unless it gets its own hole.
+- ~~**Status LED.**~~ Decided 2026-12-13: status LEDs move to the back of the board; no face hole.
 - **Baffle depth and material.** About 10–15 mm deep. The generator could produce a laser-cut
   baffle file from the same pitch; not built yet.
