@@ -103,7 +103,7 @@ _What's actively being worked on right now. Keep this short (1–3 items)._
 | ⬜ | `layoutgen`: SVG face + lit-word preview images from the layout file | Next |
 | ✅ | Printed face SVG generated from each layout (`<name>.svg` next to the firmware; `layout-report --svg`) | 2026-12-13. Real size from the wordclock-r1 PCB (350 mm, 20 mm pitch, LED grid centred); letters checked against LED centres. Not yet opened in a viewer: no SVG renderer is installed here |
 | ⬜ | Choose how the face is made (printed film, vinyl, laser-cut) and a font | Laser cutting needs a stencil font, or the middles of A, B, D, O, P, Q, R fall out. Text must be converted to paths (Inkscape: Object to Path) before cutting |
-| ⬜ | Retire `graphics/text_layout.svg` | 2020 artwork, superseded by the generated face |
+| ✅ | Retire `graphics/text_layout.svg` | Removed 2026-12-13; superseded by the generated face SVG (still in git history) |
 | ⬜ | Hole or marker for the status LED on the face? | The r1 board has a 257th LED near the centre, between letter cells (about 180.6, 182.2 mm from the top-left board corner) |
 
 ### Docs

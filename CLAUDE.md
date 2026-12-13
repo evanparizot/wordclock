@@ -9,7 +9,7 @@ A DIY word clock that spells out the time using words (e.g., "IT IS FIVE PAST TH
 - **`layouts/`** — Clock-face layout files (letter grid + word positions); single source of truth for LED bitmasks
 - **`tools/layout/`** — Host-side Rust library that parses layout files and generates Rust constants
 - **`schematics/`** — KiCad PCB schematics (two revisions: `wordclock-proto-r1` and `wordclock-r1`)
-- **`graphics/`** — SVG layout for the clock face
+- **`graphics/`** — early letter-grid drafts (`layouts/scratch.txt`); the printed face SVG is generated from `layouts/` by every build
 - **`datasheets/`** — Reference PDFs for components (STM32F303, DS3231, MAX7219)
 
 ## Firmware Build & Flash
