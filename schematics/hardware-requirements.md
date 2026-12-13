@@ -191,6 +191,8 @@ and buy each LED type from **one reel** so the colour bin matches.
 
 ## 10. Circuit review of the r1 schematic (2026-12-13)
 
+The fixes, step by step with explanations, are in [`r1-change-list.md`](r1-change-list.md).
+
 Read from the netlist exported with KiCad 10. Datasheet facts marked *(verify)* are from memory and
 should be checked against the current datasheet before the fix is drawn.
 
