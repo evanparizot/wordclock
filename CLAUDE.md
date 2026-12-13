@@ -89,7 +89,7 @@ Create `layouts/<name>.toml` (grid, words, `[time]`, or `extends = "default"` pl
 
 | Task | Trigger | Role |
 |------|---------|------|
-| `render_tick` | Async loop, 500 ms | Adjusts brightness, re-renders on minute change, blinks heartbeat pixel and minute LEDs |
+| `render_tick` | Async loop, 100 ms | Re-renders and rechecks brightness when the hour or minute changes; blinks the heartbeat pixel and newest minute LED with the RTC's seconds (1 s on, 1 s off) |
 | `update_hour` | EXTI0 ISR | Debounced hour increment, spawns `hour_hold_repeat` on long press |
 | `update_minutes` | EXTI3 ISR | Debounced minute increment, spawns `minute_hold_repeat` on long press |
 | `hour_hold_repeat` | Async task | Repeats hour increment every 120 ms after 700 ms hold |
@@ -99,7 +99,7 @@ Create `layouts/<name>.toml` (grid, words, `[time]`, or `extends = "default"` pl
 - `DEBOUNCE_MS = 200` — button debounce window
 - `HOLD_MS = 700` — hold duration before auto-repeat
 - `REPEAT_MS = 120` — auto-repeat interval
-- `RENDER_PERIOD_MS = 500` — render loop tick
+- `RENDER_PERIOD_MS = 100` — render loop tick (bounds how late a blink edge shows)
 
 ## Progress Tracking
 

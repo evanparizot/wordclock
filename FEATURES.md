@@ -17,17 +17,19 @@ update those two.
 |---|---|---|---|---|---|---|
 | T1 | Time in words, 5-minute steps ("IT IS TWENTY PAST THREE") | ✅ | 4× MAX7219, 256 LEDs | Frames generated from `layouts/` | Letter face, 20 mm pitch | |
 | T2 | Time of day: IN THE MORNING / AFTERNOON / EVENING / AT NIGHT | ✅ | — | `[[time.period]]` in the layout | — | Morning 5–11, afternoon 12–16, evening 17–20, night 21–4 |
-| T3 | Minutes between the fives (+1 to +4) | 🔶 | 4 LEDs + GPIO (**not on the board**, Issue #4) | Shows the LEDs for the minutes past; the newest one blinks at 1 Hz | 4 holes in the face (**position ❓**) | See D3 |
+| T3 | Minutes between the fives (+1 to +4) | 🔶 | 4 LEDs + GPIO (**not on the board**, Issue #4); DS3231 1 Hz SQW to an EXTI pin for exact edges (K4) | Done: the LEDs for the minutes past light; the newest one blinks 1 s on / 1 s off in step with the RTC's seconds (on during even seconds). Polled every 100 ms, so an edge is at most 100 ms late until K4 | 4 holes in the face (**position ❓**) | Decided 2026-12-13. See D3 for position and colour |
 | T4 | Face chosen at build time (`default`, `am`) | ✅ | — | `WORDCLOCK_LAYOUT` | One printed face per layout | |
 | T5 | Date events: messages lit all day on set dates (`am`: birthdays, anniversary) | 🔶 | — | Implemented | — | Waiting on the real dates; needs the RTC date set (S3) |
-| T6 | Daylight saving time | ❓ | — | Automatic needs the date (S3) and a DST rule | — | See D2 |
+| T6 | Daylight saving time | 📋 | — | Automatic, from the timezone rule (S5) | — | Decided 2026-12-13 (D2) |
 
 ## 2. Keeping time
 
 | # | Feature | Status | Board | Firmware | Enclosure / face | Notes |
 |---|---|---|---|---|---|---|
-| K1 | Accurate timekeeping (±2 ppm) | ✅ | DS3231 RTC | Reads the time every 500 ms | — | |
+| K1 | Accurate timekeeping (±2 ppm) | ✅ | DS3231 RTC | Reads the time every 100 ms | — | |
 | K2 | Keeps time through power loss | ✅ | CR2032 holder | — | Battery reachable for replacement? | |
+| K4 | Exact 1 Hz tick from the RTC | 📋 | **Add:** DS3231 INT/SQW (U8 pin 3, open-drain, unconnected now) to an EXTI pin with a pull-up | Drive the blink from the interrupt instead of polling | — | Gives second-exact blink edges (T3) |
+| K5 | RTC keeps UTC; the clock shows local time | 📋 | — | Convert UTC → local with the timezone rule before choosing words and date events | — | Needed for S5: changing timezone or DST never touches the RTC |
 | K3 | Network time sync (Wi-Fi) | ⛔ | Would need an extra chip (e.g. ESP32) | Large | Antenna clearance | Assumed not needed; see D7 |
 
 ## 3. Setting the clock
@@ -36,8 +38,10 @@ update those two.
 |---|---|---|---|---|---|---|
 | S1 | Set hour with a button (hold to repeat) | ✅ | Button (**not on the board**, Issue #4) | EXTI, debounce, hold-repeat | Button access (**position ❓**) | |
 | S2 | Set minutes with a button (hold to repeat) | ✅ | Button (**not on the board**; firmware pin PB3 conflicts with SWO) | As S1 | As S1 | |
-| S3 | Set the date | ❓ | Third button and/or USB | Not implemented (Issue #7) | — | See D1 |
-| S4 | Set from a computer over USB | ❓ | USB data lines are wired | USB serial (CDC) not implemented; needs the 8 MHz crystal | USB port reachable | See D1 |
+| S3 | Set the date | 📋 | Buttons (S6) and USB (S4) | Not implemented (Issue #7) | — | Decided 2026-12-13 (D1) |
+| S4 | Set time, date and timezone from a computer over USB | 📋 | USB data lines are wired | USB serial (CDC) with simple text commands; needs the 8 MHz crystal | USB port reachable | Decided 2026-12-13 (D1) |
+| S5 | Set the timezone, with automatic DST | 📋 | EEPROM (on the board) to save it | Store a POSIX-style rule (e.g. `PST8PDT,M3.2.0,M11.1.0`: offset plus DST start/end). Buttons choose from a short preset list; USB can set any rule | — | Decided 2026-12-13 |
+| S6 | Settings menu on the buttons (date, timezone, brightness) | 📋 | **Button count ❓:** a third SET button is recommended | Menu shown on the letter grid | Button access | See D1 |
 
 ## 4. Brightness and display
 
@@ -73,8 +77,8 @@ update those two.
 
 | # | Question | Options | Leaning / notes |
 |---|---|---|---|
-| D1 | How the clock is set (time, date, settings) | Two buttons with long-press menus · a third "set" button · USB from a computer · buttons + USB | — |
-| D2 | Daylight saving time | Manual (press hour twice a year) · automatic with a fixed rule (e.g. US) | Automatic needs D1 to support setting the date |
+| D1 | How the clock is set (time, date, settings) | ~~Two buttons · third button · USB · buttons + USB~~ | **Decided 2026-12-13: buttons + USB**, setting time, date and timezone. Still open: number of buttons (third SET button recommended) |
+| D2 | Daylight saving time | ~~Manual · automatic~~ | **Decided 2026-12-13: automatic**, from the timezone setting (S5); the RTC keeps UTC (K5) |
 | D3 | Minute LEDs | Keep (where? colour?) · drop | Corners within the 25 mm margin is one option |
 | D4 | Light sensor | Add · footprint only · none | Footprint only costs nothing |
 | D5 | Letter LED colour | White · warm white · a colour | Test through the real vinyl and diffuser first |

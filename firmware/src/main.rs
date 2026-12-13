@@ -33,7 +33,9 @@ mod app {
     use rtic_monotonics::Monotonic;
 
     const DEBOUNCE_MS: u32 = 200;
-    const RENDER_PERIOD_MS: u32 = 500;
+    /// How often `render_tick` polls the RTC. Bounds how late a blink edge or
+    /// a minute change can show.
+    const RENDER_PERIOD_MS: u32 = 100;
 
     const HOLD_MS: u32 = 700;
     const REPEAT_MS: u32 = 120;
@@ -43,9 +45,8 @@ mod app {
         clock: Clock,
         last_hour_press: Option<<Mono as rtic_monotonics::Monotonic>::Instant>,
         last_minute_press: Option<<Mono as rtic_monotonics::Monotonic>::Instant>,
-        last_rendered_minute: Option<u32>,
-        blink: bool,
-        last_brightness: Option<u8>,
+        /// (hour, minute) last drawn by `render_tick`.
+        last_rendered: Option<(u32, u32)>,
 
         last_hour_hold_start: Option<<Mono as rtic_monotonics::Monotonic>::Instant>,
         last_minute_hold_start: Option<<Mono as rtic_monotonics::Monotonic>::Instant>,
@@ -70,9 +71,7 @@ mod app {
                 clock,
                 last_hour_press: None,
                 last_minute_press: None,
-                last_rendered_minute: None,
-                blink: false,
-                last_brightness: None,
+                last_rendered: None,
                 last_hour_hold_start: None,
                 last_minute_hold_start: None,
             },
@@ -92,78 +91,66 @@ mod app {
         }
     }
 
-    #[task(priority = 1, shared = [clock, last_rendered_minute, blink, last_brightness])]
+    #[task(priority = 1, shared = [clock, last_rendered])]
     async fn render_tick(mut ctx: render_tick::Context) {
+        // Blink state last written to the LEDs, so the heartbeat and minute
+        // LEDs are only written when it changes (or after a redraw).
+        let mut last_blink: Option<bool> = None;
+
         loop {
-            // -------------------------------------------------------------
-            // Brightness Checks
+            // One RTC read per tick.
+            let (hour_now, minute_now, second_now) = ctx.shared.clock.lock(|c| c.get_time());
 
-            let applied = ctx.shared.clock.lock(|c| {
-                c.apply_time_based_brightness(
-                    NIGHT_START_HOUR,
-                    NIGHT_END_HOUR,
-                    DAY_INTENSITY,
-                    NIGHT_INTENSITY,
-                )
-            });
+            // Blink in step with the RTC's seconds: on during even seconds,
+            // off during odd ones (1 s on, 1 s off). Polling every
+            // RENDER_PERIOD_MS puts each edge at most that late.
+            let blink_on = second_now % 2 == 0;
 
-            let mut changed = false;
-            ctx.shared.last_brightness.lock(|lb| {
-                if lb.map(|old| old != applied).unwrap_or(true) {
-                    *lb = Some(applied);
-                    changed = true;
-                }
-            });
-
-            // -------------------------------------------------------------
-            // Render Checks
-
-            // (1) Check current minute
-            let minute_now = ctx.shared.clock.lock(|c| {
-                let (_h, m, _s) = c.get_time();
-                m as u32
-            });
-
-            let remainder = (minute_now % 5) as u8;
-            let blink_on = ctx.shared.blink.lock(|b| { *b = !*b; *b });
-
-            // (2) Decide if we need to render
+            // Redraw (and recheck brightness) when the hour or minute changes.
+            // Buttons can change the hour without changing the minute.
             let mut need_render = false;
-            ctx.shared.last_rendered_minute.lock(|last| {
-                if last.map(|lm| lm != minute_now).unwrap_or(true) {
-                    *last = Some(minute_now);
+            ctx.shared.last_rendered.lock(|last| {
+                if *last != Some((hour_now, minute_now)) {
+                    *last = Some((hour_now, minute_now));
                     need_render = true;
                 }
             });
 
-            // (3) Render (only if necessary)
             if need_render {
                 ctx.shared.clock.lock(|c| {
+                    // Night dimming starts and ends on the hour, so checking
+                    // on each redraw is enough.
+                    c.apply_time_based_brightness(
+                        NIGHT_START_HOUR,
+                        NIGHT_END_HOUR,
+                        DAY_INTENSITY,
+                        NIGHT_INTENSITY,
+                    );
                     c.update_display_time();
                 });
-            } else {
+                // The redraw cleared the heartbeat bit; write it again below.
+                last_blink = None;
+            }
+
+            if last_blink != Some(blink_on) {
+                last_blink = Some(blink_on);
                 ctx.shared.clock.lock(|c| c.set_heartbeat(blink_on));
-                // let on = ctx.shared.blink.lock(|b| {
-                //     *b = !*b;
-                //     *b
-                // });
-                // ctx.shared.clock.lock(|c| c.set_heartbeat(on));
+
+                // Minute LEDs: one per minute past the five. The earlier ones
+                // stay on; the newest one blinks with the seconds.
+                let remainder = (minute_now % 5) as u8;
+                let mut mask: u8 = 0;
+                if remainder > 0 {
+                    for i in 0..(remainder - 1) {
+                        mask |= 1 << i;
+                    }
+                    if blink_on {
+                        mask |= 1 << (remainder - 1);
+                    }
+                }
+                set_minute_leds_mask(mask);
             }
 
-            let mut mask: u8 = 0;
-            if remainder > 0 {
-                for i in 0..(remainder - 1) {
-                    mask |= 1 << i;
-                }
-
-                if blink_on {
-                    mask |= 1 << (remainder - 1);
-                }
-            }
-
-            set_minute_leds_mask(mask);
-
-            // (Last) Re-arm next tick
             Mono::delay(MillisDurationU32::millis(RENDER_PERIOD_MS)).await;
         }
     }
