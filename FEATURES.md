@@ -71,7 +71,7 @@ update those two.
 | M1 | 350 × 350 mm face, 16 × 16 letters | ✅ | r1 board size | — | Face SVGs generated | |
 | M2 | Face: blackout vinyl on acrylic, diffuser, baffle grid | 📋 | Mounting holes clear the baffle | — | `graphics/face-construction.md` | |
 | M3 | Wall hanging | ❓ | Mounting holes (currently asymmetric, Issue #10) | — | Hanger or keyhole slots, depth ≈30–40 mm | See D8 |
-| M4 | Controls and ports position | ❓ | Placement of buttons, USB-C, SW1 | — | Openings in the case | See D8 |
+| M4 | Controls and ports position | 📋 | **Buttons** (3) and SW1 (BOOT0) on the back, hidden when the clock hangs; placed toward the **bottom** so tilting the bottom of the clock away from the wall reaches them. **USB-C on the bottom edge, opening downward** (plug inserted upward, cable drops toward the outlet): a horizontal receptacle on the back of the board at its bottom edge, within the 25 mm margin | Button labels on the back (silkscreen or case) | Slot in the bottom face of the case; buttons reachable through or under the back panel | Decided 2026-12-13 (D8) |
 
 ## Decisions
 
@@ -84,5 +84,5 @@ update those two.
 | D5 | Letter LED colour | White · warm white · a colour | Test through the real vinyl and diffuser first |
 | D6 | Power | USB only · USB + battery | USB only assumed |
 | D7 | Network time | None · add Wi-Fi module | None assumed |
-| D8 | Physical layout | USB-C, buttons and SW1 on the back centre · an edge · the side of the case; hanging method | — |
+| D8 | Physical layout | ~~back centre · an edge · the side of the case~~ | **Decided 2026-12-13:** buttons on the back (hidden; reached by pulling the clock from the wall), USB-C on the bottom edge opening downward. Hanging method still open (M3) |
 | D9 | Status LED | Keep hidden · move to the back · hole in the face · drop | — |

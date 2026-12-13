@@ -87,8 +87,8 @@ so no button should use EXTI line 1 (or the dispatcher must move). Buttons on EX
 |---|---|---|
 | Board 350 × 350 × 1.6 mm; LED grid centred, first LED centre 25 mm from each edge | Have | Matches the face SVG (`graphics/face-construction.md`) |
 | 4× M4 mounting holes | **Fix** | At (9.3, 9.0), (344.6, 6.5), (9.1, 340.8), (342.1, 341.8) mm from the top-left corner: not symmetric (up to 3.6 mm off). Put them on a regular pattern so the enclosure and baffle can be designed around them |
-| USB-C receptacle at the board centre on the back, horizontal | **Decide** | The plug enters parallel to the board in the middle of the back: the enclosure needs clearance and a cable path. Moving it to an edge is usually easier for a wall clock |
-| Buttons, slide switch | **Decide** | Where the user reaches them: back, top or side edge. SW1 is currently at the board centre on the back |
+| USB-C receptacle | **Fix** (decided 2026-12-13) | Move P1 from the board centre to the **bottom edge** on the back, opening downward so the plug enters upward (parallel to the wall). Fits within the 25 mm margin below the last LED row. Keep the ESD (USBLC6), fuse and CC resistors next to it; route D+/D− to the MCU as a 90 Ω pair (USB full speed tolerates the ~150 mm run), or move the MCU toward the bottom |
+| Buttons, slide switch | **Fix** (decided 2026-12-13) | On the back, toward the **bottom**, so tilting the bottom of the hanging clock out reaches them. Label them (silkscreen and/or case). SW1 (BOOT0) can sit with them |
 | Stack depth (front to back) | Estimate | 3 mm acrylic + vinyl + 3 mm diffuser + 10–15 mm baffle + 1.6 mm PCB + back-side parts (tallest: CR2032 holder, USB plug) + back panel: roughly 30–40 mm |
 | Baffle grid | Later | 16 × 16 cells at 20 mm, must clear the LEDs and the mounting holes |
 
@@ -101,7 +101,7 @@ Tracked as D1–D9 in [`FEATURES.md`](../FEATURES.md); this list is the board-sp
 3. **Minute LEDs:** keep? Position and colour.
 4. **Light sensor:** add it (recommended, at least the footprint)?
 5. **Status LED:** keep, move to the back, or give it a hole in the face?
-6. **USB-C and button placement:** centre back as now, or at an edge?
+6. ~~USB-C and button placement~~: decided 2026-12-13, buttons on the back toward the bottom, USB-C on the bottom edge opening downward. Still open: how the clock hangs.
 7. **Build order:** fabricate the 160 mm `wordclock-proto-r1` (one 8 × 8 module plus the full controller) first to
    check the electronics before the 350 mm board. It needs the same fixes from §3.
 
