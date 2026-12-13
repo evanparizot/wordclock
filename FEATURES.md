@@ -41,7 +41,7 @@ update those two.
 | S3 | Set the date | 📋 | Buttons (S6) and USB (S4) | Not implemented (Issue #7) | — | Decided 2026-12-13 (D1) |
 | S4 | Set time, date and timezone from a computer over USB | 📋 | USB data lines are wired | USB serial (CDC) with simple text commands; needs the 8 MHz crystal | USB port reachable | Decided 2026-12-13 (D1) |
 | S5 | Set the timezone, with automatic DST | 📋 | EEPROM (on the board) to save it | Store a POSIX-style rule (e.g. `PST8PDT,M3.2.0,M11.1.0`: offset plus DST start/end). Buttons choose from a short preset list; USB can set any rule | — | Decided 2026-12-13 |
-| S6 | Settings menu on the buttons (date, timezone, brightness) | 📋 | **Button count ❓:** a third SET button is recommended | Menu shown on the letter grid | Button access | See D1 |
+| S6 | Settings menu on the buttons (date, timezone, brightness) | 📋 | **3 buttons for r1** (decided 2026-12-13): SET, hour/−, minute/+ | SET steps through the menu; hour/minute change the value. Values drawn on the grid: month and hour as the words ONE–TWELVE, the day as pixel digits, the timezone from a short numbered preset list | Button access (D8) | A rotary encoder with push is the candidate for a later revision |
 
 ## 4. Brightness and display
 
@@ -77,7 +77,7 @@ update those two.
 
 | # | Question | Options | Leaning / notes |
 |---|---|---|---|
-| D1 | How the clock is set (time, date, settings) | ~~Two buttons · third button · USB · buttons + USB~~ | **Decided 2026-12-13: buttons + USB**, setting time, date and timezone. Still open: number of buttons (third SET button recommended) |
+| D1 | How the clock is set (time, date, settings) | ~~Two buttons · third button · USB · buttons + USB~~ | **Decided 2026-12-13: buttons + USB**, setting time, date and timezone. **r1 has 3 buttons** (SET, hour/−, minute/+); a joystick was considered and rejected (hard to use from behind, mechanical load); a rotary encoder is the option for a later revision |
 | D2 | Daylight saving time | ~~Manual · automatic~~ | **Decided 2026-12-13: automatic**, from the timezone setting (S5); the RTC keeps UTC (K5) |
 | D3 | Minute LEDs | Keep (where? colour?) · drop | Corners within the 25 mm margin is one option |
 | D4 | Light sensor | Add · footprint only · none | Footprint only costs nothing |

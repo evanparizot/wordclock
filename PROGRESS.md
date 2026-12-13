@@ -223,3 +223,4 @@ _Newest first. One short entry per working session: what changed, what's next._
 - Created `FEATURES.md`: every capability with status, board / firmware / enclosure impact, and decisions D1–D9.
 - Decisions: clock is set with **buttons + USB** (time, date, timezone); **DST automatic** from the timezone, RTC to keep UTC. Recorded in `FEATURES.md` (S3–S6, K4, K5).
 - Minute LEDs and heartbeat now blink 1 s on / 1 s off in step with the RTC's seconds (was: toggled each 500 ms tick, not synced). Render loop polls every 100 ms with one RTC read; LEDs and brightness are written only when they change. Not yet tested on hardware. Board needs DS3231 INT/SQW wired to an EXTI pin for exact edges.
+- Decision: **3 buttons for r1** (SET, hour/−, minute/+). Joystick rejected; rotary encoder with push kept as an option for a later revision. Button placement (edge vs back) still open (D8).

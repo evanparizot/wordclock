@@ -21,7 +21,7 @@ only the features that need something from the board; keep it in step with that 
 | Show the time (16×16 word matrix) | 4× MAX7219, 256 LEDs, 20 mm pitch | Have (supply voltage: **Fix**, see §3) |
 | Keep time without power | DS3231MZ RTC + CR2032 holder (BT1) | Have |
 | Set hour / minute | 2 buttons on EXTI-capable pins | **Add** (not on the board; Issue #4) |
-| Set time, **date** (Issue #7) and **timezone**, and settings | Buttons **and** USB serial (decided 2026-12-13). Third "set" button recommended | **Add** buttons; USB: Have |
+| Set time, **date** (Issue #7) and **timezone**, and settings | Buttons **and** USB serial (decided 2026-12-13). 3 buttons for r1 (SET, hour/−, minute/+) | **Add** buttons; USB: Have |
 | Second-exact minute-LED blink | DS3231 INT/SQW → MCU EXTI pin | **Add** |
 | Store settings | AT24CS02 EEPROM on I2C1 (addr 0x50; DS3231 is 0x68) | Have |
 | Minute indicators (+1 to +4 past the five) | 4 LEDs on GPIO, holes in the face | **Add** / **Decide** position and drive (§4) |
@@ -47,7 +47,7 @@ LOAD) before updating the schematic.
 | SWDIO / SWCLK / SWO | PA13 / PA14 / PB3 | SYS | — | **PB3 stays SWO** (it's wired to the Tag-Connect) |
 | Button: hour / up | PA0 | EXTI0 | PA0 | — |
 | Button: minute / down | PC4 | EXTI4 | **PB3** | **Move off PB3** (SWO conflict, Issue #4) |
-| Button: set / mode | PC5 | EXTI9_5 | — | New: recommended for the date/timezone menu (FEATURES D1) |
+| Button: set / mode | PC5 | EXTI9_5 | — | **New, required** (3 buttons for r1, decided 2026-12-13) |
 | DS3231 INT/SQW (1 Hz) | PC10 (verify in CubeMX) | EXTI15_10, pull-up | — | **New:** U8 pin 3 is unconnected on the board. Open-drain, needs a pull-up (10 kΩ to 3.3 V). Gives the exact 1 Hz tick for the minute-LED blink (FEATURES K4) |
 | Minute LEDs 1–4 | PA1, PA3, PA4, PA5 | GPIO out | PA1–PA4 | **Firmware moves minute LED 2 from PA2 to PA5**: the board uses PA2 for the status LED. Drive circuit depends on LED colour (§4) |
 | Light sensor | PC0 | ADC (verify channel in CubeMX) | — | New (if chosen) |
@@ -96,7 +96,7 @@ so no button should use EXTI line 1 (or the dispatcher must move). Buttons on EX
 
 Tracked as D1–D9 in [`FEATURES.md`](../FEATURES.md); this list is the board-specific view.
 
-1. ~~Third button or USB serial~~: decided, buttons **and** USB. Still open: a third (SET) button (recommended).
+1. ~~Third button or USB serial~~: decided 2026-12-13, buttons **and** USB; **3 buttons** on r1 (SET, hour/−, minute/+). Their position on the enclosure is still open (item 6).
 2. **Matrix LED colour** (this sets the MAX7219 supply and ISET).
 3. **Minute LEDs:** keep? Position and colour.
 4. **Light sensor:** add it (recommended, at least the footprint)?
