@@ -136,3 +136,56 @@ Board (`wordclock.kicad_pcb`, DRC with KiCad 10.0.8): placement and routing unch
 | 57 + 51 | `clearance` / `hole_clearance` | Mostly GND vias inside the +3.3 V plane on In1.Cu with 0 mm clearance: probably a stale zone fill. Refill zones (B) and re-run before trusting these |
 | 7 | `unconnected_items` | **Real:** rows 1–4 of LED array 4 (D242–D245) aren't connected to their tracks; the USB-C shield pads aren't connected to anything (tie them to GND) |
 | 5 + 4 | `track_dangling` / `via_dangling` | Leftover track and via stubs |
+
+## 9. Parts shortlist (draft BOM, 2026-12-13)
+
+Proposed parts for the r1 board, from the decisions in `FEATURES.md`. **Keep** = already in the r1
+schematic; **Change** / **New** = to do. Part numbers are starting points: check the current
+datasheet, stock and price at an authorized distributor (Digi-Key, Mouser, LCSC) before committing,
+and buy each LED type from **one reel** so the colour bin matches.
+
+### Display
+
+| Function | Qty | Recommended | Alternatives | Why / notes | Status |
+|---|---|---|---|---|---|
+| Letter + corner LEDs, neutral white | 256 + 4 | A **2835 mid-power lighting LED, 4000 K**, e.g. Samsung LM281B+ or Lumileds LUXEON 2835 | Other 2835/3030 lighting LEDs in 4000 K | Lighting LEDs are sold in tight colour bins (3-step MacAdam), which indicator LEDs aren't: every letter has the same tint. Rated far above the MAX7219's 40 mA peak. The 2835 footprint (large thermal pad) replaces the current 2010 footprint: use the LED datasheet's land pattern. Wide (≈120°) beam | **Change** |
+| LED drivers | 4 | **MAX7219CWG+** (SOIC-24W), from an authorized distributor | — | Already in the design. Counterfeits are common on marketplaces. Per datasheet: 10 µF + 100 nF at each chip's V+ | Keep |
+| ISET resistors | 4 | 9.53 kΩ (≈40 mA peak) for now | — | Re-select after the brightness test through the real face | Keep / check |
+| 3.3 V → 5 V level shifter (CLK, DIN, LOAD) | 1 | **74AHCT125** (SOIC-14 or TSSOP-14), powered from 5 V | 3× 74AHCT1G125 (SOT-23-5); 74HCT245 | TTL-level inputs accept the STM32's 3.3 V as high; outputs are 5 V for the MAX7219 (V<sub>IH</sub> 3.5 V) | **New** |
+| Minute-dot LED switches | 4 | **AO3400A** N-MOSFET (SOT-23) | 2N7002 (higher threshold; marginal at 3.3 V gate drive) | Fully on at a 2.5 V gate, so 3.3 V GPIO drive is comfortable. Same family as the AO3401A already on the board. Add a 100 kΩ gate pull-down so the dots stay off during reset | **New** |
+| Minute-dot LED resistors | 4 | ≈100 Ω from 5 V (≈20 mA max) | — | PWM on TIM2 sets the actual brightness to match the letters. Finalise with the LED's forward voltage | **New** |
+
+### Control, timekeeping, sensing
+
+| Function | Qty | Recommended | Alternatives | Why / notes | Status |
+|---|---|---|---|---|---|
+| MCU | 1 | **STM32F303RCT6** (LQFP-64) | — | Already in the design and the firmware; plenty of pins and timers. Keep the 8 MHz crystal (Y1) for USB | Keep |
+| RTC | 1 | **DS3231MZ** (SOIC-8) | DS3231SN (SOIC-16W) | The **M** variant is a MEMS oscillator, ±5 ppm (≈2.6 min/year); the SN is ±2 ppm (≈1 min/year) but larger. Either is fine; drift is corrected over USB. Wire INT/SQW to PC10 (10 kΩ pull-up) | Keep |
+| 32.768 kHz crystal for the STM32 (Y2) | 1 | — | — | Unused: the DS3231 keeps time. Can be removed (or left unpopulated) | Optional remove |
+| Settings EEPROM | 1 | **AT24CS02** (SOIC-8, 0x50) | 24LC02B | Already in the design; also has a unique serial number | Keep |
+| Ambient-light sensor | 1 | **VEML7700** (Vishay, I2C 0x10) | VEML6030 (same sensor, 2 × 2 mm, harder to hand-solder); OPT3001 (0x44–0x47, excellent eye matching, USON-6) | Lux output, wide range (dark room to daylight), leaded package that's easy to hand-solder, 3.3 V. Front of the board at (175, 342.5) mm with 100 nF | **New** |
+| Buttons (SET, hour/−, minute/+) | 3 | 6 × 6 mm through-hole tactile switch with a tall actuator, e.g. Omron B3F series | SMD 6 × 6 mm with an extension cap | Actuator height chosen so it reaches through the back plate (depends on the PCB-to-plate gap). Back of the board, toward the bottom | **New** |
+| Status LEDs | 1–3 | 0603 LED + resistor, on the **back** | — | E.g. MCU heartbeat (PA4), 3.3 V power, USB activity | Change (move to back) |
+| BOOT0 switch (SW1) | 1 | Keep the PCM12 slide switch | — | Back of the board, with the buttons | Keep |
+| Debug | 1 | Tag-Connect TC2030 pads | — | Back of the board | Keep |
+
+### Power and USB
+
+| Function | Qty | Recommended | Alternatives | Why / notes | Status |
+|---|---|---|---|---|---|
+| USB-C receptacle (board) | 1 | **GCT USB4105-GF-A** (16-pin USB 2.0) or keep the USB4115 footprint | — | Fix the symbol (receptacle, not plug) and add **5.1 kΩ on CC1 and CC2** (Issue #9). Place it near the MCU; leave room for the extension's plug | **Change** |
+| Panel-mount USB-C extension | 1 | USB-C male (to the board) → female panel-mount with screw flange, 15–30 cm | — | Must carry **USB 2.0 data and CC**, not power only. Check before buying; some panel extensions are charge-only | **New** (enclosure) |
+| 90° USB-C cable (user side) | 1 | Any right-angle USB-C cable | — | Measure the plug before sizing the pocket (E10) | **New** (accessory) |
+| USB ESD protection | 1 | **USBLC6-2SC6** | — | Already in the design | Keep |
+| Input fuse | 1 | 1 A polyfuse (1206) | 1.5–2 A | 1 A suits normal use, but all LEDs at full intensity could draw ≈1.3 A. Firmware caps intensity; re-check after the brightness test | Keep / check |
+| Reverse-polarity protection | 1 | AO3401A + D501 | — | Already in the design | Keep |
+| 3.3 V supply (MCU, RTC, EEPROM, sensor, logic) | 1 | **LDO, e.g. AP2112K-3.3** (600 mA, SOT-23-5) | Keep the MP2359 buck | With the MAX7219s on 5 V, the 3.3 V rail needs well under 100 mA, so a buck converter is unnecessary. An LDO is quieter, needs no inductor, and **removes the custom `Evan` symbol** (Issue #12). Also: the buck's 3.3 µH power inductor (L2) is in an **0402** footprint, too small for its current, and the larger Sunlord footprint holds the 39 nH part (L1): the values look swapped | **Change** (recommended) |
+| 5 V bulk capacitance | 1+ | 100 µF electrolytic or polymer near the MAX7219s, plus the existing 68 µF | — | The MAX7219s switch up to ≈1.3 A in short pulses | **New** |
+| Power supply (user) | 1 | 5 V USB-C supply, ≥2 A | — | The board's CC resistors only ask for default USB power; most USB-C chargers supply 5 V at up to 3 A anyway | Accessory |
+
+### Still to measure before ordering
+
+1. LED brightness and ISET through the real vinyl + diffuser (use the chosen 4000 K LED on the breadboard).
+2. The 90° cable and panel-mount extension dimensions (enclosure E10–E11).
+3. Button actuator height, once the back-plate gap is known.
+

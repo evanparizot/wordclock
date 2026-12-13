@@ -26,7 +26,7 @@ update those two.
 
 | # | Feature | Status | Board | Firmware | Enclosure / face | Notes |
 |---|---|---|---|---|---|---|
-| K1 | Accurate timekeeping (±2 ppm) | ✅ | DS3231 RTC | Reads the time every 100 ms | — | |
+| K1 | Accurate timekeeping (DS3231MZ: ±5 ppm, ≈2.6 min/year; corrected over USB or the buttons) | ✅ | DS3231 RTC | Reads the time every 100 ms | — | |
 | K2 | Keeps time through power loss | ✅ | CR2032 holder | — | Battery reachable for replacement? | |
 | K4 | Exact 1 Hz tick from the RTC | 📋 | **Add:** DS3231 INT/SQW (U8 pin 3, open-drain, unconnected now) to an EXTI pin with a pull-up | Drive the blink from the interrupt instead of polling | — | Gives second-exact blink edges (T3) |
 | K5 | RTC keeps UTC; the clock shows local time | 📋 | — | Convert UTC → local with the timezone rule before choosing words and date events | — | Needed for S5: changing timezone or DST never touches the RTC |
