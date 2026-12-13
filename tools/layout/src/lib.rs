@@ -153,6 +153,11 @@ pub struct FaceStyle {
     pub minute_dot_diameter_mm: f64,
     /// Distance of each dot's centre from both edges of its corner.
     pub minute_dot_inset_mm: f64,
+    /// Hole for the ambient-light sensor, centred left-to-right in the bottom border.
+    pub light_sensor: bool,
+    pub light_sensor_diameter_mm: f64,
+    /// Distance of the sensor hole's centre from the bottom edge.
+    pub light_sensor_inset_mm: f64,
 }
 
 impl Default for FaceStyle {
@@ -168,6 +173,9 @@ impl Default for FaceStyle {
             minute_dot_diameter_mm: 4.0,
             // Middle of the 15 × 15 mm corner square outside the letter cells.
             minute_dot_inset_mm: 7.5,
+            light_sensor: true,
+            light_sensor_diameter_mm: 3.0,
+            light_sensor_inset_mm: 7.5,
         }
     }
 }
@@ -192,6 +200,22 @@ impl FaceStyle {
         }
         let (a, b) = (self.minute_dot_inset_mm, self.size_mm - self.minute_dot_inset_mm);
         vec![(a, a), (b, a), (b, b), (a, b)]
+    }
+
+    /// Centre of the light-sensor hole, or `None` when `light_sensor` is off.
+    pub fn light_sensor_centre(&self) -> Option<(f64, f64)> {
+        self.light_sensor.then(|| (self.size_mm / 2.0, self.size_mm - self.light_sensor_inset_mm))
+    }
+
+    /// Every round hole in the face besides the letters: (x, y, radius, guide label).
+    pub fn holes(&self) -> Vec<(f64, f64, f64, String)> {
+        let r = self.minute_dot_diameter_mm / 2.0;
+        let mut out: Vec<_> =
+            self.minute_dot_centres().into_iter().enumerate().map(|(n, (x, y))| (x, y, r, format!("+{}", n + 1))).collect();
+        if let Some((x, y)) = self.light_sensor_centre() {
+            out.push((x, y, self.light_sensor_diameter_mm / 2.0, "light".into()));
+        }
+        out
     }
 }
 
@@ -432,12 +456,11 @@ impl Layout {
             out
         };
 
-        // Minute dots: holes in the face, like the letters.
-        let dot_r = st.minute_dot_diameter_mm / 2.0;
+        // Minute dots and the light-sensor hole: holes in the face, like the letters.
         let dots = |indent: &str| {
             let mut out = String::new();
-            for (x, y) in st.minute_dot_centres() {
-                let _ = writeln!(out, "{indent}<circle cx=\"{x:.2}\" cy=\"{y:.2}\" r=\"{dot_r:.2}\"/>");
+            for (x, y, r, _) in st.holes() {
+                let _ = writeln!(out, "{indent}<circle cx=\"{x:.2}\" cy=\"{y:.2}\" r=\"{r:.2}\"/>");
             }
             out
         };
@@ -498,14 +521,14 @@ impl Layout {
                 let _ = writeln!(out, r#"    <circle cx="{:.2}" cy="{:.2}" r="1"/>"#, st.centre_mm(c), st.centre_mm(r));
             }
         }
-        // Minute dot outlines, numbered +1..+4 (clockwise from top-left as seen from the front).
-        for (n, (x, y)) in st.minute_dot_centres().into_iter().enumerate() {
-            let _ = writeln!(out, r#"    <circle cx="{x:.2}" cy="{y:.2}" r="{dot_r:.2}"/>"#);
-            let ty = if y < size / 2.0 { y + dot_r + 3.0 } else { y - dot_r - 1.0 };
+        // Hole outlines, labelled: minute dots +1..+4 (clockwise from top-left as seen
+        // from the front) and the light sensor.
+        for (x, y, r, label) in st.holes() {
+            let _ = writeln!(out, r#"    <circle cx="{x:.2}" cy="{y:.2}" r="{r:.2}"/>"#);
+            let ty = if y < size / 2.0 { y + r + 3.0 } else { y - r - 1.0 };
             let _ = writeln!(
                 out,
-                r#"    <text x="{x:.2}" y="{ty:.2}" fill="red" stroke="none" font-size="3" text-anchor="middle">+{}</text>"#,
-                n + 1
+                r#"    <text x="{x:.2}" y="{ty:.2}" fill="red" stroke="none" font-size="3" text-anchor="middle">{label}</text>"#
             );
         }
         let _ = writeln!(out, "  </g>\n</svg>");
@@ -800,6 +823,7 @@ fn generate_face(grid: &[Vec<char>], words: &[Word], seed: u64) -> Result<Vec<Ve
 fn parse_face_style(t: &toml::Table) -> Result<FaceStyle, String> {
     let mut style = FaceStyle::default();
     let mut inset = None;
+    let mut sensor_inset = None;
     for (k, v) in t {
         let num = || {
             v.as_float()
@@ -819,10 +843,16 @@ fn parse_face_style(t: &toml::Table) -> Result<FaceStyle, String> {
             }
             "minute_dot_diameter_mm" => style.minute_dot_diameter_mm = num()?,
             "minute_dot_inset_mm" => inset = Some(num()?),
+            "light_sensor" => {
+                style.light_sensor = v.as_bool().ok_or_else(|| format!("`{k}` must be true or false"))?
+            }
+            "light_sensor_diameter_mm" => style.light_sensor_diameter_mm = num()?,
+            "light_sensor_inset_mm" => sensor_inset = Some(num()?),
             other => {
                 return Err(format!(
                     "unknown key `{other}` (expected size_mm, pitch_mm, font, font_size_mm, font_weight, \
-                     minute_dots, minute_dot_diameter_mm, minute_dot_inset_mm)"
+                     minute_dots, minute_dot_diameter_mm, minute_dot_inset_mm, \
+                     light_sensor, light_sensor_diameter_mm, light_sensor_inset_mm)"
                 ))
             }
         }
@@ -844,6 +874,16 @@ fn parse_face_style(t: &toml::Table) -> Result<FaceStyle, String> {
             return Err(format!(
                 "minute dots (diameter {} mm, inset {i} mm) must fit in the {border} mm border outside the letter cells",
                 style.minute_dot_diameter_mm
+            ));
+        }
+    }
+    style.light_sensor_inset_mm = sensor_inset.unwrap_or(style.border_mm() / 2.0);
+    if style.light_sensor {
+        let (r, i, border) = (style.light_sensor_diameter_mm / 2.0, style.light_sensor_inset_mm, style.border_mm());
+        if i - r < 0.0 || i + r > border {
+            return Err(format!(
+                "light sensor hole (diameter {} mm, inset {i} mm) must fit in the {border} mm border outside the letter cells",
+                style.light_sensor_diameter_mm
             ));
         }
     }
@@ -1414,7 +1454,7 @@ mod tests {
         for l in [default_layout(), special("").unwrap()] {
             let svg = l.face_svg(false);
             assert!(svg.contains(r#"width="350mm" height="350mm" viewBox="0 0 350 350""#));
-            assert_eq!(svg.matches("<text ").count(), 2 * 256 + 4, "mask + Letters layer, + 4 dot numbers in Guides");
+            assert_eq!(svg.matches("<text ").count(), 2 * 256 + 5, "mask + Letters layer, + 5 hole labels in Guides");
             for (r, c) in [(0, 0), (0, 15), (15, 0), (7, 8), (15, 15)] {
                 // PCB: first LED centre 25 mm from the edge, 20 mm pitch.
                 let (x, y) = (25.0 + 20.0 * c as f64, 25.0 + 20.0 * r as f64 + 14.0 * 0.36);
@@ -1428,6 +1468,10 @@ mod tests {
                 assert_eq!(svg.matches(&dot).count(), 3, "{}: mask, Letters, Guides: {dot}", l.name);
             }
             assert!(svg.contains(">+1</text>") && svg.contains(">+4</text>"));
+            // Light sensor: 3 mm hole centred in the bottom border.
+            let sensor = r#"<circle cx="175.00" cy="342.50" r="1.50"/>"#;
+            assert_eq!(svg.matches(sensor).count(), 3, "{}: mask, Letters, Guides", l.name);
+            assert!(svg.contains(">light</text>"));
             assert!(svg.contains(r#"inkscape:label="Face (print)">"#));
             assert!(svg.contains(r#"inkscape:label="Letters" style="display:none""#));
             assert!(svg.contains(r#"inkscape:label="Guides" style="display:none""#));
@@ -1451,6 +1495,12 @@ mod tests {
         let off = Layout::parse(&DEFAULT.replace("minute_dots            = true", "minute_dots            = false")).unwrap();
         assert!(off.style.minute_dot_centres().is_empty());
         assert!(!off.face_svg(false).contains(r#"r="2.00""#));
+        // Same rules for the light-sensor hole.
+        assert!(bad("light_sensor_inset_mm    = 7.5", "light_sensor_inset_mm    = 16.0").contains("light sensor hole"));
+        let no_sensor =
+            Layout::parse(&DEFAULT.replace("light_sensor             = true", "light_sensor             = false")).unwrap();
+        assert_eq!(no_sensor.style.light_sensor_centre(), None);
+        assert!(!no_sensor.face_svg(false).contains(r#"r="1.50""#));
     }
 
     #[test]

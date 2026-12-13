@@ -25,8 +25,8 @@ Each SVG is the real size (350 mm square) and has three Inkscape layers:
 | Layer | Shown | Contents |
 |---|---|---|
 | Face (print) | yes | Black square with the letters knocked out. For printing on transparency film |
-| Letters | hidden | The 256 letters as text, plus the 4 minute dots as circles. **This is the layer to cut** |
-| Guides | hidden | Board outline, 20 mm cell grid, a circle at each LED centre, and the minute dots numbered +1 to +4 |
+| Letters | hidden | The 256 letters as text, plus the 4 minute dots and the light-sensor hole as circles. **This is the layer to cut** |
+| Guides | hidden | Board outline, 20 mm cell grid, a circle at each LED centre, the minute dots numbered +1 to +4, and the light-sensor hole |
 
 Size, letter spacing and font come from the `[face]` section of `layouts/default.toml`. The
 defaults are measured from the `wordclock-r1` PCB: 16 × 16 LEDs at a 20 mm pitch, centred on a
@@ -38,6 +38,11 @@ clockwise from the top-left as seen from the front. The face has a 4 mm round ho
 `minute_dots`, `minute_dot_diameter_mm` and `minute_dot_inset_mm` in `[face]`; the build refuses
 dots that don't fit in the border. Each dot needs its own light chamber behind it so it doesn't
 light the neighbouring letters, and the frame must leave the corners visible.
+
+**Light sensor.** A 3 mm hole centred left-to-right in the bottom border, 7.5 mm from the bottom
+edge, for the ambient-light sensor behind it (`light_sensor`, `light_sensor_diameter_mm`,
+`light_sensor_inset_mm`). Cut the **diffuser away** in front of it (a diffuser would spread the
+clock's own light into the sensor), and give it a sealed chamber in the baffle.
 
 ## Recommended stack
 

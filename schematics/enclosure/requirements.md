@@ -21,7 +21,7 @@ Status: **Decided** · **Open** · **Assumed** (proposed, not yet confirmed).
 | E4 | Face 350 × 350 mm; letters on a 20 mm grid, first LED centre 25 mm from each edge, matching the r1 PCB | Decided |
 | E5 | Face stack, front to back: 3 mm clear or smoked acrylic → blackout vinyl (cut from `<name>-mirrored.svg`) → diffuser (3 mm opal acrylic or film) → baffle grid (≈10–15 mm, 16 × 16 cells) → PCB | Assumed (`graphics/face-construction.md`) |
 | E6 | Baffle grid clears every LED and the PCB mounting holes, and keeps light from leaking into neighbouring letters | Open (design with the stack) |
-| E7 | **Minute LED dots in the four corners** (decided 2026-12-13): holes in the vinyl centred ≈7.5 mm from each edge, each with its own small light chamber in the baffle. The frame or bezel must leave the corners visible. Openings for a light sensor (D4) and the status LED (D9) still open | Decided (dots) / Open (others) |
+| E7 | **Minute LED dots in the four corners** and the **light-sensor hole** at the bottom centre of the border (decided 2026-12-13): holes in the vinyl (dots 4 mm, 7.5 mm from each edge; sensor 3 mm at 175 × 342.5 mm), each with its own sealed light chamber in the baffle. The diffuser is cut away in front of the sensor. The frame or bezel must leave the border's corners and bottom centre visible. Status LED opening (D9) still open | Decided (dots, sensor) / Open (status LED) |
 
 ## 3. Back
 
@@ -62,5 +62,5 @@ Status: **Decided** · **Open** · **Assumed** (proposed, not yet confirmed).
 
 1. Buy the 90° USB-C cable and a panel-mount USB-C extension; measure them.
 2. ~~Decide the hanging method and the stand~~: French cleat, nail option, easel (2026-12-13). Choose the cleat thickness (sets the spacers, E14b) and the easel angle.
-3. Fix the PCB mounting-hole pattern (E16) and settle the minute LED, light sensor and status LED openings (E7).
+3. Fix the PCB mounting-hole pattern (E16) and settle the status LED opening (E7); the minute dots and light sensor are decided.
 4. Model the enclosure around the board outline and the face stack.

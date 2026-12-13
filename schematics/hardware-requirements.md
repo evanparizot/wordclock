@@ -25,7 +25,7 @@ only the features that need something from the board; keep it in step with that 
 | Second-exact minute-LED blink | DS3231 INT/SQW → MCU EXTI pin | **Add** |
 | Store settings | AT24CS02 EEPROM on I2C1 (addr 0x50; DS3231 is 0x68) | Have |
 | Minute indicators (+1 to +4 past the five) | 4 LEDs on GPIO, holes in the face | **Add** / **Decide** position and drive (§4) |
-| Automatic brightness | Light sensor on an ADC pin, hole in the face | **Decide** (recommended: add footprint, fitting optional) |
+| Automatic brightness | I2C ambient-light sensor on I2C1, hole in the face | **Add** (decided 2026-12-13) |
 | Heartbeat / status | Status LED (`LED_STATUS`, on PA2) | Have. Covered by the face unless it gets a hole (**Decide**) |
 | Set time/date/settings from a computer | USB device (D+/D−, 1.5 kΩ D+ pull-up, ESD) | Have (CubeMX configures USB CDC). Firmware must use the 8 MHz HSE crystal for the 48 MHz USB clock |
 | Programming and debug | Tag-Connect TC2030 (SWDIO, SWCLK, NRST, SWO) | Have |
@@ -51,7 +51,7 @@ LOAD) before updating the schematic.
 | DS3231 INT/SQW (1 Hz) | PC10 (verify in CubeMX) | EXTI15_10, pull-up | — | **New:** U8 pin 3 is unconnected on the board. Open-drain, needs a pull-up (10 kΩ to 3.3 V). Gives the exact 1 Hz tick for the minute-LED blink (FEATURES K4) |
 | Minute LEDs 1–4 (white, corners) | PA5, PA1, PA2, PA3 = TIM2 CH1–CH4 (verify in CubeMX) | TIM2 PWM | PA1–PA4 | **Changed 2026-12-13:** white LEDs get PWM for brightness, so use the four TIM2 channels. Each drives an N-MOSFET (e.g. 2N7002) switching the LED + resistor from 5 V |
 | Status LED (moved) | PA4 | GPIO out | — | Moves off PA2 to free TIM2 CH3 (only if the status LED is kept, D9) |
-| Light sensor | PC0 | ADC (verify channel in CubeMX) | — | New (if chosen) |
+| Light sensor | — (I2C1, shared with the RTC and EEPROM) | I2C1 | — | **New**, no extra pin. Check its address doesn't clash with 0x50 (EEPROM) or 0x68 (RTC): VEML7700 0x10, BH1750 0x23/0x5C, OPT3001 0x44–0x47 are all fine |
 | HSE 8 MHz / LSE 32.768 kHz | PF0–PF1 / PC14–PC15 | RCC | firmware uses HSI | Use HSE if USB is used. LSE is unused (the DS3231 keeps time) |
 
 Firmware notes for this map: RTIC currently uses **EXTI1** as its software-task dispatcher,
@@ -79,7 +79,7 @@ so no button should use EXTI line 1 (or the dispatcher must move). Buttons on EX
 | ISET resistor (9.53 kΩ) | Check | Re-select after the brightness test |
 | Minute LEDs | **Add** (decided 2026-12-13) | White, one in each corner, centred ≈7.5 mm from the edges (the corner squares outside the letter cells are 15 × 15 mm). White LEDs (V<sub>f</sub> ≈ 2.8–3.2 V) can't run reliably from a 3.3 V GPIO: drive each from 5 V through an N-MOSFET and a resistor, PWM on TIM2 so their brightness can follow the matrix's day/night intensity. Each needs a small light shield so it doesn't glow into the neighbouring letters. Same LED part as the matrix if that's white too (D5) |
 | Status LED | **Decide** | Currently near the board centre, between letter cells; hidden behind the face. Move to the back, or give it a hole |
-| Light sensor | **Decide** | Phototransistor + load resistor to an ADC pin; needs a small hole or a thin spot in the face |
+| Light sensor | **Add** (decided 2026-12-13) | Digital ambient-light sensor (lux, eye-matched response, wide range; e.g. VEML7700, OPT3001, BH1750) plus a 100 nF decoupling capacitor, on the **front** of the PCB at (175, 342.5) mm, centred in the bottom border behind the 3 mm face hole. It must not see the matrix LEDs: keep it away from the letter cells, give it a sealed baffle chamber, and cut the diffuser away in front of it. Firmware also compensates for the display's own known brightness |
 
 ## 5. Mechanical (enclosure interface)
 
@@ -99,7 +99,7 @@ Tracked as D1–D9 in [`FEATURES.md`](../FEATURES.md); this list is the board-sp
 1. ~~Third button or USB serial~~: decided 2026-12-13, buttons **and** USB; **3 buttons** on r1 (SET, hour/−, minute/+). Their position on the enclosure is still open (item 6).
 2. **Matrix LED colour** (this sets the MAX7219 supply and ISET).
 3. ~~Minute LEDs~~: decided 2026-12-13, keep, white, four corners.
-4. **Light sensor:** add it (recommended, at least the footprint)?
+4. ~~Light sensor~~: decided 2026-12-13, an I2C ambient-light sensor at the bottom centre of the border.
 5. **Status LED:** keep, move to the back, or give it a hole in the face?
 6. ~~USB-C and button placement~~: decided 2026-12-13, buttons on the back toward the bottom; USB-C panel-mounted in the enclosure (back pocket + channel), board receptacle near the MCU. Still open: how the clock hangs or stands.
 7. **Build order:** fabricate the 160 mm `wordclock-proto-r1` (one 8 × 8 module plus the full controller) first to
@@ -109,7 +109,7 @@ Tracked as D1–D9 in [`FEATURES.md`](../FEATURES.md); this list is the board-sp
 
 1. Answer §6.
 2. Breadboard: MAX7219 at 5 V with a level shifter and the chosen LEDs, behind the real vinyl and
-   diffuser; light sensor if wanted.
+   diffuser; the light sensor's readings behind its hole with the display lit.
 3. Update the CubeMX file, then the schematic, then the firmware pin map (firmware follows the board).
 4. Lay out and fabricate the proto board; bring it up.
 5. Enclosure concept → r1 placement → r1 fabrication → enclosure details and baffle.

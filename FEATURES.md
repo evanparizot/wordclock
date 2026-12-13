@@ -49,7 +49,7 @@ update those two.
 |---|---|---|---|---|---|---|
 | B1 | Night dimming at fixed hours (9 PM–4:59 AM) | ✅ | — | `config.rs` | — | |
 | B2 | Brightness and night hours adjustable on the clock, saved | 📋 | EEPROM (on the board) | Settings struct, menu, EEPROM storage | — | Plan in `PROGRESS.md`; needs a way to set (D1) |
-| B3 | Automatic brightness from room light | ❓ | Light sensor on an ADC pin | Read and smooth the sensor | Small hole in the face | See D4 |
+| B3 | Automatic brightness from room light | 📋 | **I2C ambient-light sensor** (e.g. VEML7700, OPT3001, BH1750) on the existing I2C1 bus, on the front of the PCB at the bottom centre of the border (175, 342.5 mm) | Read about once a second; smooth over 10–30 s; logarithmic light → brightness curve between user min/max (EEPROM settings); hysteresis; minute dots follow via PWM. Fixed night hours (B1) stay as a fallback | 3 mm hole in the face, **generated in the face SVG** (`[face]` `light_sensor…`); diffuser cut away in front of it; own sealed baffle chamber so the clock's LEDs don't reach it | Decided 2026-12-13 (D4) |
 | B4 | Heartbeat dot blinking each second | ✅ | — | One matrix LED | — | Position under the new grids unchecked (Issue #5) |
 | B5 | LED colour | ❓ | Sets the MAX7219 supply and ISET resistor | — | Face and diffuser tested together | See D5 |
 | B6 | Status LED | ❓ | On the board (PA2) | Not used | Hidden behind the face unless given a hole | See D9 |
@@ -81,7 +81,7 @@ update those two.
 | D1 | How the clock is set (time, date, settings) | ~~Two buttons · third button · USB · buttons + USB~~ | **Decided 2026-12-13: buttons + USB**, setting time, date and timezone. **r1 has 3 buttons** (SET, hour/−, minute/+); a joystick was considered and rejected (hard to use from behind, mechanical load); a rotary encoder is the option for a later revision |
 | D2 | Daylight saving time | ~~Manual · automatic~~ | **Decided 2026-12-13: automatic**, from the timezone setting (S5); the RTC keeps UTC (K5) |
 | D3 | Minute LEDs | ~~Keep · drop~~ | **Decided 2026-12-13: keep, white, in the four corners.** Moves the PCB mounting holes (they sit in the corners now) |
-| D4 | Light sensor | Add · footprint only · none | Footprint only costs nothing |
+| D4 | Light sensor | ~~Add · footprint only · none~~ | **Decided 2026-12-13: add** an I2C ambient-light sensor behind a hole at the bottom centre of the border; fixed night hours kept as a fallback |
 | D5 | Letter LED colour | White · warm white · a colour | Test through the real vinyl and diffuser first |
 | D6 | Power | USB only · USB + battery | USB only assumed |
 | D7 | Network time | None · add Wi-Fi module | None assumed |

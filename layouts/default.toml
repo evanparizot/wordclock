@@ -52,6 +52,11 @@ font_weight  = "bold"
 minute_dots            = true
 minute_dot_diameter_mm = 4.0
 minute_dot_inset_mm    = 7.5
+# Ambient-light sensor hole, centred left-to-right in the bottom border; the
+# inset is from the bottom edge (default: middle of the border).
+light_sensor             = true
+light_sensor_diameter_mm = 3.0
+light_sensor_inset_mm    = 7.5
 
 [words]
 # Lead-in
