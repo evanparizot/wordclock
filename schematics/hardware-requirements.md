@@ -13,6 +13,9 @@ and an ERC was run (§8).
 
 ## 1. Feature → hardware
 
+The full feature list, with status and decisions, is in [`FEATURES.md`](../FEATURES.md). This table covers
+only the features that need something from the board; keep it in step with that file.
+
 | Firmware feature | Hardware it needs | Status |
 |---|---|---|
 | Show the time (16×16 word matrix) | 4× MAX7219, 256 LEDs, 20 mm pitch | Have (supply voltage: **Fix**, see §3) |
@@ -88,6 +91,8 @@ so no button should use EXTI line 1 (or the dispatcher must move). Buttons on EX
 | Baffle grid | Later | 16 × 16 cells at 20 mm, must clear the LEDs and the mounting holes |
 
 ## 6. Decisions needed
+
+Tracked as D1–D9 in [`FEATURES.md`](../FEATURES.md); this list is the board-specific view.
 
 1. **Third button** for date and settings, or rely on **USB serial** from a computer (or both)?
 2. **Matrix LED colour** (this sets the MAX7219 supply and ISET).

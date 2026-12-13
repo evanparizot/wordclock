@@ -103,4 +103,7 @@ Create `layouts/<name>.toml` (grid, words, `[time]`, or `extends = "default"` pl
 
 ## Progress Tracking
 
+`FEATURES.md` at the repo root lists every capability with its status and open decisions (D1–D9). It is the source for `schematics/hardware-requirements.md`; update both when a feature decision is made.
+
+
 `PROGRESS.md` at the repo root tracks development status, known issues, open questions, and a session log. Update it when starting or finishing a piece of work.

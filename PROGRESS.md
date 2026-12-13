@@ -10,6 +10,9 @@ Last updated: 2026-12-13
 
 ---
 
+
+Feature list and open feature decisions: [`FEATURES.md`](FEATURES.md).
+
 ## Current Focus
 
 _What's actively being worked on right now. Keep this short (1–3 items)._
@@ -216,4 +219,5 @@ _Newest first. One short entry per working session: what changed, what's next._
 - Drafted `schematics/hardware-requirements.md`: feature → hardware table, proposed pin map, power, LEDs, mechanical, decisions.
 - Found from the r1 files: MAX7219 on 3.3 V (issue #8), missing USB-C CC resistors (issue #9), asymmetric mounting holes and centre-mounted USB-C (issue #10). The board already has an EEPROM for settings, and USB is set up for serial (CDC).
 - **Next:** owner answers the decisions in §6; breadboard test of the MAX7219 at 5 V with a level shifter.
-- Owner upgraded to KiCad 10 and opened r1 (schematics converted; the PCB file not yet saved). Netlist identical before and after. With `kicad-cli` 10 confirmed issues #8 and #9, found #11 and #12, identified SW1 as the BOOT0 switch; ERC summary in `hardware-requirements.md` §8. Ignored KiCad's `.history/` and lock files; KiCad files get LF line endings via `.gitattributes`.
+- Owner upgraded to KiCad 10 and opened r1 (schematics and board converted, committed separately as a format-only change). Netlist identical before and after. With `kicad-cli` 10 confirmed issues #8 and #9, found #11 and #12, identified SW1 as the BOOT0 switch; ERC summary in `hardware-requirements.md` §8. Ignored KiCad's `.history/` and lock files; KiCad files get LF line endings via `.gitattributes`.
+- Created `FEATURES.md`: every capability with status, board / firmware / enclosure impact, and decisions D1–D9.
