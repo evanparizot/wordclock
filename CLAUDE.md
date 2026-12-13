@@ -8,7 +8,7 @@ A DIY word clock that spells out the time using words (e.g., "IT IS FIVE PAST TH
 - **`firmware/`** — Rust embedded firmware for the STM32F303 microcontroller
 - **`layouts/`** — Clock-face layout files (letter grid + word positions); single source of truth for LED bitmasks
 - **`tools/layout/`** — Host-side Rust library that parses layout files and generates Rust constants
-- **`schematics/`** — KiCad PCB schematics (two revisions: `wordclock-proto-r1` and `wordclock-r1`)
+- **`schematics/`** — KiCad PCB schematics (two revisions: `wordclock-proto-r1` and `wordclock-r1`) and `hardware-requirements.md` (what the board must provide, proposed pin map, open hardware decisions)
 - **`graphics/`** — `face-construction.md` (how to build the physical face: vinyl, acrylic, diffuser, baffle) and early letter-grid drafts; the face SVGs themselves are generated from `layouts/` by every build
 - **`datasheets/`** — Reference PDFs for components (STM32F303, DS3231, MAX7219)
 

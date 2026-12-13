@@ -65,7 +65,7 @@ _What's actively being worked on right now. Keep this short (1–3 items)._
 | ⬜ | Real dates for `am` events | Commented out in `layouts/am.toml` until the dates are known |
 | ⬜ | Way to set the date (button combo? set on flash?) | Issue #7 |
 | ✅ | Night dimming moved to 9 PM – 4:59 AM (was 10 PM – 5:59 AM), the same hours as the default face's "AT NIGHT" | 2026-12-13, `config/mod.rs` |
-| ⬜ | Runtime settings: brightness and night hours adjustable on the clock | Plan: (1) group the `config/mod.rs` constants into a `Settings` struct with `Settings::DEFAULT` as the factory defaults; (2) keep the active settings in RTIC shared state and have the render loop read them; (3) save to a reserved flash page (the STM32F303 has no EEPROM, the DS3231 has no general-purpose memory; about 10,000 writes is plenty); (4) settings menu with the two buttons. Choose one convention for hour ranges a user edits: dimming's end hour is exclusive, layout periods' is inclusive |
+| ⬜ | Runtime settings: brightness and night hours adjustable on the clock | Plan: (1) group the `config.rs` constants into a `Settings` struct with `Settings::DEFAULT` as the factory defaults; (2) keep the active settings in RTIC shared state and have the render loop read them; (3) save to the AT24CS02 EEPROM already on the r1 board (I2C1, address 0x50). Corrected 2026-12-13: an earlier version of this plan said a flash page was needed; (4) settings menu with the two buttons. Choose one convention for hour ranges a user edits: dimming's end hour is exclusive, layout periods' is inclusive |
 | ⬜ | Replace `.unwrap()` on SPI/I2C writes with error handling / recovery | `clock.rs` — a bus glitch currently panics |
 | ⬜ | Standalone panic handler (e.g. `panic-halt` / reset) for builds without a debugger | `panic-semihosting` faults when no debugger is attached |
 | ⬜ | Reset seconds when setting time via buttons | Confirm desired behavior |
@@ -84,6 +84,8 @@ _What's actively being worked on right now. Keep this short (1–3 items)._
 | ✅ | `wordclock-proto-r1` schematic + routed PCB | #4. **Not fabricated** |
 | ✅ | `wordclock-r1` schematic + routed PCB | #4. **Not fabricated** |
 | ⬜ | Add hour/minute buttons + minute LEDs to the board schematics before fab | Issue #4 |
+| 🚧 | Hardware requirements (inputs, outputs, sensors, power, mechanical; proposed pin map) | Draft: `schematics/hardware-requirements.md`, 2026-12-13. Waiting on the decisions in its §6 |
+| ⬜ | Fabricate `wordclock-proto-r1` first to check the electronics | Cheaper than the 350 mm board; needs the same power fixes |
 | ⬜ | Fabricate and bring up a board | No board has been made yet |
 | ⬜ | Gerbers / fab outputs | `out/` is gitignored — nothing committed |
 | ⬜ | Enclosure design | `enclosure/wordclock.FCStd` is a ~1 KB placeholder |
@@ -134,6 +136,9 @@ _What's actively being worked on right now. Keep this short (1–3 items)._
 | 4 | Neither KiCad board has the hour/minute buttons or the 4 minute LEDs the firmware drives; PB3 is wired as `TRACESWO` on both, but the firmware uses it as the minute button | Hardware/Firmware | ⬜ Open |
 | 6 | ~~7:31–7:34 (every hour) showed "HALF PAST *next hour*"~~: the hour match switched at :31 while HALF PAST ran to :34 | Firmware | ✅ Fixed 2026-12-13 (`next_hour_from`; regression test) |
 | 7 | Nothing sets the RTC **date**: buttons only change hour/minute, and after a battery loss the DS3231 resets to 2000-01-01, so events won't fire on the right day | Firmware | ⬜ Open |
+| 8 | MAX7219 `V+` appears tied to +3.3 V; datasheet requires 4.0–5.5 V. Fix: 5 V supply + 3.3→5 V level shifter (e.g. 74AHCT125). Confirm in KiCad | Hardware | ⬜ Open |
+| 9 | No 5.1 kΩ CC1/CC2 resistors found on the USB-C receptacle; USB-C-to-C chargers won't power the board. Confirm in KiCad | Hardware | ⬜ Open |
+| 10 | r1 mounting holes are not symmetric (up to 3.6 mm off); USB-C and SW1 are at the board centre on the back | Hardware/Mechanical | ⬜ Open |
 | 5 | Heartbeat (`clock.rs`: module 3, row 7, bit 7) is probably grid (15, 8), the **N** of NIGHT, not a corner; it can't be seen blinking while AT NIGHT is lit. Not checked on hardware | Firmware | ⬜ Open |
 
 ---
@@ -204,3 +209,8 @@ _Newest first. One short entry per working session: what changed, what's next._
 - Every build now writes `<name>.svg`, the printed face at real size, with print / letters / guides layers. Sizes come from the r1 PCB (measured: 16×16 LEDs at 20 mm, centred on a 350 mm board).
 - **Next:** open the SVGs and check the look; choose a manufacturing method and font.
 - Documented face construction (vinyl on acrylic) in `graphics/face-construction.md`; added mirrored SVG output.
+
+### 2026-12-13 (hardware)
+- Drafted `schematics/hardware-requirements.md`: feature → hardware table, proposed pin map, power, LEDs, mechanical, decisions.
+- Found from the r1 files: MAX7219 on 3.3 V (issue #8), missing USB-C CC resistors (issue #9), asymmetric mounting holes and centre-mounted USB-C (issue #10). The board already has an EEPROM for settings, and USB is set up for serial (CDC).
+- **Next:** owner answers the decisions in §6; breadboard test of the MAX7219 at 5 V with a level shifter.
