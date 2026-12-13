@@ -136,9 +136,11 @@ _What's actively being worked on right now. Keep this short (1–3 items)._
 | 4 | Neither KiCad board has the hour/minute buttons or the 4 minute LEDs the firmware drives; PB3 is wired as `TRACESWO` on both, but the firmware uses it as the minute button | Hardware/Firmware | ⬜ Open |
 | 6 | ~~7:31–7:34 (every hour) showed "HALF PAST *next hour*"~~: the hour match switched at :31 while HALF PAST ran to :34 | Firmware | ✅ Fixed 2026-12-13 (`next_hour_from`; regression test) |
 | 7 | Nothing sets the RTC **date**: buttons only change hour/minute, and after a battery loss the DS3231 resets to 2000-01-01, so events won't fire on the right day | Firmware | ⬜ Open |
-| 8 | MAX7219 `V+` appears tied to +3.3 V; datasheet requires 4.0–5.5 V. Fix: 5 V supply + 3.3→5 V level shifter (e.g. 74AHCT125). Confirm in KiCad | Hardware | ⬜ Open |
-| 9 | No 5.1 kΩ CC1/CC2 resistors found on the USB-C receptacle; USB-C-to-C chargers won't power the board. Confirm in KiCad | Hardware | ⬜ Open |
+| 8 | MAX7219 `V+` is tied to +3.3 V on all four chips (confirmed by netlist); datasheet requires 4.0–5.5 V. Fix: 5 V supply + 3.3→5 V level shifter (e.g. 74AHCT125) | Hardware | ⬜ Open |
+| 9 | USB-C CC is unconnected (confirmed): the schematic uses the `USB_C_Plug` symbol with a receptacle footprint. Swap to a receptacle symbol, 5.1 kΩ on CC1 and CC2; otherwise USB-C-to-C chargers won't power the board | Hardware | ⬜ Open |
 | 10 | r1 mounting holes are not symmetric (up to 3.6 mm off); USB-C and SW1 are at the board centre on the back | Hardware/Mechanical | ⬜ Open |
+| 11 | Firmware and r1 board disagree on pins: I2C1 SCL is PB8 on the board (firmware PB6); PA2 is the board's status LED (firmware uses it for minute LED 2). Firmware should follow the board | Firmware | ⬜ Open |
+| 12 | KiCad 10 can't find the custom `Evan` library (U7, MP2359 buck). Move it into the repo as a project library | Hardware | ⬜ Open |
 | 5 | Heartbeat (`clock.rs`: module 3, row 7, bit 7) is probably grid (15, 8), the **N** of NIGHT, not a corner; it can't be seen blinking while AT NIGHT is lit. Not checked on hardware | Firmware | ⬜ Open |
 
 ---
@@ -214,3 +216,4 @@ _Newest first. One short entry per working session: what changed, what's next._
 - Drafted `schematics/hardware-requirements.md`: feature → hardware table, proposed pin map, power, LEDs, mechanical, decisions.
 - Found from the r1 files: MAX7219 on 3.3 V (issue #8), missing USB-C CC resistors (issue #9), asymmetric mounting holes and centre-mounted USB-C (issue #10). The board already has an EEPROM for settings, and USB is set up for serial (CDC).
 - **Next:** owner answers the decisions in §6; breadboard test of the MAX7219 at 5 V with a level shifter.
+- Owner upgraded to KiCad 10 and opened r1 (schematics converted; the PCB file not yet saved). Netlist identical before and after. With `kicad-cli` 10 confirmed issues #8 and #9, found #11 and #12, identified SW1 as the BOOT0 switch; ERC summary in `hardware-requirements.md` §8. Ignored KiCad's `.history/` and lock files; KiCad files get LF line endings via `.gitattributes`.

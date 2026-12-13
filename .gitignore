@@ -227,3 +227,7 @@ bom/
 out/
 
 # End of https://www.toptal.com/developers/gitignore/api/kicad
+
+# KiCad 9+/10: lock files and the local history folder (it has its own .git)
+*.lck
+.history/

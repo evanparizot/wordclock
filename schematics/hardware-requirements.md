@@ -8,8 +8,8 @@ Status of each item: **Have** = in the `wordclock-r1` schematic now · **Fix** =
 needs changing · **Add** = missing · **Decide** = owner decision needed.
 
 Sources: `wordclock-r1` schematic and PCB, `schematics.ioc`, firmware `setup.rs` / `main.rs`
-(as of 2026-12-13). Connectivity was read from the KiCad files without a netlist export
-(no `kicad-cli` here), so items marked "confirm" should be checked in KiCad.
+(as of 2026-12-13). Schematic facts were confirmed from a netlist exported with `kicad-cli` 10.0.8,
+and an ERC was run (§8).
 
 ## 1. Feature → hardware
 
@@ -22,7 +22,7 @@ Sources: `wordclock-r1` schematic and PCB, `schematics.ioc`, firmware `setup.rs`
 | Store settings | AT24CS02 EEPROM on I2C1 (addr 0x50; DS3231 is 0x68) | Have |
 | Minute indicators (+1 to +4 past the five) | 4 LEDs on GPIO, holes in the face | **Add** / **Decide** position and drive (§4) |
 | Automatic brightness | Light sensor on an ADC pin, hole in the face | **Decide** (recommended: add footprint, fitting optional) |
-| Heartbeat / status | Status LED (`LED_STATUS`) | Have. Covered by the face unless it gets a hole (**Decide**) |
+| Heartbeat / status | Status LED (`LED_STATUS`, on PA2) | Have. Covered by the face unless it gets a hole (**Decide**) |
 | Set time/date/settings from a computer | USB device (D+/D−, 1.5 kΩ D+ pull-up, ESD) | Have (CubeMX configures USB CDC). Firmware must use the 8 MHz HSE crystal for the 48 MHz USB clock |
 | Programming and debug | Tag-Connect TC2030 (SWDIO, SWCLK, NRST, SWO) | Have |
 
@@ -37,16 +37,16 @@ LOAD) before updating the schematic.
 | MAX7219 CLK | PB13 | SPI2_SCK (AF5) | PB13 | — |
 | MAX7219 DIN | PB15 | SPI2_MOSI (AF5) | PB15 | — |
 | MAX7219 LOAD | PB12 | GPIO out | PB12 | — |
-| (SPI2 MISO) | PB14 | — | configured, unused | Free it: the MAX7219 chain needs no MISO |
-| RTC + EEPROM SCL / SDA | PB6 / PB7 | I2C1 (AF4) | PB6 / PB7 | — |
+| (SPI2 MISO) | PB14 | SPI2_MISO | configured, unused | On the board it's wired to the last MAX7219's DOUT. Harmless; firmware can ignore it |
+| RTC + EEPROM SCL / SDA | **PB8** / PB7 | I2C1 (AF4) | **PB6** / PB7 | **Firmware moves SCL to PB8**: the board wires SCL to PB8 (both are valid I2C1_SCL pins) |
 | USB D− / D+ | PA11 / PA12 | USB FS | — | — |
 | SWDIO / SWCLK / SWO | PA13 / PA14 / PB3 | SYS | — | **PB3 stays SWO** (it's wired to the Tag-Connect) |
 | Button: hour / up | PA0 | EXTI0 | PA0 | — |
 | Button: minute / down | PC4 | EXTI4 | **PB3** | **Move off PB3** (SWO conflict, Issue #4) |
 | Button: set / mode | PC5 | EXTI9_5 | — | New (if chosen, §6) |
-| Minute LEDs 1–4 | PA1–PA4 | GPIO out | PA1–PA4 | — (drive circuit depends on LED colour, §4) |
+| Minute LEDs 1–4 | PA1, PA3, PA4, PA5 | GPIO out | PA1–PA4 | **Firmware moves minute LED 2 from PA2 to PA5**: the board uses PA2 for the status LED. Drive circuit depends on LED colour (§4) |
 | Light sensor | PC0 | ADC (verify channel in CubeMX) | — | New (if chosen) |
-| Status LED | `LED_STATUS` net | GPIO out | — | Confirm which pin it is on |
+| Status LED | PA2 | GPIO out | used as minute LED 2 | Board: `LED_STATUS` (D500) on PA2 |
 | HSE 8 MHz / LSE 32.768 kHz | PF0–PF1 / PC14–PC15 | RCC | firmware uses HSI | Use HSE if USB is used. LSE is unused (the DS3231 keeps time) |
 
 Firmware notes for this map: RTIC currently uses **EXTI1** as its software-task dispatcher,
@@ -58,12 +58,13 @@ so no button should use EXTI line 1 (or the dispatcher must move). Buttons on EX
 | Item | Status | Notes |
 |---|---|---|
 | USB-C receptacle (GCT USB4115-03-C), 1 A polyfuse, USBLC6 ESD | Have | |
-| CC1/CC2 5.1 kΩ pull-downs | **Fix (confirm)** | Not found in the schematic. Without them USB-C-to-C chargers supply no power |
+| CC1/CC2 5.1 kΩ pull-downs | **Fix (confirmed)** | The schematic uses the `USB_C_Plug` symbol (one CC pin plus VCONN) with the receptacle footprint, and CC is unconnected. Swap to a receptacle symbol (e.g. `USB_C_Receptacle_USB2.0_16P`) and put 5.1 kΩ to GND on CC1 and on CC2. Without them USB-C-to-C chargers supply no power |
 | 3.3 V buck (MP2359, ≈1.2 A max) for MCU, RTC, EEPROM | Have | |
-| **MAX7219 supply** | **Fix (confirm)** | The LED-array sheet ties the MAX7219 `V+` to +3.3 V. The datasheet requires **4.0–5.5 V**. Recommended: power the MAX7219s from 5 V (VBUS after the fuse), not from the buck |
+| **MAX7219 supply** | **Fix (confirmed)** | All four MAX7219s (U1–U4) have the MAX7219 `V+` to +3.3 V. The datasheet requires **4.0–5.5 V**. Recommended: power the MAX7219s from 5 V (VBUS after the fuse), not from the buck |
 | Logic levels 3.3 V → MAX7219 at 5 V | **Add** | At 5 V the MAX7219 needs ≥ 3.5 V for a logic high. Add a 5 V-powered buffer such as a 74AHCT125 on CLK, DIN and LOAD (MAX7219 DOUT→DIN between chips is already 5 V) |
 | Power budget | Check | ISET = 9.53 kΩ (≈ 40 mA segment current). All 256 LEDs at full intensity could approach ~1.3 A; normal clock use is far lower. Firmware should cap intensity and never light every LED |
-| SW1 (slide switch, SPDT) and Q (AO3401A P-FET) | Confirm | Purpose not clear from the files (power switch / reverse protection / USB pull-up control?). Document it |
+| SW1 (slide switch) | Have | **BOOT0 select**: switches BOOT0 (through R1) between 3.3 V and GND. In the BOOT0=1 position the STM32's built-in bootloader starts, which on the F303xC can load firmware over USB (DFU) without a debug probe; check AN2606. Must be reachable, or at least documented, once the clock is closed up |
+| Q1 (AO3401A P-FET) + D501 | Have | Reverse-polarity protection on the 5 V input |
 
 ## 4. LEDs and optics
 
@@ -105,3 +106,26 @@ so no button should use EXTI line 1 (or the dispatcher must move). Buttons on EX
 3. Update the CubeMX file, then the schematic, then the firmware pin map (firmware follows the board).
 4. Lay out and fabricate the proto board; bring it up.
 5. Enclosure concept → r1 placement → r1 fabrication → enclosure details and baffle.
+
+## 8. KiCad check results (2026-12-13, `wordclock-r1` schematic, KiCad 10.0.8)
+
+The KiCad 7 → 10 conversion changed nothing electrically: same 320 parts, 164 nets, identical
+connectivity (one net name re-escaped). The ERC reports 368 items, mostly from older files:
+
+| Count | ERC item | Meaning |
+|---|---|---|
+| 237 | `endpoint_off_grid` | Drawn on a different grid in KiCad 7. Cosmetic |
+| 92 | `lib_symbol_mismatch` | The library symbols changed since KiCad 7. Review "Update symbols from library" separately |
+| 32 | `unconnected_wire_endpoint` | Dangling wire ends: check each, one could be a missing connection |
+| 5 + 1 | `power_pin_not_driven` / `pin_not_driven` | Usually just missing `PWR_FLAG` symbols |
+| 1 | `lib_symbol_issues` | Library `Evan` (U7, the MP2359 buck) isn't in KiCad 10's library table. Move it into the repo as a project library |
+
+Board (`wordclock.kicad_pcb`, DRC with KiCad 10.0.8): placement and routing unchanged by the conversion
+(same 320 footprints in the same places, same tracks, 370 vias). 317 DRC items, of which:
+
+| Count | DRC item | Meaning |
+|---|---|---|
+| 199 | `lib_footprint_mismatch` | Library footprints changed since KiCad 7. Don't bulk-update during the upgrade |
+| 57 + 51 | `clearance` / `hole_clearance` | Mostly GND vias inside the +3.3 V plane on In1.Cu with 0 mm clearance: probably a stale zone fill. Refill zones (B) and re-run before trusting these |
+| 7 | `unconnected_items` | **Real:** rows 1–4 of LED array 4 (D242–D245) aren't connected to their tracks; the USB-C shield pads aren't connected to anything (tie them to GND) |
+| 5 + 4 | `track_dangling` / `via_dangling` | Leftover track and via stubs |
