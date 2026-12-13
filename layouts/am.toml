@@ -1,34 +1,45 @@
 # Adrian & Morgan: the default clock plus personal messages on special dates.
 #
 # `extends = "default"` inherits the words and time rules from default.toml; this file
-# has its own grid (the default face plus the names and messages) and adds words and
-# events. Every word, including the inherited ones, is located in this grid, and the
-# build fails with a clear message if a word doesn't fit or collides with a time word.
+# has its own grid (the time words packed into the top 12 rows, the messages in the
+# bottom 4 so they read after the time: "... IN THE EVENING  HAPPY BIRTHDAY ADRIAN")
+# and adds words and events. Every word, including the inherited ones, is located in
+# this grid; words that appear twice need this grid's row (and col) below. The build
+# fails with a clear message if a word doesn't fit or collides with a time word.
 
 extends = "default"
 name = "am"
 
 grid = """
-ITxISxHA LFxTENxx
-AxQUARTE Rxxxxxxx
-TWENTYxF IVExxxxx
-HAPPYxxx BIRTHDAY
-xxxxxANN IVERSARY
-xTOxPAST MORGANxx
-xxxxxxAN DxADRIAN
-THREExxx TWOxxONE
+.IT.IS.H ALF.TEN.
+...A...Q UARTER..
+..TWENTY ..FIVE..
+...PAST. ...TO...
+.ONE..TW O.THREE.
+.FOUR..F IVE.SIX.
+..SEVEN. .EIGHT..
+.NINE.TE N.ELEVEN
 
-xxSEVENx xxEIGHTx
-FOURxxTW ELVEFIVE
-xxSIXxxx NINExxxx
-ELEVENxx xxxTENxx
-xxxxxxxx xxOCLOCK
-INxTHExM ORNINGxx
-AFTERNOO NEVENING
-xxATxMID NIGHTxxx
+.TWELVE. .OCLOCK.
+.IN.THE. MORNING.
+....AFTE RNOON...
+EVENING. AT.NIGHT
+.HAPPY.B IRTHDAY.
+...ANNIV ERSARY..
+..ADRIAN ...AND..
+.....MOR GAN.....
 """
 
 [words]
+# Positions of repeated words in this grid (overrides default.toml's).
+FIVE_MIN  = { row = 2 }
+TEN_MIN   = { row = 0 }
+A         = { row = 1, col = 3 }
+FIVE_HOUR = { row = 5 }
+TEN_HOUR  = { row = 7 }
+IN        = { row = 9, col = 1 }
+
+# Messages
 HAPPY       = {}
 BIRTHDAY    = {}
 ANNIVERSARY = {}

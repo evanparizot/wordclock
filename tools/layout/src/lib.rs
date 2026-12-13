@@ -9,8 +9,8 @@
 //!
 //! # 16 lines of 16 characters. Whitespace inside a line is ignored, so the
 //! # boundary between MAX7219 modules can be shown with a space.
-//! # Uppercase letters are face letters; anything else (e.g. `x`) is filler
-//! # and never matches a word.
+//! # Uppercase letters are face letters; anything else (e.g. `.`) is a placeholder
+//! # that never matches a word and gets a generated filler letter (see below).
 //! grid = """
 //! ITxISxHA LFxTENxx
 //! ...
@@ -38,6 +38,13 @@
 //! ```
 //!
 //! Event words may not share a letter with any time word, or the sentence would be garbled.
+//!
+//! # Filler letters
+//!
+//! Every placeholder gets a generated letter for the printed face ([`Layout::face`]):
+//! weighted by English letter frequency, never the same as any of its 8 neighbours,
+//! and never spelling one of the layout's words (so the face can't show a stray "ONE").
+//! Generation is deterministic; set `filler_seed = <n>` to get a different set of letters.
 //!
 //! # Special configurations: `extends`
 //!
@@ -113,6 +120,8 @@ pub struct Layout {
     pub time: Option<TimeRules>,
     /// Extra words lit all day on particular dates.
     pub events: Vec<Event>,
+    /// The printed face: `grid` with every placeholder replaced by a generated letter.
+    pub face: Vec<Vec<char>>,
 }
 
 /// An `[[event]]`: extra words lit all day on `month`-`day`, every year.
@@ -225,7 +234,7 @@ impl Layout {
 
     fn from_table(doc: toml::Table) -> Result<Layout, String> {
         for key in doc.keys() {
-            if !matches!(key.as_str(), "name" | "grid" | "words" | "time" | "event") {
+            if !matches!(key.as_str(), "name" | "grid" | "words" | "time" | "event" | "filler_seed") {
                 return Err(format!("unknown top-level key `{key}`"));
             }
         }
@@ -275,7 +284,16 @@ impl Layout {
             }
         };
 
-        Ok(Layout { name, grid, words, time, events })
+        let seed = match doc.get("filler_seed") {
+            None => 0,
+            Some(v) => v
+                .as_integer()
+                .filter(|n| *n >= 0)
+                .ok_or("`filler_seed` must be a non-negative integer")? as u64,
+        };
+        let face = generate_face(&grid, &words, seed)?;
+
+        Ok(Layout { name, grid, words, time, events, face })
     }
 
     /// Word texts in reading order (top to bottom, left to right), the way the face reads.
@@ -350,6 +368,16 @@ impl Layout {
             }
         }
         let _ = writeln!(out, "\n    {free} of {} cells free (not part of any word)", GRID_SIZE * GRID_SIZE);
+
+        let _ = writeln!(out, "\nPRINTED FACE  (placeholders filled with generated letters)\n");
+        for (r, line) in self.face.iter().enumerate() {
+            let left: String = line[..MODULE_SIZE].iter().collect();
+            let right: String = line[MODULE_SIZE..].iter().collect();
+            let _ = writeln!(out, "    {left} {right}");
+            if r == MODULE_SIZE - 1 {
+                let _ = writeln!(out);
+            }
+        }
 
         // Times
         match &self.time {
@@ -483,6 +511,100 @@ fn fmt_phrase(p: &Phrase) -> String {
         })
         .collect();
     format!("[{}]", modules.join(", "))
+}
+
+/// English letter frequencies (per 10,000), so filler looks like ordinary text.
+const LETTER_WEIGHTS: [(char, u32); 26] = [
+    ('E', 1270), ('T', 906), ('A', 817), ('O', 751), ('I', 697), ('N', 675), ('S', 633),
+    ('H', 609), ('R', 599), ('D', 425), ('L', 403), ('C', 278), ('U', 276), ('M', 241),
+    ('W', 236), ('F', 223), ('G', 202), ('Y', 197), ('P', 193), ('B', 149), ('V', 98),
+    ('K', 77), ('J', 15), ('X', 15), ('Q', 10), ('Z', 7),
+];
+
+/// splitmix64: tiny, deterministic on every platform.
+struct Rng(u64);
+impl Rng {
+    fn next(&mut self) -> u64 {
+        self.0 = self.0.wrapping_add(0x9E37_79B9_7F4A_7C15);
+        let mut z = self.0;
+        z = (z ^ (z >> 30)).wrapping_mul(0xBF58_476D_1CE4_E5B9);
+        z = (z ^ (z >> 27)).wrapping_mul(0x94D0_49BB_1331_11EB);
+        z ^ (z >> 31)
+    }
+}
+
+/// Fill every placeholder (non-uppercase cell) with a letter that differs from all 8
+/// neighbours and doesn't complete any of the layout's words horizontally.
+fn generate_face(grid: &[Vec<char>], words: &[Word], seed: u64) -> Result<Vec<Vec<char>>, String> {
+    let is_placeholder = |c: char| !c.is_ascii_uppercase();
+    // Single letters (like "A") are excluded, or filler could never use them.
+    let mut vocab: Vec<Vec<char>> = words
+        .iter()
+        .filter(|w| w.text.len() > 1)
+        .map(|w| w.text.chars().collect())
+        .collect();
+    vocab.sort();
+    vocab.dedup();
+
+    let mut face: Vec<Vec<Option<char>>> = grid
+        .iter()
+        .map(|row| row.iter().map(|&c| (!is_placeholder(c)).then_some(c)).collect())
+        .collect();
+    let mut rng = Rng(seed ^ 0x5745_4F52_4443_4C4B); // "WEORDCLK"
+
+    for r in 0..GRID_SIZE {
+        for c in 0..GRID_SIZE {
+            if face[r][c].is_some() {
+                continue;
+            }
+            let mut neighbours = Vec::new();
+            for dr in -1i32..=1 {
+                for dc in -1i32..=1 {
+                    let (nr, nc) = (r as i32 + dr, c as i32 + dc);
+                    if (dr, dc) != (0, 0) && (0..GRID_SIZE as i32).contains(&nr) && (0..GRID_SIZE as i32).contains(&nc) {
+                        if let Some(ch) = face[nr as usize][nc as usize] {
+                            neighbours.push(ch);
+                        }
+                    }
+                }
+            }
+            let spells_word = |face: &Vec<Vec<Option<char>>>, ch: char| {
+                vocab.iter().any(|w| {
+                    let len = w.len();
+                    (c.saturating_sub(len - 1)..=c.min(GRID_SIZE - len)).any(|start| {
+                        (0..len).all(|i| {
+                            let cell = if start + i == c { Some(ch) } else { face[r][start + i] };
+                            cell == Some(w[i])
+                        })
+                    })
+                })
+            };
+            let allowed: Vec<(char, u32)> = LETTER_WEIGHTS
+                .iter()
+                .copied()
+                .filter(|(ch, _)| !neighbours.contains(ch) && !spells_word(&face, *ch))
+                .collect();
+            let total: u32 = allowed.iter().map(|(_, w)| w).sum();
+            if total == 0 {
+                return Err(format!("no filler letter fits at (row {r}, col {c})"));
+            }
+            let mut pick = (rng.next() % total as u64) as u32;
+            let ch = allowed
+                .iter()
+                .find(|(_, w)| {
+                    if pick < *w {
+                        true
+                    } else {
+                        pick -= w;
+                        false
+                    }
+                })
+                .unwrap()
+                .0;
+            face[r][c] = Some(ch);
+        }
+    }
+    Ok(face.into_iter().map(|row| row.into_iter().map(Option::unwrap).collect()).collect())
 }
 
 fn or_into(out: &mut Phrase, p: &Phrase) {
@@ -772,36 +894,9 @@ mod tests {
         assert_eq!(led_position(15, 15), (3, 7, 0));
     }
 
-    // Golden values copied from the hand-written constants in
-    // firmware/src/config/default.rs before it switched to generated words.
-    #[test]
-    fn matches_hand_written_hours() {
-        assert_eq!(w("ONE"), [E, [0, 0, 0, 0, 0, 0, 0, 0b00000111], E, E]);
-        assert_eq!(w("THREE"), [[0, 0, 0, 0, 0, 0, 0, 0b11111000], E, E, E]);
-        assert_eq!(w("FIVE_HOUR"), [E, E, E, [0, 0b00001111, 0, 0, 0, 0, 0, 0]]);
-        assert_eq!(w("TEN_HOUR"), [E, E, E, [0, 0, 0, 0b00011100, 0, 0, 0, 0]]);
-        assert_eq!(
-            w("TWELVE"),
-            [E, E, [0, 0b00000011, 0, 0, 0, 0, 0, 0], [0, 0b11110000, 0, 0, 0, 0, 0, 0]]
-        );
-    }
-
-    #[test]
-    fn matches_hand_written_minutes_and_modifiers() {
-        assert_eq!(w("O_CLOCK"), [E, E, E, [0, 0, 0, 0, 0b0011_1111, 0, 0, 0]]);
-        assert_eq!(
-            w("AFTERNOON"),
-            [E, E, [0, 0, 0, 0, 0, 0, 0b11111111, 0], [0, 0, 0, 0, 0, 0, 0b10000000, 0]]
-        );
-        assert_eq!(
-            w("FIVE_MIN"),
-            [[0, 0, 0b00000001, 0, 0, 0, 0, 0], [0, 0, 0b11100000, 0, 0, 0, 0, 0], E, E]
-        );
-    }
-
     #[test]
     fn ambiguous_word_is_rejected() {
-        let src = DEFAULT.replace("FIVE_HOUR = { text = \"FIVE\", row = 9 }", "FIVE = {}");
+        let src = DEFAULT.replace("FIVE_HOUR = { text = \"FIVE\", row = 6 }", "FIVE = {}");
         let err = Layout::parse(&src).unwrap_err();
         assert!(err.contains("ambiguous"), "{err}");
     }
@@ -905,7 +1000,9 @@ mod tests {
         assert!(l.word("QUARTER").is_some(), "inherits base words");
         assert!(l.word("HAPPY").is_some(), "adds its own words");
         assert!(l.time.is_some(), "inherits [time]");
-        assert_eq!(l.frame(7, 30), default_layout().frame(7, 30));
+        let d = default_layout();
+        let read = |l: &Layout| l.sentence(&l.time.as_ref().unwrap().words_at(7, 30));
+        assert_eq!(read(&l), read(&d), "same sentence, different grid");
     }
 
     #[test]
@@ -959,6 +1056,109 @@ mod tests {
         assert_eq!(first_time.trim(), "00:00–00:04  IT IS TWELVE OCLOCK AT NIGHT");
         assert_eq!(report.lines().filter(|x| x.trim_start().starts_with(|c: char| c.is_ascii_digit()) && x.contains('–')).count(), 288);
         assert!(report.contains("03-14  Adrian's birthday  →  + HAPPY BIRTHDAY ADRIAN"));
-        assert!(report.contains("e.g. 12:00  IT IS HAPPY BIRTHDAY ADRIAN TWELVE OCLOCK IN THE AFTERNOON"));
+        assert!(report.contains("e.g. 12:00  IT IS TWELVE OCLOCK IN THE AFTERNOON HAPPY BIRTHDAY ADRIAN"));
+    }
+
+    /// What the clock should say, worked out independently of any layout file.
+    fn expected_sentence(hour: u32, minute: u32) -> String {
+        const HOURS: [&str; 12] = [
+            "TWELVE", "ONE", "TWO", "THREE", "FOUR", "FIVE", "SIX", "SEVEN", "EIGHT", "NINE", "TEN", "ELEVEN",
+        ];
+        const MINUTES: [&str; 12] = [
+            "", "FIVE PAST", "TEN PAST", "A QUARTER PAST", "TWENTY PAST", "TWENTY FIVE PAST",
+            "HALF PAST", "TWENTY FIVE TO", "TWENTY TO", "A QUARTER TO", "TEN TO", "FIVE TO",
+        ];
+        let slot = (minute / 5) as usize;
+        let shown = HOURS[(hour as usize + usize::from(slot >= 7)) % 12];
+        let period = match hour {
+            5..=11 => "IN THE MORNING",
+            12..=16 => "IN THE AFTERNOON",
+            17..=20 => "IN THE EVENING",
+            _ => "AT NIGHT",
+        };
+        if slot == 0 {
+            format!("IT IS {shown} OCLOCK {period}")
+        } else {
+            format!("IT IS {} {shown} {period}", MINUTES[slot])
+        }
+    }
+
+    /// Reading each face top-to-bottom, left-to-right must give the right sentence at every time.
+    #[test]
+    fn every_time_reads_correctly_on_every_face() {
+        for layout in [default_layout(), special("").unwrap()] {
+            let time = layout.time.as_ref().unwrap();
+            for h in 0..24 {
+                for m in (0..60).step_by(5) {
+                    assert_eq!(
+                        layout.sentence(&time.words_at(h, m)),
+                        expected_sentence(h, m),
+                        "{} at {h:02}:{m:02}",
+                        layout.name
+                    );
+                }
+            }
+        }
+    }
+
+    #[test]
+    fn am_messages_read_after_the_time() {
+        let l = special(BIRTHDAY).unwrap();
+        let mut lit = l.time.as_ref().unwrap().words_at(19, 10);
+        lit.extend(l.event_words_on(3, 14));
+        assert_eq!(l.sentence(&lit), "IT IS TEN PAST SEVEN IN THE EVENING HAPPY BIRTHDAY ADRIAN");
+
+        let all = ["HAPPY", "ANNIVERSARY", "ADRIAN", "AND", "MORGAN"]
+            .map(|n| l.words.iter().position(|w| w.name == n).unwrap());
+        assert_eq!(l.sentence(&all), "HAPPY ANNIVERSARY ADRIAN AND MORGAN");
+    }
+
+    fn check_face(l: &Layout) {
+        for r in 0..GRID_SIZE {
+            for c in 0..GRID_SIZE {
+                let template = l.grid[r][c];
+                let ch = l.face[r][c];
+                assert!(ch.is_ascii_uppercase(), "{}: ({r},{c}) not a letter", l.name);
+                if template.is_ascii_uppercase() {
+                    assert_eq!(ch, template, "{}: word letters are kept", l.name);
+                    continue;
+                }
+                for dr in -1i32..=1 {
+                    for dc in -1i32..=1 {
+                        let (nr, nc) = (r as i32 + dr, c as i32 + dc);
+                        if (dr, dc) != (0, 0) && (0..16).contains(&nr) && (0..16).contains(&nc) {
+                            assert_ne!(
+                                l.face[nr as usize][nc as usize], ch,
+                                "{}: filler at ({r},{c}) repeats neighbour ({nr},{nc})", l.name
+                            );
+                        }
+                    }
+                }
+            }
+        }
+        // Filler never adds another copy of a face word.
+        let count = |rows: &[Vec<char>], w: &str| -> usize {
+            rows.iter().map(|row| row.iter().collect::<String>().matches(w).count()).sum()
+        };
+        for w in l.words.iter().filter(|w| w.text.len() > 1) {
+            assert_eq!(count(&l.face, &w.text), count(&l.grid, &w.text), "{}: filler spells `{}`", l.name, w.text);
+        }
+    }
+
+    #[test]
+    fn filler_letters_follow_the_rules() {
+        check_face(&default_layout());
+        check_face(&special("").unwrap());
+        for seed in 1..50 {
+            let src = DEFAULT.replace("filler_seed = 0", &format!("filler_seed = {seed}"));
+            check_face(&Layout::parse(&src).unwrap());
+        }
+    }
+
+    #[test]
+    fn filler_is_deterministic_and_seedable() {
+        assert_eq!(default_layout().face, default_layout().face);
+        let other = Layout::parse(&DEFAULT.replace("filler_seed = 0", "filler_seed = 7")).unwrap();
+        assert_ne!(other.face, default_layout().face);
     }
 }

@@ -4,30 +4,38 @@
 # are generated from it at build time (firmware/build.rs), and the face artwork will be too.
 # Format and LED mapping: tools/layout/src/lib.rs.
 #
-# Uppercase = face letter. Lowercase `x` = filler (never matched as part of a word).
+# Uppercase = face letter. `.` = placeholder: never part of a word, and filled with a
+# generated letter on the printed face (no letter repeats any of its 8 neighbours).
+# Change `filler_seed` to get a different set of filler letters.
+#
+# Layout rules: read top-to-bottom, left-to-right, the lit words must form the sentence
+# (the build report shows every sentence in reading order). Words are spread evenly so
+# every row has something lit at some point and words on a row never touch.
+#
 # The space in each line marks the boundary between the left and right MAX7219 modules;
 # the blank line marks top/bottom. Both are just for readability.
 
 name = "default"
+filler_seed = 0
 
 grid = """
-ITxISxHA LFxTENxx
-AxQUARTE Rxxxxxxx
-TWENTYxF IVExxxxx
-xxxxxxxx xxxxxxxx
-xxxxxxxx xxxxxxxx
-xTOxPAST xxxxxxxx
-xxxxxxxx xxxxxxxx
-THREExxx TWOxxONE
+....IT.. ..IS....
+...HALF. ..TEN...
+...A...Q UARTER..
+..TWENTY ..FIVE..
+...PAST. ...TO...
+.ONE..TW O.THREE.
+...FOUR. ..FIVE..
+...SIX.. .SEVEN..
 
-xxSEVENx xxEIGHTx
-FOURxxTW ELVEFIVE
-xxSIXxxx NINExxxx
-ELEVENxx xxxTENxx
-xxxxxxxx xxOCLOCK
-INxTHExM ORNINGxx
-AFTERNOO NEVENING
-xxATxMID NIGHTxxx
+..EIGHT. ..NINE..
+..TEN... ELEVEN..
+.....TWE LVE.....
+.....OCL OCK.....
+.IN.THE. MORNING.
+....AFTE RNOON...
+.....EVE NING....
+...AT... NIGHT...
 """
 
 [words]
@@ -36,9 +44,9 @@ IT = {}
 IS = {}
 
 # Minutes
-FIVE_MIN = { text = "FIVE", row = 2 }
-TEN_MIN  = { text = "TEN",  row = 0 }
-A        = { row = 1, col = 0 }
+FIVE_MIN = { text = "FIVE", row = 3 }
+TEN_MIN  = { text = "TEN",  row = 1 }
+A        = { row = 2, col = 3 }
 QUARTER  = {}
 TWENTY   = {}
 HALF     = {}
@@ -47,21 +55,21 @@ TO       = {}
 O_CLOCK  = { text = "OCLOCK" }
 
 # Hours
-ONE       = { row = 7 }
+ONE       = {}
 TWO       = {}
 THREE     = {}
 FOUR      = {}
-FIVE_HOUR = { text = "FIVE", row = 9 }
+FIVE_HOUR = { text = "FIVE", row = 6 }
 SIX       = {}
 SEVEN     = {}
 EIGHT     = {}
 NINE      = {}
-TEN_HOUR  = { text = "TEN", row = 11 }
+TEN_HOUR  = { text = "TEN", row = 9 }
 ELEVEN    = {}
 TWELVE    = {}
 
 # Time of day
-IN        = { row = 13, col = 0 }
+IN        = { row = 12, col = 1 }
 THE       = {}
 MORNING   = {}
 AFTERNOON = {}

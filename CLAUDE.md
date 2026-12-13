@@ -65,9 +65,11 @@ A `Phrase` is `[[u8; 8]; 4]`: 4 MAX7219 modules, each with 8 rows of 8 bits. Eac
 ### Layouts (`layouts/*.toml`)
 
 Each layout file is the single source of truth for a clock face:
-- `grid` — the 16×16 letters; `[words]` — named words located by searching the grid (`FIVE_MIN = { text = "FIVE", row = 2 }`); ambiguous or missing words fail the build.
+- `grid` — the 16×16 letters; uppercase = face letter, `.` = placeholder. `[words]` — named words located by searching the grid (`FIVE_MIN = { text = "FIVE", row = 3 }`); ambiguous or missing words fail the build.
+- Placeholders get generated filler letters for the printed face (`Layout::face`, shown in the report): weighted by English letter frequency, never equal to any of the 8 neighbours, never spelling one of the layout's words. Deterministic; `filler_seed = <n>` picks a different set.
+- Grid design rule: read top-to-bottom, left-to-right, the lit words must form the correct sentence at every time (the `every_time_reads_correctly_on_every_face` test checks all 288 times against an independent English sentence builder). Keep a gap between words on a row.
 - `[[event]]` — `name`, `date = "MM-DD"`, `words`: lit all day on that date on top of the time. Event words may not share a letter with any time word (build error).
-- `extends = "other"` — start from `layouts/other.toml`; tables (`[words]`, `[time]`) merge key by key, everything else (`grid`, lists, `[[event]]`) replaces. Words are located after merging, so a special configuration can swap the grid.
+- `extends = "other"` — start from `layouts/other.toml`; tables (`[words]`, `[time]`) merge key by key, everything else (`grid`, lists, `[[event]]`) replaces. Words are located after merging, so a special configuration can swap the grid (it must then override the `row`/`col` of repeated words, as `am.toml` does).
 - `[time]` — which words light for each time: `always`, a `minutes` table (one entry per slot; 12 = 5-minute steps), `next_hour_from` (slot where "TO" phrases start naming the next hour), `hours` (indexed by hour % 12), and `[[time.period]]` hour ranges (may wrap midnight).
 
 `firmware/build.rs` uses `tools/layout` to check every layout and write its report, then turns the one named by `WORDCLOCK_LAYOUT` into `$OUT_DIR/layout.rs`: one `pub const WORD: Phrase` per word plus `pub static TABLE: FrameTable<N>` with every frame precomputed (`frames[hour][minute / step]`, each commented with its sentence) plus event overlays. `src/layout.rs` `include!`s it.
