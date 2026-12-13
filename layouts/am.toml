@@ -1,0 +1,35 @@
+# Adrian & Morgan: the default clock plus personal messages on special dates.
+#
+# `extends = "default"` inherits the grid, words and time rules from default.toml;
+# this file only adds to them. To squeeze in different names, copy the `grid` here
+# and edit it — every word is re-located in the new grid, and the build fails with
+# a clear message if a word no longer fits or collides with a time word.
+
+extends = "default"
+name = "am"
+
+[words]
+HAPPY       = {}
+BIRTHDAY    = {}
+ANNIVERSARY = {}
+ADRIAN      = {}
+AND         = {}
+MORGAN      = {}
+
+# Events light their words all day on the date (MM-DD, every year), on top of the time.
+# TODO: fill in the real dates, then uncomment.
+#
+# [[event]]
+# name  = "Adrian's birthday"
+# date  = "MM-DD"
+# words = ["HAPPY", "BIRTHDAY", "ADRIAN"]
+#
+# [[event]]
+# name  = "Morgan's birthday"
+# date  = "MM-DD"
+# words = ["HAPPY", "BIRTHDAY", "MORGAN"]
+#
+# [[event]]
+# name  = "Anniversary"
+# date  = "MM-DD"
+# words = ["HAPPY", "ANNIVERSARY", "ADRIAN", "AND", "MORGAN"]

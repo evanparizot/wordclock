@@ -13,7 +13,7 @@ fn make_default() -> Box<dyn TimeMode + Send> {
 
 #[cfg(feature = "mode-am")]
 fn make_am() -> Box<dyn TimeMode + Send> {
-    Box::new(create::config::am::AdrianMorgan {})
+    Box::new(crate::config::am::AdrianMorgan {})
 }
 
 pub static REGISTRY: &[ModeFactoryEntry] = &[

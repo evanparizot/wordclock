@@ -1,6 +1,6 @@
 use crate::times::{Phrase, TimeMode};
 
-/// Words and the full frame table, generated from `layouts/default.toml` by `build.rs`.
+/// Words, frames and events generated from `layouts/default.toml` by `build.rs`.
 /// To change what the clock says, edit that file, not this one.
 #[allow(dead_code)] // not every word is referenced outside the frame table
 pub mod layout {
@@ -10,7 +10,7 @@ pub mod layout {
 pub struct DefaultMode {}
 
 impl TimeMode for DefaultMode {
-    fn get_time_arrays(&self, hour: u32, minutes: u32) -> Phrase {
-        layout::TABLE.frame(hour, minutes)
+    fn get_time_arrays(&self, month: u32, day: u32, hour: u32, minutes: u32) -> Phrase {
+        layout::TABLE.frame(month, day, hour, minutes)
     }
 }

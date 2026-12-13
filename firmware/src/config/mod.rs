@@ -1,4 +1,6 @@
+#[cfg(feature = "mode-default")]
 pub mod default;
+#[cfg(feature = "mode-am")]
 pub mod am;
 
 pub const DAY_INTENSITY: u8 = 7;

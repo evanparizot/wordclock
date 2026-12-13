@@ -4,6 +4,10 @@
 //! `pub const WORD: crate::times::Phrase` per word and, if the file has a `[time]`
 //! section, a `pub static TABLE: crate::times::FrameTable<N>`. A display mode pulls it in
 //! with `include!(concat!(env!("OUT_DIR"), "/layout_<name>.rs"))`.
+//!
+//! It also writes a readable report of every time each layout can show (from midnight),
+//! its events, and which letters are used, next to the firmware binary:
+//! `target/<triple>/<profile>/layouts/<name>.txt`.
 
 use std::{env, fs, path::PathBuf};
 
@@ -12,6 +16,9 @@ use wordclock_layout::Layout;
 fn main() {
     let layouts_dir = PathBuf::from(env::var("CARGO_MANIFEST_DIR").unwrap()).join("../layouts");
     let out_dir = PathBuf::from(env::var("OUT_DIR").unwrap());
+    // OUT_DIR is target/<triple>/<profile>/build/<pkg>-<hash>/out; put reports beside the binary.
+    let report_dir = out_dir.ancestors().nth(3).unwrap().join("layouts");
+    fs::create_dir_all(&report_dir).unwrap();
 
     println!("cargo:rerun-if-changed={}", layouts_dir.display());
 
@@ -24,8 +31,7 @@ fn main() {
 
     for path in entries {
         println!("cargo:rerun-if-changed={}", path.display());
-        let source = fs::read_to_string(&path).unwrap();
-        let layout = Layout::parse(&source).unwrap_or_else(|e| {
+        let layout = Layout::load(&path).unwrap_or_else(|e| {
             panic!("\n\nlayout error in {}:\n{e}\n\n", path.display());
         });
 
@@ -40,5 +46,6 @@ fn main() {
 
         let out = out_dir.join(format!("layout_{stem}.rs"));
         fs::write(&out, layout.to_rust("crate::times")).unwrap();
+        fs::write(report_dir.join(format!("{stem}.txt")), layout.report()).unwrap();
     }
 }

@@ -31,6 +31,8 @@ WORDCLOCK_MODE=am cargo build --features mode-default,mode-am
 cargo run         # terminal 2: builds, flashes via gdb-multiarch + openocd.gdb
 ```
 
+Every build also writes a readable report per layout — face usage, every time from midnight, events — to `firmware/target/thumbv7em-none-eabihf/<profile>/layouts/<name>.txt`. To see it without building the firmware: `cargo run --bin layout-report -- ../../layouts/<name>.toml` from `tools/layout/`.
+
 The `.cargo/config.toml` sets the build target to `thumbv7em-none-eabihf` and the runner to `gdb-multiarch -q -x openocd.gdb`. Firmware tests are disabled in `Cargo.toml`; host-side tests for the layout tool run with `cargo test` from `tools/layout/`.
 
 ## Architecture
@@ -55,23 +57,25 @@ The firmware uses **RTIC v2** (Real-Time Interrupt-driven Concurrency) with a sy
 | `modes.rs` | `REGISTRY` of named `TimeMode` factories; `make_by_name()` |
 | `config/mod.rs` | Brightness constants: `DAY_INTENSITY`, `NIGHT_INTENSITY`, `NIGHT_START_HOUR`, `NIGHT_END_HOUR` |
 | `config/default.rs` | `DefaultMode` — thin wrapper that looks up the generated frame table from `layouts/default.toml` |
-| `config/am.rs` | `AdrianMorgan` — alternate layout; currently delegates to `DefaultMode` |
+| `config/am.rs` | `AdrianMorgan` — frame table from `layouts/am.toml` (extends default, adds event words) |
 
 ### Display Model
 
 A `Phrase` is `[[u8; 8]; 4]`: 4 MAX7219 modules, each with 8 rows of 8 bits. Each bit maps to one LED on the clock face. Frames are precomputed at build time from the layout file (see below).
 
-`Clock::update_display_time()` calls `mode.get_time_arrays(hour, minutes)` then writes all 4 modules via SPI.
+`Clock::update_display_time()` reads the full date and time from the DS3231, calls `mode.get_time_arrays(month, day, hour, minutes)`, then writes all 4 modules via SPI.
 
 ### Layouts (`layouts/*.toml`)
 
 Each layout file is the single source of truth for a clock face:
 - `grid` — the 16×16 letters; `[words]` — named words located by searching the grid (`FIVE_MIN = { text = "FIVE", row = 2 }`); ambiguous or missing words fail the build.
+- `[[event]]` — `name`, `date = "MM-DD"`, `words`: lit all day on that date on top of the time. Event words may not share a letter with any time word (build error).
+- `extends = "other"` — start from `layouts/other.toml`; tables (`[words]`, `[time]`) merge key by key, everything else (`grid`, lists, `[[event]]`) replaces. Words are located after merging, so a special configuration can swap the grid.
 - `[time]` — which words light for each time: `always`, a `minutes` table (one entry per slot; 12 = 5-minute steps), `next_hour_from` (slot where "TO" phrases start naming the next hour), `hours` (indexed by hour % 12), and `[[time.period]]` hour ranges (may wrap midnight).
 
-`firmware/build.rs` uses `tools/layout` to turn every `layouts/<name>.toml` into `$OUT_DIR/layout_<name>.rs`: one `pub const WORD: Phrase` per word plus `pub static TABLE: FrameTable<N>` with every frame precomputed (`frames[hour][minute / step]`, each commented with its sentence). A mode pulls it in via `include!` and calls `TABLE.frame(h, m)`.
+`firmware/build.rs` uses `tools/layout` to turn every `layouts/<name>.toml` into `$OUT_DIR/layout_<name>.rs`: one `pub const WORD: Phrase` per word plus `pub static TABLE: FrameTable<N>` with every frame precomputed (`frames[hour][minute / step]`, each commented with its sentence) plus event overlays. A mode pulls it in via `include!` and calls `TABLE.frame(month, day, h, m)`.
 
-The time logic lives only in `tools/layout` (`TimeRules::words_at`), so firmware, tests and future previews agree. Grid→LED mapping lives only in `tools/layout::led_position` (module = `(row/8)*2 + col/8`, leftmost letter = MSB). To change what the clock says, edit the TOML — don't hand-write bitmasks or time logic in Rust. Logic the format can't express (e.g. date-based messages) belongs in a hand-written `TimeMode`, not in new format features.
+The time logic lives only in `tools/layout` (`TimeRules::words_at`), so firmware, tests and future previews agree. Grid→LED mapping lives only in `tools/layout::led_position` (module = `(row/8)*2 + col/8`, leftmost letter = MSB). To change what the clock says, edit the TOML — don't hand-write bitmasks or time logic in Rust. Logic the format can't express belongs in a hand-written `TimeMode`, not in new format features.
 
 ### Adding a New Display Mode
 
@@ -99,6 +103,8 @@ The time logic lives only in `tools/layout` (`TimeRules::words_at`), so firmware
 ### Feature Flags
 - `mode-default` (default) — enables `DefaultMode`
 - `mode-am` — enables `AdrianMorgan` alternate mode
+
+Each `config/<mode>.rs` module is compiled only when its feature is enabled.
 
 At least one `mode-*` feature must be enabled or the build will `compile_error!`.
 

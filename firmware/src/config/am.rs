@@ -1,53 +1,16 @@
+use crate::times::{Phrase, TimeMode};
 
-use crate::times::{EMPTY, Phrase, TimeMode};
-
-use super::default::DefaultMode;
-
-/*
-ITxISxHA LFxTENxx
-AxQUARTE Rxxxxxxx
-TWENTYxF IVExxxxx
-HAPPYxxx BIRTHDAY
-xxxxxANN IVERSARY
-xTOxPAST MORGANxx
-xxxxxxAN DxADRIAN
-THREExxx TWOxxONE
-
-xxSEVENx xxEIGHTx
-FOURxxTW ELVEFIVE
-xxSIXxxx NINExxxx
-ELEVENxx xxxTENxx
-xxxxxxxx xxOCLOCK
-INxTHExM ORNINGxx
-AFTERNOO NEVENING
-xxATxMID NIGHTxxx
-*/
+/// Words, frames and events generated from `layouts/am.toml` (which extends
+/// `default.toml`) by `build.rs`. To change what the clock says, edit that file.
+#[allow(dead_code)] // not every word is referenced outside the frame table
+pub mod layout {
+    include!(concat!(env!("OUT_DIR"), "/layout_am.rs"));
+}
 
 pub struct AdrianMorgan {}
 
-impl AdrianMorgan {
-    const _HAPPY: Phrase = [[0, 0, 0, 0b11111000, 0, 0, 0, 0], EMPTY, EMPTY, EMPTY];
-    const _BIRTHDAY: Phrase = [EMPTY, [0, 0, 0, 0b11111111, 0, 0, 0, 0], EMPTY, EMPTY];
-    const _ANNIVERSARY: Phrase = [
-        [0, 0, 0, 0, 0b00000111, 0, 0, 0],
-        [0, 0, 0, 0, 0b11111111, 0, 0, 0],
-        EMPTY,
-        EMPTY,
-    ];
-    const _MORGAN: Phrase = [EMPTY, [0, 0, 0, 0, 0, 0b11111100, 0, 0], EMPTY, EMPTY];
-    const _AND: Phrase = [
-        [0, 0, 0, 0, 0, 0, 0b00000011, 0],
-        [0, 0, 0, 0, 0, 0, 0b10000000, 0],
-        EMPTY,
-        EMPTY,
-    ];
-    const _ADRIAN: Phrase = [EMPTY, [0, 0, 0, 0, 0, 0, 0b00111111, 0], EMPTY, EMPTY];
-}
-
 impl TimeMode for AdrianMorgan {
-    /// Same face and time logic as `DefaultMode` for now. Moving this mode to its own
-    /// layout file (with HAPPY, BIRTHDAY, …) is tracked in PROGRESS.md.
-    fn get_time_arrays(&self, hour: u32, minutes: u32) -> Phrase {
-        DefaultMode {}.get_time_arrays(hour, minutes)
+    fn get_time_arrays(&self, month: u32, day: u32, hour: u32, minutes: u32) -> Phrase {
+        layout::TABLE.frame(month, day, hour, minutes)
     }
 }

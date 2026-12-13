@@ -15,7 +15,7 @@ Last updated: 2026-12-13
 _What's actively being worked on right now. Keep this short (1–3 items)._
 
 - 🚧 **`DefaultMode`** (`firmware/src/config/default.rs`): finish and polish the primary layout first. `am` waits until this is done.
-- 🚧 **Layout pipeline:** `layouts/*.toml` now holds the words *and* the time logic; the firmware looks up precomputed frames ✅. Next: `layoutgen` for SVG + previews; then give `am` its own layout file.
+- 🚧 **Layout pipeline:** words, time rules and date events all live in `layouts/*.toml`; every build writes a readable report of each layout ✅. Next: real dates for `am`'s events; a way to set the date (issue #7); `layoutgen` for SVG.
 
 ---
 
@@ -59,7 +59,10 @@ _What's actively being worked on right now. Keep this short (1–3 items)._
 | ✅ | Hold-to-repeat for hour/minute buttons | #6 |
 | ✅ | `build.rs` generates word constants from `layouts/*.toml` | 2026-12-13 |
 | ✅ | Time logic moved into the layout's `[time]` section; `build.rs` precomputes all 288 frames; `DefaultMode` is a table lookup | 2026-12-13. Compared with the original code for all 1,440 minutes: only the 96 :31–:34 bug-fix minutes differ. About 9 KB of flash |
-| ✅ | `am` delegates to `DefaultMode` (removes ~50 duplicated lines) | 2026-12-13 |
+| ✅ | `am` is now `layouts/am.toml` (`extends = "default"` + HAPPY, BIRTHDAY, ANNIVERSARY, ADRIAN, AND, MORGAN); `mode-am` builds again | 2026-12-13 |
+| ✅ | Date events: `TimeMode` receives month/day; `FrameTable` ORs in event overlays | 2026-12-13. Checked with a temporary event: bits match the old hand-written `am.rs` constants |
+| ⬜ | Real dates for `am` events | Commented out in `layouts/am.toml` until the dates are known |
+| ⬜ | Way to set the date (button combo? set on flash?) | Issue #7 |
 | ⬜ | Bring `am` layout back in sync with #6 changes | Deferred until `DefaultMode` is done. `default.rs` was updated in #6 and `am.rs` was not; `mode-am` doesn't compile (issue #3) |
 | ⬜ | Replace `.unwrap()` on SPI/I2C writes with error handling / recovery | `clock.rs` — a bus glitch currently panics |
 | ⬜ | Standalone panic handler (e.g. `panic-halt` / reset) for builds without a debugger | `panic-semihosting` faults when no debugger is attached |
@@ -92,9 +95,9 @@ _What's actively being worked on right now. Keep this short (1–3 items)._
 | ✅ | Letter-grid drafts (`layouts/scratch.txt`, several 16×16 variants) | `0bbfe9a`, #2, #3 |
 | ⬜ | Python layout generator | Stubbed in `0bbfe9a`, removed in #3 |
 | 🚧 | Settle on the final letter grid | Working grid is in `layouts/default.toml` (copied from the `config/am.rs` comment) |
-| ✅ | Layout file format + parser/validator, `[time]` rules engine (`tools/layout`, 12 host tests) | 2026-12-13 |
+| ✅ | Layout file format + parser/validator, `[time]` rules, `[[event]]`, `extends` (`tools/layout`, 17 host tests) | 2026-12-13 |
+| ✅ | Per-layout report: face usage map (lit / defined / free), all 288 times from midnight, events. Written by every firmware build; also `layout-report` command | 2026-12-13 |
 | ⬜ | `layoutgen`: SVG face + lit-word preview images from the layout file | Next |
-| ⬜ | Give `am` its own layout file (HAPPY, BIRTHDAY, names). Date-based messages need the date, which `TimeMode` doesn't receive, so that part would be Rust | |
 | ⬜ | Update `text_layout.svg` to match the final grid | SVG predates the 16×16 layout work |
 
 ### Docs
@@ -117,9 +120,10 @@ _What's actively being worked on right now. Keep this short (1–3 items)._
 |---|---|---|---|
 | 1 | SPI/I2C errors `.unwrap()` → panic stops the clock | Firmware | ⬜ Open |
 | 2 | `panic-semihosting` HardFaults on panic when no debugger is attached | Firmware | ⬜ Open |
-| 3 | `mode-am` build fails: `modes.rs:16` says `create::config::am` (typo for `crate`) | Firmware | ⬜ Open |
+| 3 | ~~`mode-am` build fails: `modes.rs:16` says `create::config::am`~~ | Firmware | ✅ Fixed 2026-12-13 |
 | 4 | Neither KiCad board has the hour/minute buttons or the 4 minute LEDs the firmware drives; PB3 is wired as `TRACESWO` on both, but the firmware uses it as the minute button | Hardware/Firmware | ⬜ Open |
 | 6 | ~~7:31–7:34 (every hour) showed "HALF PAST *next hour*"~~: the hour match switched at :31 while HALF PAST ran to :34 | Firmware | ✅ Fixed 2026-12-13 (`next_hour_from`; regression test) |
+| 7 | Nothing sets the RTC **date**: buttons only change hour/minute, and after a battery loss the DS3231 resets to 2000-01-01, so events won't fire on the right day | Firmware | ⬜ Open |
 | 5 | Heartbeat (`clock.rs`: module 3, row 7, bit 7) is probably grid (15, 8), the **N** of NIGHT, not a corner; it can't be seen blinking while AT NIGHT is lit. Not checked on hardware | Firmware | ⬜ Open |
 
 ---
@@ -150,6 +154,8 @@ _Notable design decisions so the reasoning isn't lost._
 | 2026-12-13 | One TOML file per layout feeds both firmware (via `build.rs`) and artwork (via `layoutgen`) | Face and firmware can't drift |
 | 2026-12-13 | Time→word rules live in the layout file (`[time]`), with a small fixed format; frames are precomputed at build time | The logic was really just tables. Keeping it in one place (`tools/layout`) means firmware, tests and previews always agree. Anything the format can't express goes in a hand-written Rust `TimeMode`, so the format doesn't grow into a programming language |
 | 2026-12-13 | Time of day follows the actual hour, not the shown hour | 6:40 → "TWENTY TO SEVEN AT NIGHT" |
+| 2026-12-13 | Special configurations are layout files with `extends` + `[[event]]` (date → extra words, lit all day) | Still plain data, so it fits the format; the face can't drift between base and special layouts |
+| 2026-12-13 | Event words may not share letters with time words | Otherwise the sentence is garbled; the build reports the clash so you can move a word |
 
 ---
 
@@ -165,3 +171,8 @@ _Newest first. One short entry per working session: what changed, what's next._
 - The checker found that `AFTERNOONEVENING` contains a second `ONE`, so `ONE` is pinned to row 7 in the layout file.
 - Moved the time logic into `layouts/default.toml` `[time]`; `build.rs` precomputes all frames; `DefaultMode` is now 6 lines; `am` delegates to it. This fixed the :31–:34 "HALF PAST next hour" bug (issue #6), confirmed by a full-day comparison and a regression test.
 - **Next:** `layoutgen` (SVG + previews); decide where the heartbeat pixel should go (issue #5); check the new firmware on the breadboard.
+
+### 2026-12-13 (later)
+- Added `[[event]]`, `extends`, the per-layout report (written by every build) and the `layout-report` command. `am` is now `layouts/am.toml`; `mode-am` builds again.
+- Found: nothing ever sets the RTC date (issue #7).
+- **Next:** real event dates; decide how to set the date.

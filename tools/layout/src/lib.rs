@@ -28,6 +28,24 @@
 //! An optional `[time]` section says which words light up for each time; see
 //! [`TimeRules`] and `layouts/default.toml` for a commented example.
 //!
+//! Optional `[[event]]` entries light extra words all day on a date, on top of the time:
+//!
+//! ```toml
+//! [[event]]
+//! name  = "Adrian's birthday"
+//! date  = "03-14"                    # MM-DD, every year
+//! words = ["HAPPY", "BIRTHDAY", "ADRIAN"]
+//! ```
+//!
+//! Event words may not share a letter with any time word, or the sentence would be garbled.
+//!
+//! # Special configurations: `extends`
+//!
+//! `extends = "default"` starts from `layouts/default.toml` and applies this file on top:
+//! tables (like `[words]` and `[time]`) merge key by key, and any other value (`grid`,
+//! lists, `[[event]]`) replaces the base's. Words are located after merging, so a special
+//! configuration can replace the `grid` to squeeze in a name and keep everything else.
+//!
 //! # LED mapping
 //!
 //! The face is 16×16 LEDs driven by 4 chained MAX7219s, each an 8×8 block:
@@ -37,6 +55,7 @@
 
 use std::collections::BTreeMap;
 use std::fmt::Write as _;
+use std::path::Path;
 
 pub const GRID_SIZE: usize = 16;
 pub const MODULES: usize = 4;
@@ -92,6 +111,17 @@ pub struct Layout {
     pub words: Vec<Word>,
     /// Which words to light for each time. `None` if the file has no `[time]` section.
     pub time: Option<TimeRules>,
+    /// Extra words lit all day on particular dates.
+    pub events: Vec<Event>,
+}
+
+/// An `[[event]]`: extra words lit all day on `month`-`day`, every year.
+#[derive(Debug, Clone)]
+pub struct Event {
+    pub name: String,
+    pub month: u32,
+    pub day: u32,
+    pub words: Vec<usize>,
 }
 
 /// The `[time]` section: which words are lit for a given hour and minute.
@@ -132,6 +162,17 @@ impl Period {
 }
 
 impl TimeRules {
+    /// Every word index the time rules can light.
+    pub fn all_words(&self) -> Vec<usize> {
+        let mut v = self.always.clone();
+        v.extend(self.minutes.iter().flatten());
+        v.extend(&self.hours);
+        v.extend(self.periods.iter().flat_map(|p| p.words.iter()));
+        v.sort_unstable();
+        v.dedup();
+        v
+    }
+
     /// Minutes per slot of the `minutes` table.
     pub fn minute_step(&self) -> u32 {
         60 / self.minutes.len() as u32
@@ -157,11 +198,34 @@ impl TimeRules {
 }
 
 impl Layout {
+    /// Parse a layout file that does not use `extends`.
     pub fn parse(source: &str) -> Result<Layout, String> {
-        let doc: toml::Table = source.parse().map_err(|e| format!("invalid TOML: {e}"))?;
+        Layout::parse_with(source, &|name: &str| {
+            Err(format!("`extends = \"{name}\"` needs Layout::load or Layout::parse_with"))
+        })
+    }
 
+    /// Load `path`, resolving `extends = "name"` to `name.toml` in the same directory.
+    pub fn load(path: &Path) -> Result<Layout, String> {
+        let dir = path.parent().unwrap_or(Path::new("."));
+        let source = std::fs::read_to_string(path).map_err(|e| format!("{}: {e}", path.display()))?;
+        Layout::parse_with(&source, &|name: &str| {
+            let p = dir.join(format!("{name}.toml"));
+            std::fs::read_to_string(&p).map_err(|e| format!("extends: {}: {e}", p.display()))
+        })
+    }
+
+    /// Parse, using `resolve` to fetch the source of any layout named by `extends`.
+    pub fn parse_with(
+        source: &str,
+        resolve: &dyn Fn(&str) -> Result<String, String>,
+    ) -> Result<Layout, String> {
+        Layout::from_table(load_table(source, resolve, 0)?)
+    }
+
+    fn from_table(doc: toml::Table) -> Result<Layout, String> {
         for key in doc.keys() {
-            if !matches!(key.as_str(), "name" | "grid" | "words" | "time") {
+            if !matches!(key.as_str(), "name" | "grid" | "words" | "time" | "event") {
                 return Err(format!("unknown top-level key `{key}`"));
             }
         }
@@ -203,7 +267,128 @@ impl Layout {
             ),
         };
 
-        Ok(Layout { name, grid, words, time })
+        let events = match doc.get("event") {
+            None => Vec::new(),
+            Some(v) => {
+                let time = time.as_ref().ok_or("`[[event]]` needs a `[time]` section")?;
+                parse_events(&words, time, v)?
+            }
+        };
+
+        Ok(Layout { name, grid, words, time, events })
+    }
+
+    /// Word texts in reading order (top to bottom, left to right), the way the face reads.
+    pub fn sentence(&self, word_indices: &[usize]) -> String {
+        let mut ws: Vec<&Word> = word_indices.iter().map(|&i| &self.words[i]).collect();
+        ws.sort_by_key(|w| (w.row, w.col));
+        ws.dedup_by_key(|w| (w.row, w.col));
+        ws.iter().map(|w| w.text.as_str()).collect::<Vec<_>>().join(" ")
+    }
+
+    /// Indices of event words lit on `month`-`day` (possibly from several events).
+    pub fn event_words_on(&self, month: u32, day: u32) -> Vec<usize> {
+        self.events
+            .iter()
+            .filter(|e| e.month == month && e.day == day)
+            .flat_map(|e| e.words.iter().copied())
+            .collect()
+    }
+
+    /// The LED frame shown on `month`-`day` at `hour:minute`, events included.
+    pub fn frame_on(&self, month: u32, day: u32, hour: u32, minute: u32) -> Option<Phrase> {
+        let mut out = self.frame(hour, minute)?;
+        for i in self.event_words_on(month, day) {
+            or_into(&mut out, &self.words[i].phrase());
+        }
+        Some(out)
+    }
+
+    /// Human-readable listing of everything this layout can show: face usage, every
+    /// time from midnight, and events. Written next to the firmware by `build.rs`.
+    pub fn report(&self) -> String {
+        let mut out = String::new();
+        let _ = writeln!(out, "LAYOUT: {}  (layouts/{}.toml)", self.name, self.name);
+        let _ = writeln!(out, "Generated at build time. Do not edit; edit the layout file instead.");
+
+        // Face usage
+        let mut used = vec![vec![false; GRID_SIZE]; GRID_SIZE];
+        let mut mark = |i: usize| {
+            for (r, c) in self.words[i].cells() {
+                used[r][c] = true;
+            }
+        };
+        if let Some(t) = &self.time {
+            t.all_words().into_iter().for_each(&mut mark);
+        }
+        self.events.iter().flat_map(|e| e.words.iter().copied()).for_each(&mut mark);
+        let mut defined = vec![vec![false; GRID_SIZE]; GRID_SIZE];
+        for w in &self.words {
+            for (r, c) in w.cells() {
+                defined[r][c] = true;
+            }
+        }
+        let free = (0..GRID_SIZE * GRID_SIZE)
+            .filter(|i| !defined[i / GRID_SIZE][i % GRID_SIZE])
+            .count();
+        let _ = writeln!(out, "\nFACE  (UPPERCASE = can be lit, lowercase = defined word never lit, `·` = free)\n");
+        for (r, line) in self.grid.iter().enumerate() {
+            let cells: Vec<char> = line
+                .iter()
+                .enumerate()
+                .map(|(c, ch)| match (used[r][c], defined[r][c]) {
+                    (true, _) => *ch,
+                    (false, true) => ch.to_ascii_lowercase(),
+                    (false, false) => '·',
+                })
+                .collect();
+            let left: String = cells[..MODULE_SIZE].iter().collect();
+            let right: String = cells[MODULE_SIZE..].iter().collect();
+            let _ = writeln!(out, "    {left} {right}");
+            if r == MODULE_SIZE - 1 {
+                let _ = writeln!(out);
+            }
+        }
+        let _ = writeln!(out, "\n    {free} of {} cells free (not part of any word)", GRID_SIZE * GRID_SIZE);
+
+        // Times
+        match &self.time {
+            None => {
+                let _ = writeln!(out, "\nTIMES\n\n    (no [time] section)");
+            }
+            Some(t) => {
+                let step = t.minute_step();
+                let _ = writeln!(out, "\nTIMES  ({} per day, {step}-minute steps, from midnight)\n", 24 * t.minutes.len());
+                for hour in 0..24 {
+                    for slot in 0..t.minutes.len() as u32 {
+                        let m = slot * step;
+                        let range = if step == 1 {
+                            format!("{hour:02}:{m:02}      ")
+                        } else {
+                            format!("{hour:02}:{m:02}–{hour:02}:{:02}", m + step - 1)
+                        };
+                        let _ = writeln!(out, "    {range}  {}", self.sentence(&t.words_at(hour, m)));
+                    }
+                }
+            }
+        }
+
+        // Events
+        let _ = writeln!(out, "\nEVENTS  (lit all day on top of the time)\n");
+        if self.events.is_empty() {
+            let _ = writeln!(out, "    (none)");
+        }
+        let mut events: Vec<&Event> = self.events.iter().collect();
+        events.sort_by_key(|e| (e.month, e.day));
+        for e in events {
+            let _ = writeln!(out, "    {:02}-{:02}  {}  →  + {}", e.month, e.day, e.name, self.sentence(&e.words));
+            if let Some(t) = &self.time {
+                let mut all = t.words_at(12, 0);
+                all.extend(&e.words);
+                let _ = writeln!(out, "           e.g. 12:00  {}", self.sentence(&all));
+            }
+        }
+        out
     }
 
     pub fn word(&self, name: &str) -> Option<&Word> {
@@ -221,12 +406,7 @@ impl Layout {
         let time = self.time.as_ref()?;
         let mut out = [[0u8; MODULE_SIZE]; MODULES];
         for i in time.words_at(hour, minute) {
-            let p = self.words[i].phrase();
-            for m in 0..MODULES {
-                for r in 0..MODULE_SIZE {
-                    out[m][r] |= p[m][r];
-                }
-            }
+            or_into(&mut out, &self.words[i].phrase());
         }
         Some(out)
     }
@@ -236,7 +416,8 @@ impl Layout {
     /// - if there is a `[time]` section, `pub static TABLE: FrameTable<N>` holding the
     ///   frame for every hour and minute slot.
     ///
-    /// `times_mod` is the module path providing `Phrase` and `FrameTable` (e.g. `crate::times`).
+    /// `times_mod` is the module path providing `Phrase`, `FrameTable` and `Event`
+    /// (e.g. `crate::times`).
     pub fn to_rust(&self, times_mod: &str) -> String {
         let mut out = String::new();
         let _ = writeln!(out, "// @generated from layouts/{}.toml — do not edit.", self.name);
@@ -265,16 +446,24 @@ impl Layout {
                 let _ = writeln!(out, "        [");
                 for slot in 0..slots as u32 {
                     let minute = slot * step;
-                    let text: Vec<&str> = time
-                        .words_at(hour, minute)
-                        .into_iter()
-                        .map(|i| self.words[i].text.as_str())
-                        .collect();
                     let frame = self.frame(hour, minute).expect("has time section");
-                    let _ = writeln!(out, "            // {hour:02}:{minute:02} {}", text.join(" "));
+                    let _ = writeln!(out, "            // {hour:02}:{minute:02} {}", self.sentence(&time.words_at(hour, minute)));
                     let _ = writeln!(out, "            {},", fmt_phrase(&frame));
                 }
                 let _ = writeln!(out, "        ],");
+            }
+            let _ = writeln!(out, "    ],\n    events: &[");
+            for e in &self.events {
+                let mut overlay = [[0u8; MODULE_SIZE]; MODULES];
+                for &i in &e.words {
+                    or_into(&mut overlay, &self.words[i].phrase());
+                }
+                let _ = writeln!(out, "        // {}: {}", e.name, self.sentence(&e.words));
+                let _ = writeln!(
+                    out,
+                    "        {times_mod}::Event {{ month: {}, day: {}, overlay: {} }},",
+                    e.month, e.day, fmt_phrase(&overlay)
+                );
             }
             let _ = writeln!(out, "    ],\n}};");
         }
@@ -296,6 +485,105 @@ fn fmt_phrase(p: &Phrase) -> String {
     format!("[{}]", modules.join(", "))
 }
 
+fn or_into(out: &mut Phrase, p: &Phrase) {
+    for m in 0..MODULES {
+        for r in 0..MODULE_SIZE {
+            out[m][r] |= p[m][r];
+        }
+    }
+}
+
+/// Parse `source`, then (recursively) apply it on top of the layout it `extends`.
+fn load_table(
+    source: &str,
+    resolve: &dyn Fn(&str) -> Result<String, String>,
+    depth: usize,
+) -> Result<toml::Table, String> {
+    let mut doc: toml::Table = source.parse().map_err(|e| format!("invalid TOML: {e}"))?;
+    let Some(ext) = doc.remove("extends") else {
+        return Ok(doc);
+    };
+    let name = ext.as_str().ok_or("`extends` must be a layout name, e.g. \"default\"")?;
+    if depth >= 8 {
+        return Err(format!("`extends` chain too deep at `{name}` (is there a cycle?)"));
+    }
+    let mut base = load_table(&resolve(name)?, resolve, depth + 1)
+        .map_err(|e| format!("in `{name}` (extended): {e}"))?;
+    merge(&mut base, doc);
+    Ok(base)
+}
+
+/// Tables merge key by key; any other value replaces the base's.
+fn merge(base: &mut toml::Table, over: toml::Table) {
+    for (k, v) in over {
+        match (base.get_mut(&k), v) {
+            (Some(toml::Value::Table(b)), toml::Value::Table(o)) => merge(b, o),
+            (_, v) => {
+                base.insert(k, v);
+            }
+        }
+    }
+}
+
+fn word_list(words: &[Word], v: &toml::Value, ctx: &str) -> Result<Vec<usize>, String> {
+    let arr = v.as_array().ok_or_else(|| format!("{ctx} must be a list of word names"))?;
+    arr.iter()
+        .map(|n| {
+            let n = n.as_str().ok_or_else(|| format!("{ctx}: word names must be strings"))?;
+            words
+                .iter()
+                .position(|w| w.name == n)
+                .ok_or_else(|| format!("{ctx}: unknown word `{n}` (not defined in [words])"))
+        })
+        .collect()
+}
+
+fn parse_events(words: &[Word], time: &TimeRules, v: &toml::Value) -> Result<Vec<Event>, String> {
+    const DAYS: [u32; 12] = [31, 29, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
+    let time_words = time.all_words();
+    let arr = v.as_array().ok_or("`event` must be written as [[event]] entries")?;
+    let mut events = Vec::new();
+    for (i, e) in arr.iter().enumerate() {
+        let e = e.as_table().ok_or_else(|| format!("event {i} must be a table"))?;
+        let name = e
+            .get("name")
+            .and_then(|n| n.as_str())
+            .ok_or_else(|| format!("event {i}: missing `name = \"...\"`"))?
+            .to_string();
+        let ctx = format!("event `{name}`");
+        for key in e.keys() {
+            if !matches!(key.as_str(), "name" | "date" | "words") {
+                return Err(format!("{ctx}: unknown field `{key}` (expected name, date, words)"));
+            }
+        }
+        let date = e.get("date").and_then(|d| d.as_str()).unwrap_or("");
+        let (month, day) = date
+            .split_once('-')
+            .and_then(|(m, d)| Some((m.parse::<u32>().ok()?, d.parse::<u32>().ok()?)))
+            .filter(|&(m, d)| (1..=12).contains(&m) && d >= 1 && d <= DAYS[m as usize - 1])
+            .ok_or_else(|| format!("{ctx}: `date` must be a real \"MM-DD\" date, got \"{date}\""))?;
+        let ev_words = word_list(words, e.get("words").ok_or_else(|| format!("{ctx}: missing `words`"))?, &ctx)?;
+        if ev_words.is_empty() {
+            return Err(format!("{ctx}: `words` is empty"));
+        }
+
+        // Does it fit? Event words must not share a letter with any time word.
+        for &ei in &ev_words {
+            for cell in words[ei].cells() {
+                if let Some(&ti) = time_words.iter().find(|&&ti| words[ti].cells().any(|c| c == cell)) {
+                    return Err(format!(
+                        "{ctx}: `{}` shares the letter at (row {}, col {}) with time word `{}`; \
+                         move one of them in the grid",
+                        words[ei].name, cell.0, cell.1, words[ti].name
+                    ));
+                }
+            }
+        }
+        events.push(Event { name, month, day, words: ev_words });
+    }
+    Ok(events)
+}
+
 fn parse_time(words: &[Word], t: &toml::Table) -> Result<TimeRules, String> {
     for key in t.keys() {
         if !matches!(key.as_str(), "always" | "minutes" | "next_hour_from" | "hours" | "period") {
@@ -305,18 +593,7 @@ fn parse_time(words: &[Word], t: &toml::Table) -> Result<TimeRules, String> {
         }
     }
 
-    let lookup = |v: &toml::Value, ctx: &str| -> Result<Vec<usize>, String> {
-        let arr = v.as_array().ok_or_else(|| format!("{ctx} must be a list of word names"))?;
-        arr.iter()
-            .map(|n| {
-                let n = n.as_str().ok_or_else(|| format!("{ctx}: word names must be strings"))?;
-                words
-                    .iter()
-                    .position(|w| w.name == n)
-                    .ok_or_else(|| format!("{ctx}: unknown word `{n}` (not defined in [words])"))
-            })
-            .collect()
-    };
+    let lookup = |v: &toml::Value, ctx: &str| word_list(words, v, ctx);
 
     let always = match t.get("always") {
         Some(v) => lookup(v, "`always`")?,
@@ -544,18 +821,12 @@ mod tests {
 
     fn says(hour: u32, minute: u32) -> String {
         let layout = default_layout();
-        layout
-            .words_at(hour, minute)
-            .unwrap()
-            .iter()
-            .map(|n| layout.word(n).unwrap().text.as_str())
-            .collect::<Vec<_>>()
-            .join(" ")
+        layout.sentence(&layout.time.as_ref().unwrap().words_at(hour, minute))
     }
 
     #[test]
     fn sentences() {
-        assert_eq!(says(0, 0), "IT IS OCLOCK TWELVE AT NIGHT");
+        assert_eq!(says(0, 0), "IT IS TWELVE OCLOCK AT NIGHT");
         assert_eq!(says(7, 5), "IT IS FIVE PAST SEVEN IN THE MORNING");
         assert_eq!(says(12, 15), "IT IS A QUARTER PAST TWELVE IN THE AFTERNOON");
         assert_eq!(says(15, 59), "IT IS FIVE TO FOUR IN THE AFTERNOON");
@@ -612,5 +883,72 @@ mod tests {
 
         let uneven = DEFAULT.replace("  [\"FIVE_MIN\", \"TO\"],              # :55\n", "");
         assert!(Layout::parse(&uneven).unwrap_err().contains("evenly divide 60"));
+    }
+    /// A special configuration on top of default, the way layouts/am.toml is written.
+    fn special(extra: &str) -> Result<Layout, String> {
+        let src = format!(
+            "extends = \"default\"\nname = \"special\"\n\n[words]\nHAPPY = {{}}\nBIRTHDAY = {{}}\nADRIAN = {{}}\nMORGAN = {{}}\n{extra}"
+        );
+        Layout::parse_with(&src, &|name: &str| {
+            assert_eq!(name, "default");
+            Ok(DEFAULT.to_string())
+        })
+    }
+
+    const BIRTHDAY: &str = "\n[[event]]\nname = \"Adrian's birthday\"\ndate = \"03-14\"\nwords = [\"HAPPY\", \"BIRTHDAY\", \"ADRIAN\"]\n";
+
+    #[test]
+    fn extends_inherits_and_adds() {
+        let l = special("").unwrap();
+        assert_eq!(l.name, "special");
+        assert!(l.word("QUARTER").is_some(), "inherits base words");
+        assert!(l.word("HAPPY").is_some(), "adds its own words");
+        assert!(l.time.is_some(), "inherits [time]");
+        assert_eq!(l.frame(7, 30), default_layout().frame(7, 30));
+    }
+
+    #[test]
+    fn extends_needs_a_resolver() {
+        let err = Layout::parse("extends = \"default\"\nname = \"x\"").unwrap_err();
+        assert!(err.contains("extends"), "{err}");
+    }
+
+    #[test]
+    fn event_lights_words_only_on_its_date() {
+        let l = special(BIRTHDAY).unwrap();
+        let happy = l.word("HAPPY").unwrap().phrase();
+        let lit = |p: Phrase| (0..4).all(|m| (0..8).all(|r| p[m][r] & happy[m][r] == happy[m][r]));
+        assert!(lit(l.frame_on(3, 14, 9, 0).unwrap()));
+        assert!(!lit(l.frame_on(3, 15, 9, 0).unwrap()));
+        assert_eq!(l.frame_on(3, 15, 9, 0), l.frame(9, 0));
+        assert_eq!(l.sentence(&l.event_words_on(3, 14)), "HAPPY BIRTHDAY ADRIAN");
+    }
+
+    #[test]
+    fn event_errors() {
+        let bad_date = BIRTHDAY.replace("03-14", "02-30");
+        assert!(special(&bad_date).unwrap_err().contains("real \"MM-DD\" date"));
+
+        let unknown = BIRTHDAY.replace("\"ADRIAN\"]", "\"ADRIAN\", \"CAKE\"]");
+        assert!(special(&unknown).unwrap_err().contains("unknown word `CAKE`"));
+
+        // NIGHT is a time word, so an event can't reuse its letters.
+        let clash = BIRTHDAY.replace("\"ADRIAN\"]", "\"ADRIAN\", \"NIGHT\"]");
+        assert!(special(&clash).unwrap_err().contains("shares the letter"), "{:?}", special(&clash));
+    }
+
+    #[test]
+    fn event_codegen_and_report() {
+        let l = special(BIRTHDAY).unwrap();
+        let rust = l.to_rust("crate::times");
+        assert!(rust.contains("// Adrian's birthday: HAPPY BIRTHDAY ADRIAN"));
+        assert!(rust.contains("crate::times::Event { month: 3, day: 14, overlay: "));
+
+        let report = l.report();
+        let first_time = report.lines().find(|x| x.trim_start().starts_with("00:")).unwrap();
+        assert_eq!(first_time.trim(), "00:00–00:04  IT IS TWELVE OCLOCK AT NIGHT");
+        assert_eq!(report.lines().filter(|x| x.trim_start().starts_with(|c: char| c.is_ascii_digit()) && x.contains('–')).count(), 288);
+        assert!(report.contains("03-14  Adrian's birthday  →  + HAPPY BIRTHDAY ADRIAN"));
+        assert!(report.contains("e.g. 12:00  IT IS HAPPY BIRTHDAY ADRIAN TWELVE OCLOCK IN THE AFTERNOON"));
     }
 }

@@ -1,7 +1,7 @@
 extern crate alloc;
 use alloc::boxed::Box;
 use cortex_m::prelude::_embedded_hal_blocking_delay_DelayMs;
-use ds323x::{ic::DS3231, interface::I2cInterface, DateTimeAccess, Ds323x, Timelike, Rtcc};
+use ds323x::{ic::DS3231, interface::I2cInterface, DateTimeAccess, Datelike, Ds323x, Timelike, Rtcc};
 use ds323x::Hours::H24;
 use hal::{
     gpio::{Alternate, Gpiob, OpenDrain, Output, Pin, PushPull, U},
@@ -45,9 +45,9 @@ pub struct Clock {
 
 impl Clock {
     pub fn update_display_time(&mut self) {
-        // Get current time, in hours, minutes and seconds
-        let (hour, minutes, _seconds) = self.get_time();
-        let to_write = self.mode.get_time_arrays(hour, minutes);
+        // Date is needed for layout events (birthdays etc.), not just the time.
+        let now = self.clock.datetime().unwrap();
+        let to_write = self.mode.get_time_arrays(now.month(), now.day(), now.hour(), now.minute());
 
         self.last_frame = to_write;
 
