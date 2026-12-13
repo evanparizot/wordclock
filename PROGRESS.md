@@ -91,7 +91,7 @@ _What's actively being worked on right now. Keep this short (1–3 items)._
 | ⬜ | Fabricate `wordclock-proto-r1` first to check the electronics | Cheaper than the 350 mm board; needs the same power fixes |
 | ⬜ | Fabricate and bring up a board | No board has been made yet |
 | ⬜ | Gerbers / fab outputs | `out/` is gitignored — nothing committed |
-| ⬜ | Enclosure design | `enclosure/wordclock.FCStd` is a ~1 KB placeholder |
+| 🚧 | Enclosure design | Requirements drafted in `schematics/enclosure/requirements.md` (2026-12-13): wall + stand, panel-mount USB-C in a back pocket with a channel, buttons on the back. `wordclock.FCStd` is still a ~1 KB placeholder |
 | ⬜ | BOM for KiCad boards | Old Altium BOM removed in `5f933bd`; none since |
 
 ### Graphics (`graphics/`)
@@ -225,3 +225,5 @@ _Newest first. One short entry per working session: what changed, what's next._
 - Minute LEDs and heartbeat now blink 1 s on / 1 s off in step with the RTC's seconds (was: toggled each 500 ms tick, not synced). Render loop polls every 100 ms with one RTC read; LEDs and brightness are written only when they change. Not yet tested on hardware. Board needs DS3231 INT/SQW wired to an EXTI pin for exact edges.
 - Decision: **3 buttons for r1** (SET, hour/−, minute/+). Joystick rejected; rotary encoder with push kept as an option for a later revision. Button placement (edge vs back) still open (D8).
 - Decision (D8): buttons on the back toward the bottom (hidden; reached by tilting the clock out), USB-C on the bottom edge opening downward. Hanging method still open.
+- Revised D8: USB-C is a **panel-mount port** in a back pocket with a channel to the bottom edge (straight cable on a stand, 90° cable on a wall); internal extension to the board's receptacle. The clock must work on a wall and on a stand (M3, M5).
+- Started `schematics/enclosure/requirements.md` (E1–E16 plus a depth budget).

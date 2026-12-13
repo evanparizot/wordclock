@@ -70,8 +70,9 @@ update those two.
 |---|---|---|---|---|---|---|
 | M1 | 350 × 350 mm face, 16 × 16 letters | ✅ | r1 board size | — | Face SVGs generated | |
 | M2 | Face: blackout vinyl on acrylic, diffuser, baffle grid | 📋 | Mounting holes clear the baffle | — | `graphics/face-construction.md` | |
-| M3 | Wall hanging | ❓ | Mounting holes (currently asymmetric, Issue #10) | — | Hanger or keyhole slots, depth ≈30–40 mm | See D8 |
-| M4 | Controls and ports position | 📋 | **Buttons** (3) and SW1 (BOOT0) on the back, hidden when the clock hangs; placed toward the **bottom** so tilting the bottom of the clock away from the wall reaches them. **USB-C on the bottom edge, opening downward** (plug inserted upward, cable drops toward the outlet): a horizontal receptacle on the back of the board at its bottom edge, within the 25 mm margin | Button labels on the back (silkscreen or case) | Slot in the bottom face of the case; buttons reachable through or under the back panel | Decided 2026-12-13 (D8) |
+| M3 | Wall hanging **and** desk stand | ❓ (method) | Mounting holes (currently asymmetric, Issue #10) | — | Must work both ways (decided 2026-12-13): flush on a wall, or on a stand. Hanging method and stand design still open; depth ≈30–40 mm | See M5 for the cable |
+| M4 | Controls and ports position | 📋 | **Buttons** (3) and SW1 (BOOT0) on the back toward the **bottom**, hidden when the clock hangs; tilting the bottom of the clock out reaches them. **USB-C:** the board keeps an ordinary horizontal receptacle wherever routing is easiest (near the MCU); the user-facing port is panel-mounted in the enclosure (M5) | Button labels on the back (silkscreen or case) | Buttons reachable through or under the back panel | Decided 2026-12-13 (D8) |
+| M5 | USB-C port for wall or stand | 📋 | — (the board receptacle is joined by a short internal USB-C extension) | — | **Panel-mount USB-C** facing backwards in a **pocket** near the bottom of the back panel (≈10–12 mm deep), with a **channel** to the bottom edge. On a stand: straight cable out the back. On a wall: 90° cable turns down into the channel and exits at the bottom, clock hangs flush. The enclosure takes the plugging force, not the PCB. Buy the 90° cable before final dimensions (plug bodies vary ≈6–8 mm thick, 15–20 mm long) | Decided 2026-12-13 |
 
 ## Decisions
 
@@ -84,5 +85,5 @@ update those two.
 | D5 | Letter LED colour | White · warm white · a colour | Test through the real vinyl and diffuser first |
 | D6 | Power | USB only · USB + battery | USB only assumed |
 | D7 | Network time | None · add Wi-Fi module | None assumed |
-| D8 | Physical layout | ~~back centre · an edge · the side of the case~~ | **Decided 2026-12-13:** buttons on the back (hidden; reached by pulling the clock from the wall), USB-C on the bottom edge opening downward. Hanging method still open (M3) |
+| D8 | Physical layout | ~~back centre · an edge · the side of the case~~ | **Decided 2026-12-13:** buttons on the back toward the bottom (hidden); USB-C as a panel-mount port in a back pocket with a channel to the bottom edge (M5), so the clock works on a wall or a stand. Replaces an earlier same-day choice of a downward-facing board-edge port. Hanging/stand method still open (M3) |
 | D9 | Status LED | Keep hidden · move to the back · hole in the face · drop | — |
