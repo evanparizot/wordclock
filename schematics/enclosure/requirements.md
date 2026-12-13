@@ -56,7 +56,7 @@ Status: **Decided** · **Open** · **Assumed** (proposed, not yet confirmed).
 | Tallest part on the back of the PCB (CR2032 holder, USB plug of the internal extension) | ≈5–10 mm |
 | Back panel, including the USB pocket | ≈3 mm, with the pocket ≈10–12 mm deep (it can sit beside the PCB parts) |
 | Clock-side French cleat (outside the box, sets the gap to the wall) | ≈10–19 mm |
-| **Total** | **≈30–40 mm** |
+| **Total** | **≈30–40 mm** for the box, plus the cleat's 10–19 mm gap to the wall |
 
 ## 6. Next steps
 
