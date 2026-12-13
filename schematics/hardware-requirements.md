@@ -27,7 +27,7 @@ only the features that need something from the board; keep it in step with that 
 | Minute indicators (+1 to +4 past the five) | 4 LEDs on GPIO, holes in the face | **Add** / **Decide** position and drive (§4) |
 | Automatic brightness | I2C ambient-light sensor on I2C1, hole in the face | **Add** (decided 2026-12-13) |
 | Status / bring-up | Status LED(s) on the **back** of the board (decided 2026-12-13); one now (`LED_STATUS`, PA2); more if useful (e.g. power, USB) | **Fix**: move to the back side |
-| Set time/date/settings from a computer | USB device (D+/D−, 1.5 kΩ D+ pull-up, ESD) | Have (CubeMX configures USB CDC). Firmware must use the 8 MHz HSE crystal for the 48 MHz USB clock |
+| Set time/date/settings from a computer | USB device (D+/D−, 1.5 kΩ D+ pull-up, ESD) | **Fix**: D+/D− and ESD are there, but there is **no D+ pull-up** (R4, the only 1.5 kΩ, is the status LED's resistor; corrected 2026-12-13) and D+/D− are wired on one side of the connector only (§10). CubeMX configures USB CDC. Firmware must use the 8 MHz HSE crystal for the 48 MHz USB clock |
 | Programming and debug | Tag-Connect TC2030 (SWDIO, SWCLK, NRST, SWO) | Have |
 
 ## 2. Proposed STM32F303RCT6 pin map
@@ -188,4 +188,49 @@ and buy each LED type from **one reel** so the colour bin matches.
 1. LED brightness and ISET through the real vinyl + diffuser (use the chosen 4000 K LED on the breadboard).
 2. The 90° cable and panel-mount extension dimensions (enclosure E10–E11).
 3. Button actuator height, once the back-plate gap is known.
+
+## 10. Circuit review of the r1 schematic (2026-12-13)
+
+Read from the netlist exported with KiCad 10. Datasheet facts marked *(verify)* are from memory and
+should be checked against the current datasheet before the fix is drawn.
+
+### Will stop the board working
+
+| # | Problem | Effect | Fix |
+|---|---|---|---|
+| R1 | MAX7219 V+ on 3.3 V (spec 4.0–5.5 V) | Out of spec; white LEDs (≈3 V) barely light | MAX7219s on fused 5 V, 74AHCT125 level shifter (Issue #8) |
+| R2 | USB-C uses the **plug** symbol on a **receptacle** footprint | (a) only one CC pin and it's unconnected: USB-C-to-C chargers supply no power; (b) D+/D− are wired on the A side only (A6/A7), so B6/B7 have no net and **USB data works with the cable one way up only**; (c) shield unconnected | Receptacle symbol (e.g. `USB_C_Receptacle_USB2.0_16P`): 5.1 kΩ to GND on CC1 and CC2; join A6–B6 (D+) and A7–B7 (D−) at the connector; shield to GND (directly or through 1 MΩ ∥ 4.7 nF) (Issue #9) |
+| R3 | **No 1.5 kΩ pull-up on USB D+** | The STM32F303x**C** has no built-in USB pull-up *(verify: the F303xD/E do)*, so the PC never sees the device: **USB serial can't work** | 1.5 kΩ from D+ (PA12) to 3.3 V; optionally switched by a GPIO so firmware controls connect/disconnect (Issue #14) |
+| R4 | 3.3 V buck converter (MP2359): power inductor 3.3 µH in an **0402** footprint, 39 nH in the large power-inductor footprint | The 0402 part can't carry the regulator's current: the 3.3 V rail fails | Swap them, or replace the buck with an LDO (Issue #13) |
+| R5 | MP2359 has **no catch diode** from SW to GND | The MP2359 is non-synchronous and needs an external Schottky (SW → GND) *(verify)*; without it the regulator doesn't work and can be damaged. D501 (a Schottky, currently in parallel with Q1) may have been meant for this | Add the diode, or replace the buck with an LDO (Issue #15) |
+
+Replacing the buck with an LDO (AP2112K-3.3, parts shortlist §9) removes R4, R5, the unset
+feed-forward capacitor C17 ("?") and the custom `Evan` symbol (Issue #12) in one change.
+
+### Should fix
+
+| # | Problem | Effect | Fix |
+|---|---|---|---|
+| R6 | NRST has no capacitor | Noise (e.g. from the LED switching) can reset the MCU | 100 nF from NRST to GND, as ST recommends (Issue #16) |
+| R7 | MAX7219 decoupling is 100 nF per chip only | Datasheet asks for 10 µF + 100 nF at each V+; the drivers switch up to ≈1.3 A in pulses | Add 10 µF per chip and ≈100 µF bulk on the 5 V LED rail (Issue #17) |
+| R8 | The only 5 V after the fuse passes through FB1 (600 Ω ferrite, 0805) into the buck | Moving the MAX7219s to 5 V must not route ≈1.3 A through that bead; the net named `+5V` is **raw VBUS, before the fuse** | Take the LED 5 V after F1 (not through FB1, or use a bead rated for the current); rename nets so "+5V" means fused 5 V |
+| R9 | SPI2 MISO (PB14) is wired to the last MAX7219's DOUT | Once the MAX7219s run on 5 V, DOUT swings to 5 V into the STM32; the firmware never reads it | Remove the connection (or confirm PB14 is 5 V-tolerant) |
+| R10 | C18 is 68 µF in an **0603** package | Unlikely to exist as a real part; ceramics also lose most of their capacitance at DC bias | Use a 22–47 µF 0805/1206 ceramic or a polymer capacitor |
+
+### Minor
+
+| # | Item | Fix |
+|---|---|---|
+| R11 | 32.768 kHz crystal for the STM32 (Y2, C2, C9) plus a 242 kΩ series resistor (R3, unusual) | Unused: the DS3231 keeps time. Remove them |
+| R12 | EEPROM address pins A0–A2 unconnected | Tie to GND (address 0x50) rather than relying on internal pull-downs |
+| R13 | D501 in parallel with Q1 (reverse-polarity protection) | Redundant: a USB-C supply can't be reversed. Keep Q1 or simplify both away |
+| R14 | Status LED through 1.5 kΩ from 3.3 V | ≈1 mA, dim but visible on the back. Fine |
+
+### Checked and fine
+
+MCU supply pins and their 100 nF capacitors; VDDA filter (inductor + 1 µF + 10 nF); VBAT tied to
+3.3 V; BOOT0 switch with 10 kΩ; 8 MHz crystal with 12 pF loads; SWD/Tag-Connect with 22 Ω series
+resistors; I2C1 on PB8/PB7 with 4.7 kΩ pull-ups; DS3231 pin-out, battery holder and VBAT; EEPROM
+WP to GND; USB ESD (USBLC6) wiring; MAX7219 daisy chain, shared CLK/LOAD and ISET to V+; MP2359
+pin-out, feedback divider (≈3.34 V) and enable divider.
 

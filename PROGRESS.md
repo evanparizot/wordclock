@@ -145,6 +145,10 @@ _What's actively being worked on right now. Keep this short (1–3 items)._
 | 11 | Firmware and r1 board disagree on pins: I2C1 SCL is PB8 on the board (firmware PB6); PA2 is the board's status LED (firmware uses it for minute LED 2). Firmware should follow the board | Firmware | ⬜ Open |
 | 12 | KiCad 10 can't find the custom `Evan` library (U7, MP2359 buck). Move it into the repo as a project library, or replace the buck with an LDO (parts shortlist) | Hardware | ⬜ Open |
 | 13 | Buck inductors look swapped: L2 (3.3 µH, the power inductor) is in an 0402 footprint, L1 (39 nH) in the larger Sunlord footprint | Hardware | ⬜ Open |
+| 14 | No 1.5 kΩ pull-up on USB D+: the STM32F303xC has none built in, so USB can't enumerate. Also D+/D− wired on one side of the USB-C connector only (see #9) | Hardware | ⬜ Open |
+| 15 | MP2359 buck has no Schottky catch diode (SW → GND); C17 value unset. Moot if the buck becomes an LDO | Hardware | ⬜ Open |
+| 16 | NRST has no 100 nF capacitor | Hardware | ⬜ Open |
+| 17 | MAX7219s have 100 nF only; need 10 µF each plus 5 V bulk. LED 5 V must come after the fuse and not through FB1 | Hardware | ⬜ Open |
 | 5 | ~~Heartbeat (`clock.rs`: module 3, row 7, bit 7) is probably the **N** of NIGHT~~: the face heartbeat was removed (2026-12-13) | Firmware | ✅ Resolved |
 
 ---
@@ -235,3 +239,4 @@ _Newest first. One short entry per working session: what changed, what's next._
 - Decision (D9): status LED(s) on the **back** of the board, several if useful, covered by a back plate; no face opening. **Removed the heartbeat letter** from the firmware (resolves Issue #5).
 - Decision (D5): **neutral white (≈4000 K)** for r1, letters and corner dots from one bin. RGB deferred to a later revision; `FEATURES.md` lists the mechanical interface r1 should keep fixed so an RGB board fits the same enclosure.
 - Drafted the r1 parts shortlist (`schematics/hardware-requirements.md` §9): 2835 4000 K lighting LEDs, 74AHCT125, AO3400A, VEML7700, LDO instead of the buck, USB-C receptacle + panel extension. Found swapped buck inductors (Issue #13). Corrected the RTC accuracy: the DS3231**M** is ±5 ppm.
+- Circuit review of the r1 schematic (`hardware-requirements.md` §10): five board-stopping problems (MAX7219 3.3 V, USB-C symbol/CC/one-sided D+/D−, no USB D+ pull-up, buck inductor swap, buck catch diode) and five should-fix items; Issues #14–#17. Corrected the earlier claim that the D+ pull-up existed.
