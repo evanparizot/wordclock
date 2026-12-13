@@ -21,7 +21,7 @@ Status: **Decided** · **Open** · **Assumed** (proposed, not yet confirmed).
 | E4 | Face 350 × 350 mm; letters on a 20 mm grid, first LED centre 25 mm from each edge, matching the r1 PCB | Decided |
 | E5 | Face stack, front to back: 3 mm clear or smoked acrylic → blackout vinyl (cut from `<name>-mirrored.svg`) → diffuser (3 mm opal acrylic or film) → baffle grid (≈10–15 mm, 16 × 16 cells) → PCB | Assumed (`graphics/face-construction.md`) |
 | E6 | Baffle grid clears every LED and the PCB mounting holes, and keeps light from leaking into neighbouring letters | Open (design with the stack) |
-| E7 | Openings for the minute LEDs (if kept, FEATURES D3), a light sensor (D4) and the status LED (D9) | Open |
+| E7 | **Minute LED dots in the four corners** (decided 2026-12-13): holes in the vinyl centred ≈7.5 mm from each edge, each with its own small light chamber in the baffle. The frame or bezel must leave the corners visible. Openings for a light sensor (D4) and the status LED (D9) still open | Decided (dots) / Open (others) |
 
 ## 3. Back
 
@@ -43,7 +43,7 @@ Status: **Decided** · **Open** · **Assumed** (proposed, not yet confirmed).
 | E14b | **Bottom spacers** (bumpers) as thick as the cleat, so the clock hangs parallel to the wall on the cleat or the nail, and the 90° USB cable and buttons have room behind it | Decided 2026-12-13 |
 | E15 | **Simple easel stand.** Proposed: a detachable leg whose top has the matching cleat bevel, so it hooks onto the same cleat as the wall; the clock leans back ≈10–15° and rests on its bottom edge on rubber feet. A separate plate stand also works | Decided 2026-12-13 (leg design assumed) |
 | E15a | The easel leg must not block the USB pocket or the buttons: put the pocket and channel **off-centre** (e.g. bottom right, seen from the back), clear of a centred leg | Assumed |
-| E16 | The PCB is held by its 4 M4 mounting holes. Their positions are currently irregular (Issue #10); fix them on a regular pattern before the enclosure is drawn | Open |
+| E16 | The PCB is held by 4 mounting holes. They're currently irregular and in the corners, where the minute LEDs go (Issue #10). Proposed: move them to baffle-wall intersections such as (35, 35), (315, 35), (35, 315), (315, 315) mm, so the standoffs hide inside the baffle grid | Open |
 
 ## 5. Depth budget (estimate)
 

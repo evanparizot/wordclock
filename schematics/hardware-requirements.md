@@ -49,9 +49,9 @@ LOAD) before updating the schematic.
 | Button: minute / down | PC4 | EXTI4 | **PB3** | **Move off PB3** (SWO conflict, Issue #4) |
 | Button: set / mode | PC5 | EXTI9_5 | — | **New, required** (3 buttons for r1, decided 2026-12-13) |
 | DS3231 INT/SQW (1 Hz) | PC10 (verify in CubeMX) | EXTI15_10, pull-up | — | **New:** U8 pin 3 is unconnected on the board. Open-drain, needs a pull-up (10 kΩ to 3.3 V). Gives the exact 1 Hz tick for the minute-LED blink (FEATURES K4) |
-| Minute LEDs 1–4 | PA1, PA3, PA4, PA5 | GPIO out | PA1–PA4 | **Firmware moves minute LED 2 from PA2 to PA5**: the board uses PA2 for the status LED. Drive circuit depends on LED colour (§4) |
+| Minute LEDs 1–4 (white, corners) | PA5, PA1, PA2, PA3 = TIM2 CH1–CH4 (verify in CubeMX) | TIM2 PWM | PA1–PA4 | **Changed 2026-12-13:** white LEDs get PWM for brightness, so use the four TIM2 channels. Each drives an N-MOSFET (e.g. 2N7002) switching the LED + resistor from 5 V |
+| Status LED (moved) | PA4 | GPIO out | — | Moves off PA2 to free TIM2 CH3 (only if the status LED is kept, D9) |
 | Light sensor | PC0 | ADC (verify channel in CubeMX) | — | New (if chosen) |
-| Status LED | PA2 | GPIO out | used as minute LED 2 | Board: `LED_STATUS` (D500) on PA2 |
 | HSE 8 MHz / LSE 32.768 kHz | PF0–PF1 / PC14–PC15 | RCC | firmware uses HSI | Use HSE if USB is used. LSE is unused (the DS3231 keeps time) |
 
 Firmware notes for this map: RTIC currently uses **EXTI1** as its software-task dispatcher,
@@ -77,7 +77,7 @@ so no button should use EXTI line 1 (or the dispatcher must move). Buttons on EX
 |---|---|---|
 | Matrix LED colour | **Decide** | Footprint is 2010 (5025 metric). White/blue LEDs (≈3 V forward) need the MAX7219 on 5 V. Pick colour after testing brightness through the real vinyl + diffuser stack |
 | ISET resistor (9.53 kΩ) | Check | Re-select after the brightness test |
-| Minute LEDs | **Decide** | Where (e.g. the four corners, inside the 25 mm margin) and how to drive them: 3.3 V GPIO + resistor works for red; white needs a transistor to 5 V |
+| Minute LEDs | **Add** (decided 2026-12-13) | White, one in each corner, centred ≈7.5 mm from the edges (the corner squares outside the letter cells are 15 × 15 mm). White LEDs (V<sub>f</sub> ≈ 2.8–3.2 V) can't run reliably from a 3.3 V GPIO: drive each from 5 V through an N-MOSFET and a resistor, PWM on TIM2 so their brightness can follow the matrix's day/night intensity. Each needs a small light shield so it doesn't glow into the neighbouring letters. Same LED part as the matrix if that's white too (D5) |
 | Status LED | **Decide** | Currently near the board centre, between letter cells; hidden behind the face. Move to the back, or give it a hole |
 | Light sensor | **Decide** | Phototransistor + load resistor to an ADC pin; needs a small hole or a thin spot in the face |
 
@@ -86,7 +86,7 @@ so no button should use EXTI line 1 (or the dispatcher must move). Buttons on EX
 | Item | Status | Notes |
 |---|---|---|
 | Board 350 × 350 × 1.6 mm; LED grid centred, first LED centre 25 mm from each edge | Have | Matches the face SVG (`graphics/face-construction.md`) |
-| 4× M4 mounting holes | **Fix** | At (9.3, 9.0), (344.6, 6.5), (9.1, 340.8), (342.1, 341.8) mm from the top-left corner: not symmetric (up to 3.6 mm off). Put them on a regular pattern so the enclosure and baffle can be designed around them |
+| 4× mounting holes | **Fix** | Now at (9.3, 9.0), (344.6, 6.5), (9.1, 340.8), (342.1, 341.8) mm from the top-left: irregular, **and in the corners where the minute LEDs go**. Proposed: move them onto baffle-wall intersections (the cell corners at 15 + 20k mm), e.g. (35, 35), (315, 35), (35, 315), (315, 315). There the standoff hides inside the baffle's grid, and only the dark corners of four letter cells are touched. M3 may fit better than M4 there |
 | USB-C receptacle | **Have** (decided 2026-12-13) | The user-facing port is a panel-mount USB-C in the enclosure (FEATURES M5), joined by a short internal USB-C extension. The board receptacle can stay a standard horizontal part placed where routing is easiest (near the MCU); keep the ESD (USBLC6), fuse and the CC resistors (Issue #9) on the board. Leave room around it for the extension's plug |
 | Buttons, slide switch | **Fix** (decided 2026-12-13) | On the back, toward the **bottom**, so tilting the bottom of the hanging clock out reaches them. Label them (silkscreen and/or case). SW1 (BOOT0) can sit with them |
 | Stack depth (front to back) | Estimate | 3 mm acrylic + vinyl + 3 mm diffuser + 10–15 mm baffle + 1.6 mm PCB + back-side parts (tallest: CR2032 holder, USB plug) + back panel: roughly 30–40 mm |
@@ -98,7 +98,7 @@ Tracked as D1–D9 in [`FEATURES.md`](../FEATURES.md); this list is the board-sp
 
 1. ~~Third button or USB serial~~: decided 2026-12-13, buttons **and** USB; **3 buttons** on r1 (SET, hour/−, minute/+). Their position on the enclosure is still open (item 6).
 2. **Matrix LED colour** (this sets the MAX7219 supply and ISET).
-3. **Minute LEDs:** keep? Position and colour.
+3. ~~Minute LEDs~~: decided 2026-12-13, keep, white, four corners.
 4. **Light sensor:** add it (recommended, at least the footprint)?
 5. **Status LED:** keep, move to the back, or give it a hole in the face?
 6. ~~USB-C and button placement~~: decided 2026-12-13, buttons on the back toward the bottom; USB-C panel-mounted in the enclosure (back pocket + channel), board receptacle near the MCU. Still open: how the clock hangs or stands.

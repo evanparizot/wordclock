@@ -141,7 +141,7 @@ _What's actively being worked on right now. Keep this short (1–3 items)._
 | 7 | Nothing sets the RTC **date**: buttons only change hour/minute, and after a battery loss the DS3231 resets to 2000-01-01, so events won't fire on the right day | Firmware | ⬜ Open |
 | 8 | MAX7219 `V+` is tied to +3.3 V on all four chips (confirmed by netlist); datasheet requires 4.0–5.5 V. Fix: 5 V supply + 3.3→5 V level shifter (e.g. 74AHCT125) | Hardware | ⬜ Open |
 | 9 | USB-C CC is unconnected (confirmed): the schematic uses the `USB_C_Plug` symbol with a receptacle footprint. Swap to a receptacle symbol, 5.1 kΩ on CC1 and CC2; otherwise USB-C-to-C chargers won't power the board | Hardware | ⬜ Open |
-| 10 | r1 mounting holes are not symmetric (up to 3.6 mm off); USB-C and SW1 are at the board centre on the back | Hardware/Mechanical | ⬜ Open |
+| 10 | r1 mounting holes are not symmetric (up to 3.6 mm off) and sit in the corners where the minute LEDs will go; proposed new positions on baffle-wall intersections, e.g. (35, 35) mm. USB-C and SW1 are at the board centre on the back | Hardware/Mechanical | ⬜ Open |
 | 11 | Firmware and r1 board disagree on pins: I2C1 SCL is PB8 on the board (firmware PB6); PA2 is the board's status LED (firmware uses it for minute LED 2). Firmware should follow the board | Firmware | ⬜ Open |
 | 12 | KiCad 10 can't find the custom `Evan` library (U7, MP2359 buck). Move it into the repo as a project library | Hardware | ⬜ Open |
 | 5 | Heartbeat (`clock.rs`: module 3, row 7, bit 7) is probably grid (15, 8), the **N** of NIGHT, not a corner; it can't be seen blinking while AT NIGHT is lit. Not checked on hardware | Firmware | ⬜ Open |
@@ -228,3 +228,4 @@ _Newest first. One short entry per working session: what changed, what's next._
 - Revised D8: USB-C is a **panel-mount port** in a back pocket with a channel to the bottom edge (straight cable on a stand, 90° cable on a wall); internal extension to the board's receptacle. The clock must work on a wall and on a stand (M3, M5).
 - Started `schematics/enclosure/requirements.md` (E1–E16 plus a depth budget).
 - Decided mounting: **French cleat** (wall), **nail** option via a keyhole in the cleat, **easel** stand (proposed as a leg hooking onto the cleat). USB pocket to go off-centre, clear of the easel leg. Enclosure E14–E15a.
+- Decision (D3): keep the minute LEDs, **white**, one in each **corner**. Consequences: drive from 5 V via MOSFETs with PWM (TIM2 CH1–4 on PA5/PA1/PA2/PA3, status LED to PA4); mounting holes must leave the corners (proposed: baffle-wall intersections); face SVG needs the corner dots.

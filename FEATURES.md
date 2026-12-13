@@ -17,7 +17,7 @@ update those two.
 |---|---|---|---|---|---|---|
 | T1 | Time in words, 5-minute steps ("IT IS TWENTY PAST THREE") | ✅ | 4× MAX7219, 256 LEDs | Frames generated from `layouts/` | Letter face, 20 mm pitch | |
 | T2 | Time of day: IN THE MORNING / AFTERNOON / EVENING / AT NIGHT | ✅ | — | `[[time.period]]` in the layout | — | Morning 5–11, afternoon 12–16, evening 17–20, night 21–4 |
-| T3 | Minutes between the fives (+1 to +4) | 🔶 | 4 LEDs + GPIO (**not on the board**, Issue #4); DS3231 1 Hz SQW to an EXTI pin for exact edges (K4) | Done: the LEDs for the minutes past light; the newest one blinks 1 s on / 1 s off in step with the RTC's seconds (on during even seconds). Polled every 100 ms, so an edge is at most 100 ms late until K4 | 4 holes in the face (**position ❓**) | Decided 2026-12-13. See D3 for position and colour |
+| T3 | Minutes between the fives (+1 to +4) | 🔶 | 4 **white** LEDs in the **four corners** (decided 2026-12-13), driven from 5 V through MOSFETs with PWM (white LEDs need ≈3 V, too close to the 3.3 V GPIO); **not on the board yet** (Issue #4). DS3231 1 Hz SQW to an EXTI pin for exact edges (K4) | Done: the LEDs for the minutes past light; the newest one blinks 1 s on / 1 s off with the RTC's seconds. To do: PWM brightness that follows day/night dimming, so the dots match the letters | 4 dot holes in the face corners, centred 7.5 mm from each edge (proposed); frame must not cover them | Order proposed clockwise from top-left: +1 TL, +2 TR, +3 BR, +4 BL |
 | T4 | Face chosen at build time (`default`, `am`) | ✅ | — | `WORDCLOCK_LAYOUT` | One printed face per layout | |
 | T5 | Date events: messages lit all day on set dates (`am`: birthdays, anniversary) | 🔶 | — | Implemented | — | Waiting on the real dates; needs the RTC date set (S3) |
 | T6 | Daylight saving time | 📋 | — | Automatic, from the timezone rule (S5) | — | Decided 2026-12-13 (D2) |
@@ -80,7 +80,7 @@ update those two.
 |---|---|---|---|
 | D1 | How the clock is set (time, date, settings) | ~~Two buttons · third button · USB · buttons + USB~~ | **Decided 2026-12-13: buttons + USB**, setting time, date and timezone. **r1 has 3 buttons** (SET, hour/−, minute/+); a joystick was considered and rejected (hard to use from behind, mechanical load); a rotary encoder is the option for a later revision |
 | D2 | Daylight saving time | ~~Manual · automatic~~ | **Decided 2026-12-13: automatic**, from the timezone setting (S5); the RTC keeps UTC (K5) |
-| D3 | Minute LEDs | Keep (where? colour?) · drop | Corners within the 25 mm margin is one option |
+| D3 | Minute LEDs | ~~Keep · drop~~ | **Decided 2026-12-13: keep, white, in the four corners.** Moves the PCB mounting holes (they sit in the corners now) |
 | D4 | Light sensor | Add · footprint only · none | Footprint only costs nothing |
 | D5 | Letter LED colour | White · warm white · a colour | Test through the real vinyl and diffuser first |
 | D6 | Power | USB only · USB + battery | USB only assumed |
