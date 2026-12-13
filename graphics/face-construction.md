@@ -25,12 +25,19 @@ Each SVG is the real size (350 mm square) and has three Inkscape layers:
 | Layer | Shown | Contents |
 |---|---|---|
 | Face (print) | yes | Black square with the letters knocked out. For printing on transparency film |
-| Letters | hidden | The 256 letters as text. **This is the layer to cut** |
-| Guides | hidden | Board outline, 20 mm cell grid, and a circle at each LED centre |
+| Letters | hidden | The 256 letters as text, plus the 4 minute dots as circles. **This is the layer to cut** |
+| Guides | hidden | Board outline, 20 mm cell grid, a circle at each LED centre, and the minute dots numbered +1 to +4 |
 
 Size, letter spacing and font come from the `[face]` section of `layouts/default.toml`. The
 defaults are measured from the `wordclock-r1` PCB: 16 × 16 LEDs at a 20 mm pitch, centred on a
 350 mm board, first LED centre 25 mm from each edge.
+
+**Minute dots.** The four white minute LEDs (+1 to +4 past the five) sit in the corners, one each, numbered
+clockwise from the top-left as seen from the front. The face has a 4 mm round hole for each, centred
+7.5 mm from both edges: the middle of the 15 mm border outside the letter cells. Set with
+`minute_dots`, `minute_dot_diameter_mm` and `minute_dot_inset_mm` in `[face]`; the build refuses
+dots that don't fit in the border. Each dot needs its own light chamber behind it so it doesn't
+light the neighbouring letters, and the frame must leave the corners visible.
 
 ## Recommended stack
 

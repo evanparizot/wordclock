@@ -46,6 +46,12 @@ pitch_mm     = 20.0
 font         = "DejaVu Sans, Arial, Helvetica, sans-serif"
 font_size_mm = 14.0
 font_weight  = "bold"
+# Minute dots (+1 to +4 past the five): holes in the four corners, numbered
+# clockwise from the top-left as seen from the front. The inset is from both
+# edges; the default puts the dot in the middle of the 15 mm border.
+minute_dots            = true
+minute_dot_diameter_mm = 4.0
+minute_dot_inset_mm    = 7.5
 
 [words]
 # Lead-in

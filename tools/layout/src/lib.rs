@@ -148,6 +148,11 @@ pub struct FaceStyle {
     pub font: String,
     pub font_size_mm: f64,
     pub font_weight: String,
+    /// Draw the four minute dots (+1 to +4 past the five) in the corners.
+    pub minute_dots: bool,
+    pub minute_dot_diameter_mm: f64,
+    /// Distance of each dot's centre from both edges of its corner.
+    pub minute_dot_inset_mm: f64,
 }
 
 impl Default for FaceStyle {
@@ -159,6 +164,10 @@ impl Default for FaceStyle {
             font: "DejaVu Sans, Arial, Helvetica, sans-serif".into(),
             font_size_mm: 14.0,
             font_weight: "bold".into(),
+            minute_dots: true,
+            minute_dot_diameter_mm: 4.0,
+            // Middle of the 15 × 15 mm corner square outside the letter cells.
+            minute_dot_inset_mm: 7.5,
         }
     }
 }
@@ -168,6 +177,21 @@ impl FaceStyle {
     pub fn centre_mm(&self, index: usize) -> f64 {
         let margin = (self.size_mm - (GRID_SIZE - 1) as f64 * self.pitch_mm) / 2.0;
         margin + index as f64 * self.pitch_mm
+    }
+
+    /// Width of the border between the face edge and the outer letter cells.
+    pub fn border_mm(&self) -> f64 {
+        self.centre_mm(0) - self.pitch_mm / 2.0
+    }
+
+    /// Centres of the minute dots, as seen from the front, in order +1 to +4:
+    /// clockwise from the top-left corner. Empty when `minute_dots` is off.
+    pub fn minute_dot_centres(&self) -> Vec<(f64, f64)> {
+        if !self.minute_dots {
+            return Vec::new();
+        }
+        let (a, b) = (self.minute_dot_inset_mm, self.size_mm - self.minute_dot_inset_mm);
+        vec![(a, a), (b, a), (b, b), (a, b)]
     }
 }
 
@@ -408,6 +432,16 @@ impl Layout {
             out
         };
 
+        // Minute dots: holes in the face, like the letters.
+        let dot_r = st.minute_dot_diameter_mm / 2.0;
+        let dots = |indent: &str| {
+            let mut out = String::new();
+            for (x, y) in st.minute_dot_centres() {
+                let _ = writeln!(out, "{indent}<circle cx=\"{x:.2}\" cy=\"{y:.2}\" r=\"{dot_r:.2}\"/>");
+            }
+            out
+        };
+
         // Flip left-to-right about the face's vertical centre line.
         let flip = if mirrored { format!(r#" transform="matrix(-1 0 0 1 {size} 0)""#) } else { String::new() };
         let variant = if mirrored { " (MIRRORED: for vinyl applied to the back of the acrylic)" } else { "" };
@@ -432,6 +466,7 @@ impl Layout {
         let _ = writeln!(out, r#"      <rect width="{size}" height="{size}" fill="white"/>"#);
         let _ = writeln!(out, r#"      <g fill="black" {font}>"#);
         out.push_str(&letters("        "));
+        out.push_str(&dots("        "));
         let _ = writeln!(out, "      </g>\n    </mask>\n  </defs>");
 
         let _ = writeln!(out, r#"  <g id="face" inkscape:groupmode="layer" inkscape:label="Face (print)"{flip}>"#);
@@ -443,6 +478,7 @@ impl Layout {
             r#"  <g id="letters" inkscape:groupmode="layer" inkscape:label="Letters" style="display:none" fill="black" {font}{flip}>"#
         );
         out.push_str(&letters("    "));
+        out.push_str(&dots("    "));
         let _ = writeln!(out, "  </g>");
 
         let _ = writeln!(
@@ -461,6 +497,16 @@ impl Layout {
             for c in 0..GRID_SIZE {
                 let _ = writeln!(out, r#"    <circle cx="{:.2}" cy="{:.2}" r="1"/>"#, st.centre_mm(c), st.centre_mm(r));
             }
+        }
+        // Minute dot outlines, numbered +1..+4 (clockwise from top-left as seen from the front).
+        for (n, (x, y)) in st.minute_dot_centres().into_iter().enumerate() {
+            let _ = writeln!(out, r#"    <circle cx="{x:.2}" cy="{y:.2}" r="{dot_r:.2}"/>"#);
+            let ty = if y < size / 2.0 { y + dot_r + 3.0 } else { y - dot_r - 1.0 };
+            let _ = writeln!(
+                out,
+                r#"    <text x="{x:.2}" y="{ty:.2}" fill="red" stroke="none" font-size="3" text-anchor="middle">+{}</text>"#,
+                n + 1
+            );
         }
         let _ = writeln!(out, "  </g>\n</svg>");
         out
@@ -753,6 +799,7 @@ fn generate_face(grid: &[Vec<char>], words: &[Word], seed: u64) -> Result<Vec<Ve
 
 fn parse_face_style(t: &toml::Table) -> Result<FaceStyle, String> {
     let mut style = FaceStyle::default();
+    let mut inset = None;
     for (k, v) in t {
         let num = || {
             v.as_float()
@@ -767,9 +814,15 @@ fn parse_face_style(t: &toml::Table) -> Result<FaceStyle, String> {
             "font_size_mm" => style.font_size_mm = num()?,
             "font" => style.font = text()?,
             "font_weight" => style.font_weight = text()?,
+            "minute_dots" => {
+                style.minute_dots = v.as_bool().ok_or_else(|| format!("`{k}` must be true or false"))?
+            }
+            "minute_dot_diameter_mm" => style.minute_dot_diameter_mm = num()?,
+            "minute_dot_inset_mm" => inset = Some(num()?),
             other => {
                 return Err(format!(
-                    "unknown key `{other}` (expected size_mm, pitch_mm, font, font_size_mm, font_weight)"
+                    "unknown key `{other}` (expected size_mm, pitch_mm, font, font_size_mm, font_weight, \
+                     minute_dots, minute_dot_diameter_mm, minute_dot_inset_mm)"
                 ))
             }
         }
@@ -782,6 +835,17 @@ fn parse_face_style(t: &toml::Table) -> Result<FaceStyle, String> {
     }
     if style.font_size_mm > style.pitch_mm {
         return Err(format!("font_size_mm = {} is larger than a cell (pitch_mm = {})", style.font_size_mm, style.pitch_mm));
+    }
+    // Default: the middle of the corner square outside the letter cells.
+    style.minute_dot_inset_mm = inset.unwrap_or(style.border_mm() / 2.0);
+    if style.minute_dots {
+        let (r, i, border) = (style.minute_dot_diameter_mm / 2.0, style.minute_dot_inset_mm, style.border_mm());
+        if i - r < 0.0 || i + r > border {
+            return Err(format!(
+                "minute dots (diameter {} mm, inset {i} mm) must fit in the {border} mm border outside the letter cells",
+                style.minute_dot_diameter_mm
+            ));
+        }
     }
     Ok(style)
 }
@@ -1350,13 +1414,20 @@ mod tests {
         for l in [default_layout(), special("").unwrap()] {
             let svg = l.face_svg(false);
             assert!(svg.contains(r#"width="350mm" height="350mm" viewBox="0 0 350 350""#));
-            assert_eq!(svg.matches("<text ").count(), 2 * 256, "mask + Letters layer");
+            assert_eq!(svg.matches("<text ").count(), 2 * 256 + 4, "mask + Letters layer, + 4 dot numbers in Guides");
             for (r, c) in [(0, 0), (0, 15), (15, 0), (7, 8), (15, 15)] {
                 // PCB: first LED centre 25 mm from the edge, 20 mm pitch.
                 let (x, y) = (25.0 + 20.0 * c as f64, 25.0 + 20.0 * r as f64 + 14.0 * 0.36);
                 let text = format!(r#"<text x="{x:.2}" y="{y:.2}">{}</text>"#, l.face[r][c]);
                 assert_eq!(svg.matches(&text).count(), 2, "{}: {text}", l.name);
             }
+            // Minute dots: a hole in the mask and a cut shape in the Letters layer, at 7.5 mm
+            // from each edge, 4 mm across, clockwise from top-left.
+            for (x, y) in [(7.5, 7.5), (342.5, 7.5), (342.5, 342.5), (7.5, 342.5)] {
+                let dot = format!(r#"<circle cx="{x:.2}" cy="{y:.2}" r="2.00"/>"#);
+                assert_eq!(svg.matches(&dot).count(), 3, "{}: mask, Letters, Guides: {dot}", l.name);
+            }
+            assert!(svg.contains(">+1</text>") && svg.contains(">+4</text>"));
             assert!(svg.contains(r#"inkscape:label="Face (print)">"#));
             assert!(svg.contains(r#"inkscape:label="Letters" style="display:none""#));
             assert!(svg.contains(r#"inkscape:label="Guides" style="display:none""#));
@@ -1370,6 +1441,16 @@ mod tests {
         assert!(bad("pitch_mm     = 20.0", "pitch_mm     = 25.0").contains("don't fit"));
         assert!(bad("font_size_mm = 14.0", "font_size_mm = 30.0").contains("larger than a cell"));
         assert!(bad("font_weight  = \"bold\"", "font_weight  = \"bold\"\ncolour = \"red\"").contains("unknown key `colour`"));
+        // Dots must stay in the border outside the letter cells.
+        assert!(bad("minute_dot_inset_mm    = 7.5", "minute_dot_inset_mm    = 14.0").contains("must fit"));
+        assert!(bad("minute_dot_diameter_mm = 4.0", "minute_dot_diameter_mm = 16.0").contains("must fit"));
+        assert!(bad("minute_dots            = true", "minute_dots            = 1").contains("true or false"));
+        // The inset defaults to the middle of the corner square; dots can be switched off.
+        let no_inset = Layout::parse(&DEFAULT.replace("minute_dot_inset_mm    = 7.5\n", "")).unwrap();
+        assert_eq!(no_inset.style.minute_dot_inset_mm, 7.5);
+        let off = Layout::parse(&DEFAULT.replace("minute_dots            = true", "minute_dots            = false")).unwrap();
+        assert!(off.style.minute_dot_centres().is_empty());
+        assert!(!off.face_svg(false).contains(r#"r="2.00""#));
     }
 
     #[test]

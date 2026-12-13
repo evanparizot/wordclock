@@ -229,3 +229,4 @@ _Newest first. One short entry per working session: what changed, what's next._
 - Started `schematics/enclosure/requirements.md` (E1–E16 plus a depth budget).
 - Decided mounting: **French cleat** (wall), **nail** option via a keyhole in the cleat, **easel** stand (proposed as a leg hooking onto the cleat). USB pocket to go off-centre, clear of the easel leg. Enclosure E14–E15a.
 - Decision (D3): keep the minute LEDs, **white**, one in each **corner**. Consequences: drive from 5 V via MOSFETs with PWM (TIM2 CH1–4 on PA5/PA1/PA2/PA3, status LED to PA4); mounting holes must leave the corners (proposed: baffle-wall intersections); face SVG needs the corner dots.
+- Face SVG now cuts the four minute dots (4 mm, 7.5 mm from the edges, +1 top-left then clockwise), configurable in `[face]`. Mounting holes left on the r1 board for now as placeholders; they move when the board is re-laid out (Issue #10).
