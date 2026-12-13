@@ -227,3 +227,4 @@ _Newest first. One short entry per working session: what changed, what's next._
 - Decision (D8): buttons on the back toward the bottom (hidden; reached by tilting the clock out), USB-C on the bottom edge opening downward. Hanging method still open.
 - Revised D8: USB-C is a **panel-mount port** in a back pocket with a channel to the bottom edge (straight cable on a stand, 90° cable on a wall); internal extension to the board's receptacle. The clock must work on a wall and on a stand (M3, M5).
 - Started `schematics/enclosure/requirements.md` (E1–E16 plus a depth budget).
+- Decided mounting: **French cleat** (wall), **nail** option via a keyhole in the cleat, **easel** stand (proposed as a leg hooking onto the cleat). USB pocket to go off-centre, clear of the easel leg. Enclosure E14–E15a.
