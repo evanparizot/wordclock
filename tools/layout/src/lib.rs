@@ -46,6 +46,20 @@
 //! and never spelling one of the layout's words (so the face can't show a stray "ONE").
 //! Generation is deterministic; set `filler_seed = <n>` to get a different set of letters.
 //!
+//! # Physical face: `[face]`
+//!
+//! ```toml
+//! [face]
+//! size_mm      = 350.0   # square face; the LED grid is centred on it
+//! pitch_mm     = 20.0    # LED spacing
+//! font         = "DejaVu Sans, Arial, Helvetica, sans-serif"
+//! font_size_mm = 14.0
+//! font_weight  = "bold"
+//! ```
+//!
+//! All optional; the defaults above match the wordclock-r1 PCB. [`Layout::face_svg`]
+//! draws the printed face at real size from these.
+//!
 //! # Special configurations: `extends`
 //!
 //! `extends = "default"` starts from `layouts/default.toml` and applies this file on top:
@@ -122,6 +136,39 @@ pub struct Layout {
     pub events: Vec<Event>,
     /// The printed face: `grid` with every placeholder replaced by a generated letter.
     pub face: Vec<Vec<char>>,
+    /// Physical size and lettering of the printed face.
+    pub style: FaceStyle,
+}
+
+/// The `[face]` section: physical size and lettering of the printed face.
+#[derive(Debug, Clone, PartialEq)]
+pub struct FaceStyle {
+    pub size_mm: f64,
+    pub pitch_mm: f64,
+    pub font: String,
+    pub font_size_mm: f64,
+    pub font_weight: String,
+}
+
+impl Default for FaceStyle {
+    /// Matches the wordclock-r1 PCB: 16×16 LEDs at a 20 mm pitch, centred on a 350 mm board.
+    fn default() -> Self {
+        FaceStyle {
+            size_mm: 350.0,
+            pitch_mm: 20.0,
+            font: "DejaVu Sans, Arial, Helvetica, sans-serif".into(),
+            font_size_mm: 14.0,
+            font_weight: "bold".into(),
+        }
+    }
+}
+
+impl FaceStyle {
+    /// Centre of the LED (and letter) at grid `index` along either axis, in mm from the face edge.
+    pub fn centre_mm(&self, index: usize) -> f64 {
+        let margin = (self.size_mm - (GRID_SIZE - 1) as f64 * self.pitch_mm) / 2.0;
+        margin + index as f64 * self.pitch_mm
+    }
 }
 
 /// An `[[event]]`: extra words lit all day on `month`-`day`, every year.
@@ -234,7 +281,7 @@ impl Layout {
 
     fn from_table(doc: toml::Table) -> Result<Layout, String> {
         for key in doc.keys() {
-            if !matches!(key.as_str(), "name" | "grid" | "words" | "time" | "event" | "filler_seed") {
+            if !matches!(key.as_str(), "name" | "grid" | "words" | "time" | "event" | "filler_seed" | "face") {
                 return Err(format!("unknown top-level key `{key}`"));
             }
         }
@@ -292,8 +339,13 @@ impl Layout {
                 .ok_or("`filler_seed` must be a non-negative integer")? as u64,
         };
         let face = generate_face(&grid, &words, seed)?;
+        let style = match doc.get("face") {
+            None => FaceStyle::default(),
+            Some(v) => parse_face_style(v.as_table().ok_or("`face` must be a table")?)
+                .map_err(|e| format!("[face]: {e}"))?,
+        };
 
-        Ok(Layout { name, grid, words, time, events, face })
+        Ok(Layout { name, grid, words, time, events, face, style })
     }
 
     /// Word texts in reading order (top to bottom, left to right), the way the face reads.
@@ -320,6 +372,91 @@ impl Layout {
             or_into(&mut out, &self.words[i].phrase());
         }
         Some(out)
+    }
+
+    /// The printed face as an SVG at real size (mm), in three Inkscape layers:
+    /// - "Face (print)": a black square with the letters knocked out, so LED light shows
+    ///   through the letters (e.g. print on transparency film);
+    /// - "Letters" (hidden): the letters as plain text, to convert to paths for cutting;
+    /// - "Guides" (hidden): outline, cell grid and LED centres, for checking alignment.
+    pub fn face_svg(&self) -> String {
+        let st = &self.style;
+        let size = st.size_mm;
+        // Capital letters are about 0.72 em tall; put their middle on the LED centre.
+        let baseline_offset = st.font_size_mm * 0.36;
+        let font = format!(
+            "font-family=\"{}\" font-size=\"{}\" font-weight=\"{}\" text-anchor=\"middle\"",
+            xml_escape(&st.font),
+            st.font_size_mm,
+            xml_escape(&st.font_weight)
+        );
+        let letters = |indent: &str| {
+            let mut out = String::new();
+            for (r, row) in self.face.iter().enumerate() {
+                for (c, ch) in row.iter().enumerate() {
+                    let _ = writeln!(
+                        out,
+                        "{indent}<text x=\"{:.2}\" y=\"{:.2}\">{ch}</text>",
+                        st.centre_mm(c),
+                        st.centre_mm(r) + baseline_offset
+                    );
+                }
+            }
+            out
+        };
+
+        let mut out = String::new();
+        let _ = writeln!(out, r#"<?xml version="1.0" encoding="UTF-8"?>"#);
+        let _ = writeln!(
+            out,
+            "<!-- Word clock face \"{}\", generated from layouts/{}.toml. Do not edit; edit the layout file instead. -->",
+            self.name, self.name
+        );
+        let _ = writeln!(
+            out,
+            r#"<svg xmlns="http://www.w3.org/2000/svg" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" width="{size}mm" height="{size}mm" viewBox="0 0 {size} {size}">"#
+        );
+        let _ = writeln!(out, "  <title>Word clock face: {}</title>", xml_escape(&self.name));
+        let _ = writeln!(out, "  <defs>");
+        let _ = writeln!(
+            out,
+            r#"    <mask id="letter-holes" maskUnits="userSpaceOnUse" x="0" y="0" width="{size}" height="{size}">"#
+        );
+        let _ = writeln!(out, r#"      <rect width="{size}" height="{size}" fill="white"/>"#);
+        let _ = writeln!(out, r#"      <g fill="black" {font}>"#);
+        out.push_str(&letters("        "));
+        let _ = writeln!(out, "      </g>\n    </mask>\n  </defs>");
+
+        let _ = writeln!(out, r#"  <g id="face" inkscape:groupmode="layer" inkscape:label="Face (print)">"#);
+        let _ = writeln!(out, r#"    <rect width="{size}" height="{size}" fill="black" mask="url(#letter-holes)"/>"#);
+        let _ = writeln!(out, "  </g>");
+
+        let _ = writeln!(
+            out,
+            r#"  <g id="letters" inkscape:groupmode="layer" inkscape:label="Letters" style="display:none" fill="black" {font}>"#
+        );
+        out.push_str(&letters("    "));
+        let _ = writeln!(out, "  </g>");
+
+        let _ = writeln!(
+            out,
+            r#"  <g id="guides" inkscape:groupmode="layer" inkscape:label="Guides" style="display:none" fill="none" stroke="red" stroke-width="0.2">"#
+        );
+        let _ = writeln!(out, r#"    <rect width="{size}" height="{size}"/>"#);
+        let half = st.pitch_mm / 2.0;
+        for i in 0..=GRID_SIZE {
+            let edge = st.centre_mm(0) - half + i as f64 * st.pitch_mm;
+            let (a, b) = (st.centre_mm(0) - half, st.centre_mm(GRID_SIZE - 1) + half);
+            let _ = writeln!(out, r#"    <line x1="{edge:.2}" y1="{a:.2}" x2="{edge:.2}" y2="{b:.2}"/>"#);
+            let _ = writeln!(out, r#"    <line x1="{a:.2}" y1="{edge:.2}" x2="{b:.2}" y2="{edge:.2}"/>"#);
+        }
+        for r in 0..GRID_SIZE {
+            for c in 0..GRID_SIZE {
+                let _ = writeln!(out, r#"    <circle cx="{:.2}" cy="{:.2}" r="1"/>"#, st.centre_mm(c), st.centre_mm(r));
+            }
+        }
+        let _ = writeln!(out, "  </g>\n</svg>");
+        out
     }
 
     /// Human-readable listing of everything this layout can show: face usage, every
@@ -605,6 +742,45 @@ fn generate_face(grid: &[Vec<char>], words: &[Word], seed: u64) -> Result<Vec<Ve
         }
     }
     Ok(face.into_iter().map(|row| row.into_iter().map(Option::unwrap).collect()).collect())
+}
+
+fn parse_face_style(t: &toml::Table) -> Result<FaceStyle, String> {
+    let mut style = FaceStyle::default();
+    for (k, v) in t {
+        let num = || {
+            v.as_float()
+                .or_else(|| v.as_integer().map(|i| i as f64))
+                .filter(|n| *n > 0.0)
+                .ok_or_else(|| format!("`{k}` must be a positive number (mm)"))
+        };
+        let text = || v.as_str().map(str::to_string).ok_or_else(|| format!("`{k}` must be a string"));
+        match k.as_str() {
+            "size_mm" => style.size_mm = num()?,
+            "pitch_mm" => style.pitch_mm = num()?,
+            "font_size_mm" => style.font_size_mm = num()?,
+            "font" => style.font = text()?,
+            "font_weight" => style.font_weight = text()?,
+            other => {
+                return Err(format!(
+                    "unknown key `{other}` (expected size_mm, pitch_mm, font, font_size_mm, font_weight)"
+                ))
+            }
+        }
+    }
+    if style.pitch_mm * GRID_SIZE as f64 > style.size_mm {
+        return Err(format!(
+            "{GRID_SIZE} cells at pitch_mm = {} don't fit in size_mm = {}",
+            style.pitch_mm, style.size_mm
+        ));
+    }
+    if style.font_size_mm > style.pitch_mm {
+        return Err(format!("font_size_mm = {} is larger than a cell (pitch_mm = {})", style.font_size_mm, style.pitch_mm));
+    }
+    Ok(style)
+}
+
+fn xml_escape(s: &str) -> String {
+    s.replace('&', "&amp;").replace('<', "&lt;").replace('>', "&gt;").replace('"', "&quot;")
 }
 
 fn or_into(out: &mut Phrase, p: &Phrase) {
@@ -1160,5 +1336,32 @@ mod tests {
         assert_eq!(default_layout().face, default_layout().face);
         let other = Layout::parse(&DEFAULT.replace("filler_seed = 0", "filler_seed = 7")).unwrap();
         assert_ne!(other.face, default_layout().face);
+    }
+
+    #[test]
+    fn face_svg_puts_each_letter_on_its_led() {
+        for l in [default_layout(), special("").unwrap()] {
+            let svg = l.face_svg();
+            assert!(svg.contains(r#"width="350mm" height="350mm" viewBox="0 0 350 350""#));
+            assert_eq!(svg.matches("<text ").count(), 2 * 256, "mask + Letters layer");
+            for (r, c) in [(0, 0), (0, 15), (15, 0), (7, 8), (15, 15)] {
+                // PCB: first LED centre 25 mm from the edge, 20 mm pitch.
+                let (x, y) = (25.0 + 20.0 * c as f64, 25.0 + 20.0 * r as f64 + 14.0 * 0.36);
+                let text = format!(r#"<text x="{x:.2}" y="{y:.2}">{}</text>"#, l.face[r][c]);
+                assert_eq!(svg.matches(&text).count(), 2, "{}: {text}", l.name);
+            }
+            assert!(svg.contains(r#"inkscape:label="Face (print)">"#));
+            assert!(svg.contains(r#"inkscape:label="Letters" style="display:none""#));
+            assert!(svg.contains(r#"inkscape:label="Guides" style="display:none""#));
+        }
+    }
+
+    #[test]
+    fn face_style_is_inherited_and_checked() {
+        assert_eq!(special("").unwrap().style, default_layout().style, "am inherits [face]");
+        let bad = |from: &str, to: &str| Layout::parse(&DEFAULT.replace(from, to)).unwrap_err();
+        assert!(bad("pitch_mm     = 20.0", "pitch_mm     = 25.0").contains("don't fit"));
+        assert!(bad("font_size_mm = 14.0", "font_size_mm = 30.0").contains("larger than a cell"));
+        assert!(bad("font_weight  = \"bold\"", "font_weight  = \"bold\"\ncolour = \"red\"").contains("unknown key `colour`"));
     }
 }

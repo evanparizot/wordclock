@@ -38,6 +38,15 @@ grid = """
 ...AT... NIGHT...
 """
 
+# Printed face (SVG written next to the firmware by every build). Matches the
+# wordclock-r1 PCB: 16×16 LEDs at a 20 mm pitch, centred on a 350 mm square board.
+[face]
+size_mm      = 350.0
+pitch_mm     = 20.0
+font         = "DejaVu Sans, Arial, Helvetica, sans-serif"
+font_size_mm = 14.0
+font_weight  = "bold"
+
 [words]
 # Lead-in
 IT = {}

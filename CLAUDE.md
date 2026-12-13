@@ -28,7 +28,11 @@ WORDCLOCK_LAYOUT=am cargo build
 cargo run         # terminal 2: builds, flashes via gdb-multiarch + openocd.gdb
 ```
 
-Every build also writes a readable report per layout — face usage, every time from midnight, events — to `firmware/target/thumbv7em-none-eabihf/<profile>/layouts/<name>.txt`. To see it without building the firmware: `cargo run --bin layout-report -- ../../layouts/<name>.toml` from `tools/layout/`.
+Every build also writes, per layout, to `firmware/target/thumbv7em-none-eabihf/<profile>/layouts/`:
+- `<name>.txt` — readable report: face usage, printed face, every time from midnight, events;
+- `<name>.svg` — the printed face at real size (mm), in Inkscape layers: "Face (print)" (black with letters knocked out), "Letters" (hidden; text to convert to paths for cutting), "Guides" (hidden; outline, cell grid, LED centres).
+
+Without building the firmware, from `tools/layout/`: `cargo run --bin layout-report -- ../../layouts/<name>.toml [--svg out.svg]`.
 
 The `.cargo/config.toml` sets the build target to `thumbv7em-none-eabihf`, the runner to `gdb-multiarch -q -x openocd.gdb`, and the default `WORDCLOCK_LAYOUT` (a value set in the shell overrides it). An unknown layout name fails the build and lists the available ones. Firmware tests are disabled in `Cargo.toml`; host-side tests for the layout tool run with `cargo test` from `tools/layout/`.
 
@@ -67,6 +71,7 @@ A `Phrase` is `[[u8; 8]; 4]`: 4 MAX7219 modules, each with 8 rows of 8 bits. Eac
 Each layout file is the single source of truth for a clock face:
 - `grid` — the 16×16 letters; uppercase = face letter, `.` = placeholder. `[words]` — named words located by searching the grid (`FIVE_MIN = { text = "FIVE", row = 3 }`); ambiguous or missing words fail the build.
 - Placeholders get generated filler letters for the printed face (`Layout::face`, shown in the report): weighted by English letter frequency, never equal to any of the 8 neighbours, never spelling one of the layout's words. Deterministic; `filler_seed = <n>` picks a different set.
+- `[face]` — physical face for the SVG: `size_mm`, `pitch_mm`, `font`, `font_size_mm`, `font_weight`. Defaults match the wordclock-r1 PCB (16×16 LEDs, 20 mm pitch, centred on a 350 mm board; first LED centre 25 mm from the edge). Set in `default.toml`, inherited by `am`.
 - Grid design rule: read top-to-bottom, left-to-right, the lit words must form the correct sentence at every time (the `every_time_reads_correctly_on_every_face` test checks all 288 times against an independent English sentence builder). Keep a gap between words on a row.
 - `[[event]]` — `name`, `date = "MM-DD"`, `words`: lit all day on that date on top of the time. Event words may not share a letter with any time word (build error).
 - `extends = "other"` — start from `layouts/other.toml`; tables (`[words]`, `[time]`) merge key by key, everything else (`grid`, lists, `[[event]]`) replaces. Words are located after merging, so a special configuration can swap the grid (it must then override the `row`/`col` of repeated words, as `am.toml` does).
