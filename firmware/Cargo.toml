@@ -25,6 +25,9 @@ default = ["mode-default"]
 mode-default = []
 mode-am = []
 
+[build-dependencies]
+wordclock-layout = { path = "../tools/layout" }
+
 [dependencies]
 volatile = "0.4.3"
 alloc-cortex-m = "0.4.4"

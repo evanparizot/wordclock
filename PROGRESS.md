@@ -1,0 +1,167 @@
+# Development Progress
+
+Living tracker for wordclock development. Update it when work starts, lands, or gets blocked.
+Last updated: 2026-12-13
+
+**Legend:** ✅ done · 🚧 in progress · ⬜ not started · ❓ needs decision/confirmation
+
+> Statuses were reconstructed from git history (2019-09 → 2025-10), then corrected with the
+> owner's answers on 2026-12-13.
+
+---
+
+## Current Focus
+
+_What's actively being worked on right now. Keep this short (1–3 items)._
+
+- 🚧 **`DefaultMode`** (`firmware/src/config/default.rs`): finish and polish the primary layout first. `am` waits until this is done.
+- 🚧 **Layout pipeline:** `layouts/*.toml` now holds the words *and* the time logic; the firmware looks up precomputed frames ✅. Next: `layoutgen` for SVG + previews; then give `am` its own layout file.
+
+---
+
+## Project Timeline
+
+| Phase | Dates | Summary |
+|---|---|---|
+| 0. Repo setup | 2019-09 | Initial commit, MIT license (#1) |
+| 1. Altium era | 2020-03 | Imported Altium designs (`WordClockV1`, `WordClockV2`), first `text_layout.svg`, BOM spreadsheet, empty Arduino stubs (`TimeKeeper`, `TimeKeeperRGB`) |
+| 2. Rust firmware start | 2021-05 | Rust chosen over Arduino; briefly targeted AVR ATmega328p, then switched to STM32. OpenOCD/gdb flashing set up. GitHub Pages site (`docs/`) created |
+| 3. Move to KiCad | 2021-05 → 2022-10 | Altium files and old BOM removed; new KiCad project with LED array and main processor circuit. Datasheets added (MAX7219, STM32F303) |
+| 4. Firmware bring-up | 2023-02 → 2023-04 | SPI/GPIO init, DS3231 over I2C, display init fixed, time matrices + OR-combine (#2), move to RTIC and per-layout configs `default`/`am` (#3) |
+| 5. PCB layout | 2023-04 → 2023-11 | 16×16 face layout; split into `wordclock-proto-r1` and `wordclock-r1` boards, both routed; STM32CubeMX pin config (`schematics.ioc`); enclosure placeholder (#4) |
+| 6. User input | 2023-12 | Hour/minute buttons on EXTI0/EXTI3 (#5) |
+| 7. Feature polish | 2025-10 | RTIC v2 interrupt handling, smarter re-rendering, heartbeat pixel, time-based auto-dimming, feature-flag mode registry, sub-5-minute LEDs with blink, hold-to-repeat (#6) |
+| — | 2026-12 | `CLAUDE.md` and this tracker added |
+
+---
+
+## Status by Area
+
+### Firmware (`firmware/`)
+
+| Status | Item | Ref |
+|---|---|---|
+| ✅ | Project scaffold: `thumbv7em-none-eabihf` target, OpenOCD + gdb runner, `ocd.sh` | `0b4e3a8`, `4e11f5b` |
+| ✅ | GPIO / SPI2 init for 4× MAX7219 chain | `1c28ceb` |
+| ✅ | I2C1 init for DS3231 RTC | `d82c71b` |
+| ✅ | Display initialization fix | `4e11f5b` |
+| ✅ | Time matrices, `combine_phrases()` OR logic, hour/minute match logic | #2 |
+| ✅ | Migrate from `library/` crate into single crate; adopt RTIC | #3 |
+| ✅ | `DefaultMode` English layout (`config/default.rs`) | #3, #6 |
+| ✅ | `AdrianMorgan` alternate layout (`config/am.rs`) | #3 |
+| ✅ | Hour / minute buttons with debounce (EXTI0 / EXTI3) | #5 |
+| ✅ | RTIC v2 + `rtic-monotonics` systick | #6 |
+| ✅ | Render loop: re-render only on minute change | #6 |
+| ✅ | Heartbeat pixel blink | #6 |
+| ✅ | Day/night auto-dimming (`config/mod.rs` constants) | #6 |
+| ✅ | Mode registry + `WORDCLOCK_MODE` compile-time selection (`modes.rs`) | #6 |
+| ✅ | Sub-5-minute indicator LEDs (PA1–PA4) with blink | #6 |
+| ✅ | Hold-to-repeat for hour/minute buttons | #6 |
+| ✅ | `build.rs` generates word constants from `layouts/*.toml` | 2026-12-13 |
+| ✅ | Time logic moved into the layout's `[time]` section; `build.rs` precomputes all 288 frames; `DefaultMode` is a table lookup | 2026-12-13. Compared with the original code for all 1,440 minutes: only the 96 :31–:34 bug-fix minutes differ. About 9 KB of flash |
+| ✅ | `am` delegates to `DefaultMode` (removes ~50 duplicated lines) | 2026-12-13 |
+| ⬜ | Bring `am` layout back in sync with #6 changes | Deferred until `DefaultMode` is done. `default.rs` was updated in #6 and `am.rs` was not; `mode-am` doesn't compile (issue #3) |
+| ⬜ | Replace `.unwrap()` on SPI/I2C writes with error handling / recovery | `clock.rs` — a bus glitch currently panics |
+| ⬜ | Standalone panic handler (e.g. `panic-halt` / reset) for builds without a debugger | `panic-semihosting` faults when no debugger is attached |
+| ⬜ | Reset seconds when setting time via buttons | Confirm desired behavior |
+| ⬜ | Reconcile firmware pin map with the KiCad boards | Firmware was developed on a breadboard; see issue #4 |
+| ⬜ | Update crate to edition 2021 | Housekeeping |
+| ⬜ | Remove stale bits (`volatile` dep, commented-out code in `main.rs`) | Housekeeping |
+
+### Hardware (`schematics/`)
+
+| Status | Item | Ref |
+|---|---|---|
+| ✅ | ~~Altium `WordClockV1` / `WordClockV2`~~ — retired, removed | `5f933bd` |
+| ✅ | KiCad LED array + main processor schematic | `541ff88`, #3 |
+| ✅ | STM32CubeMX pin configuration (`schematics.ioc`) | #4 |
+| 🚧 | Breadboard prototype | The only hardware built so far; firmware #5/#6 was developed against it |
+| ✅ | `wordclock-proto-r1` schematic + routed PCB | #4. **Not fabricated** |
+| ✅ | `wordclock-r1` schematic + routed PCB | #4. **Not fabricated** |
+| ⬜ | Add hour/minute buttons + minute LEDs to the board schematics before fab | Issue #4 |
+| ⬜ | Fabricate and bring up a board | No board has been made yet |
+| ⬜ | Gerbers / fab outputs | `out/` is gitignored — nothing committed |
+| ⬜ | Enclosure design | `enclosure/wordclock.FCStd` is a ~1 KB placeholder |
+| ⬜ | BOM for KiCad boards | Old Altium BOM removed in `5f933bd`; none since |
+
+### Graphics (`graphics/`)
+
+| Status | Item | Ref |
+|---|---|---|
+| ✅ | Initial face layout `text_layout.svg` | `eb261c8` (2020), touched `a47238f` (2022) |
+| ✅ | Letter-grid drafts (`layouts/scratch.txt`, several 16×16 variants) | `0bbfe9a`, #2, #3 |
+| ⬜ | Python layout generator | Stubbed in `0bbfe9a`, removed in #3 |
+| 🚧 | Settle on the final letter grid | Working grid is in `layouts/default.toml` (copied from the `config/am.rs` comment) |
+| ✅ | Layout file format + parser/validator, `[time]` rules engine (`tools/layout`, 12 host tests) | 2026-12-13 |
+| ⬜ | `layoutgen`: SVG face + lit-word preview images from the layout file | Next |
+| ⬜ | Give `am` its own layout file (HAPPY, BIRTHDAY, names). Date-based messages need the date, which `TimeMode` doesn't receive, so that part would be Rust | |
+| ⬜ | Update `text_layout.svg` to match the final grid | SVG predates the 16×16 layout work |
+
+### Docs
+
+| Status | Item | Ref |
+|---|---|---|
+| ✅ | Root `README.MD` project overview | `fd88475`, `a47238f` |
+| ✅ | GitHub Pages site (`docs/`, jekyll-theme-midnight) | `0c3d8fd`, `5f933bd` |
+| ✅ | `firmware/README.md` build/flash notes | ongoing |
+| ✅ | `CLAUDE.md` build + architecture overview | `714d216` |
+| ⬜ | Build guide (assembly, flashing, setting the time) | |
+| ⬜ | Clean up `firmware/README.md` (Windows-specific OpenOCD paths, duplicated steps) | |
+| ⬜ | Refresh `docs/index.md` (last touched 2022) | |
+
+---
+
+## Known Issues / Bugs
+
+| # | Description | Area | Status |
+|---|---|---|---|
+| 1 | SPI/I2C errors `.unwrap()` → panic stops the clock | Firmware | ⬜ Open |
+| 2 | `panic-semihosting` HardFaults on panic when no debugger is attached | Firmware | ⬜ Open |
+| 3 | `mode-am` build fails: `modes.rs:16` says `create::config::am` (typo for `crate`) | Firmware | ⬜ Open |
+| 4 | Neither KiCad board has the hour/minute buttons or the 4 minute LEDs the firmware drives; PB3 is wired as `TRACESWO` on both, but the firmware uses it as the minute button | Hardware/Firmware | ⬜ Open |
+| 6 | ~~7:31–7:34 (every hour) showed "HALF PAST *next hour*"~~: the hour match switched at :31 while HALF PAST ran to :34 | Firmware | ✅ Fixed 2026-12-13 (`next_hour_from`; regression test) |
+| 5 | Heartbeat (`clock.rs`: module 3, row 7, bit 7) is probably grid (15, 8), the **N** of NIGHT, not a corner; it can't be seen blinking while AT NIGHT is lit. Not checked on hardware | Firmware | ⬜ Open |
+
+---
+
+## Open Questions / Decisions Needed
+
+- ❓ Fix issue #4 on the boards (add buttons and minute LEDs, move the minute button off PB3), or change the firmware pins to match the boards?
+
+---
+
+## Decision Log
+
+_Notable design decisions so the reasoning isn't lost._
+
+| Date | Decision | Notes |
+|---|---|---|
+| 2021-05 | Firmware in Rust instead of Arduino C++ | Arduino `TimeKeeper` stubs were never filled in |
+| 2021-05 | Target STM32 instead of AVR ATmega328p | AVR target JSON added then removed within a week |
+| 2021-05 → 2022-10 | Move from Altium Designer to KiCad | All Altium files removed in `5f933bd` |
+| 2023-04 | Adopt RTIC; fold `library/` crate into the main crate | #3 |
+| 2023-04 | Display layouts as swappable `TimeMode` configs | #3 |
+| 2023-11 | Split hardware into a prototype board and a final board | #4 |
+| 2025-10 | Upgrade to RTIC v2 with systick monotonic | #6 — async render loop and hold-repeat |
+| 2025-10 | Mode chosen via Cargo features + `WORDCLOCK_MODE` registry | #6 — keeps unused layouts out of the binary |
+| 2026-12-13 | Display mode stays a build-time choice; no runtime switching | Owner decision |
+| 2026-12-13 | Work on `DefaultMode` first; `am` is deferred, not dropped | Owner decision |
+| 2026-12-13 | The `am.rs` 16×16 grid is the working base layout | Closest to final |
+| 2026-12-13 | One TOML file per layout feeds both firmware (via `build.rs`) and artwork (via `layoutgen`) | Face and firmware can't drift |
+| 2026-12-13 | Time→word rules live in the layout file (`[time]`), with a small fixed format; frames are precomputed at build time | The logic was really just tables. Keeping it in one place (`tools/layout`) means firmware, tests and previews always agree. Anything the format can't express goes in a hand-written Rust `TimeMode`, so the format doesn't grow into a programming language |
+| 2026-12-13 | Time of day follows the actual hour, not the shown hour | 6:40 → "TWENTY TO SEVEN AT NIGHT" |
+
+---
+
+## Session Log
+
+_Newest first. One short entry per working session: what changed, what's next._
+
+### 2026-12-13
+- Created this progress tracker and filled it in from the full git history.
+- Recorded answers: no board fabricated (breadboard only), `am.rs` grid is the closest to final, `DefaultMode` first, build-time mode selection.
+- Found: `mode-am` build is broken (issue #3); boards are missing the buttons and minute LEDs (issue #4).
+- Built steps 1–2 of the layout pipeline: `layouts/default.toml`, `tools/layout` parser (6 tests), `firmware/build.rs`; `DefaultMode` now uses generated words. Same output as before for all 1,440 minutes.
+- The checker found that `AFTERNOONEVENING` contains a second `ONE`, so `ONE` is pinned to row 7 in the layout file.
+- Moved the time logic into `layouts/default.toml` `[time]`; `build.rs` precomputes all frames; `DefaultMode` is now 6 lines; `am` delegates to it. This fixed the :31–:34 "HALF PAST next hour" bug (issue #6), confirmed by a full-day comparison and a regression test.
+- **Next:** `layoutgen` (SVG + previews); decide where the heartbeat pixel should go (issue #5); check the new firmware on the breadboard.

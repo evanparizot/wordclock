@@ -1,0 +1,8 @@
+[package]
+name = "wordclock-layout"
+version = "0.1.0"
+edition = "2021"
+description = "Parses wordclock layout files and maps words to MAX7219 LED bits"
+
+[dependencies]
+toml = { version = "0.8", features = ["preserve_order"] }

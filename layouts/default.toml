@@ -1,0 +1,120 @@
+# Default English word clock face.
+#
+# This file is the single source of truth for the face: the firmware's LED bitmasks
+# are generated from it at build time (firmware/build.rs), and the face artwork will be too.
+# Format and LED mapping: tools/layout/src/lib.rs.
+#
+# Uppercase = face letter. Lowercase `x` = filler (never matched as part of a word).
+# The space in each line marks the boundary between the left and right MAX7219 modules;
+# the blank line marks top/bottom. Both are just for readability.
+
+name = "default"
+
+grid = """
+ITxISxHA LFxTENxx
+AxQUARTE Rxxxxxxx
+TWENTYxF IVExxxxx
+HAPPYxxx BIRTHDAY
+xxxxxANN IVERSARY
+xTOxPAST MORGANxx
+xxxxxxAN DxADRIAN
+THREExxx TWOxxONE
+
+xxSEVENx xxEIGHTx
+FOURxxTW ELVEFIVE
+xxSIXxxx NINExxxx
+ELEVENxx xxxTENxx
+xxxxxxxx xxOCLOCK
+INxTHExM ORNINGxx
+AFTERNOO NEVENING
+xxATxMID NIGHTxxx
+"""
+
+[words]
+# Lead-in
+IT = {}
+IS = {}
+
+# Minutes
+FIVE_MIN = { text = "FIVE", row = 2 }
+TEN_MIN  = { text = "TEN",  row = 0 }
+A        = { row = 1, col = 0 }
+QUARTER  = {}
+TWENTY   = {}
+HALF     = {}
+PAST     = {}
+TO       = {}
+O_CLOCK  = { text = "OCLOCK" }
+
+# Hours
+ONE       = { row = 7 }
+TWO       = {}
+THREE     = {}
+FOUR      = {}
+FIVE_HOUR = { text = "FIVE", row = 9 }
+SIX       = {}
+SEVEN     = {}
+EIGHT     = {}
+NINE      = {}
+TEN_HOUR  = { text = "TEN", row = 11 }
+ELEVEN    = {}
+TWELVE    = {}
+
+# Time of day
+IN        = { row = 13, col = 0 }
+THE       = {}
+MORNING   = {}
+AFTERNOON = {}
+EVENING   = {}
+AT        = {}
+NIGHT     = {}
+
+# ---------------------------------------------------------------------------
+# Which words light up for each time.
+#
+# For hh:mm the face shows: always + minutes[mm / 5] + hours[shown hour] + the
+# period containing hh. From slot `next_hour_from` onward ("... TO"), the shown hour
+# is the next one. Lighting is a set of LEDs, so word order here doesn't matter.
+# ---------------------------------------------------------------------------
+[time]
+always = ["IT", "IS"]
+
+# One entry per slot; 12 entries = 5-minute steps.
+minutes = [
+  ["O_CLOCK"],                     # :00
+  ["FIVE_MIN", "PAST"],            # :05
+  ["TEN_MIN", "PAST"],             # :10
+  ["A", "QUARTER", "PAST"],        # :15
+  ["TWENTY", "PAST"],              # :20
+  ["TWENTY", "FIVE_MIN", "PAST"],  # :25
+  ["HALF", "PAST"],                # :30
+  ["TWENTY", "FIVE_MIN", "TO"],    # :35  ← next_hour_from
+  ["TWENTY", "TO"],                # :40
+  ["A", "QUARTER", "TO"],          # :45
+  ["TEN_MIN", "TO"],               # :50
+  ["FIVE_MIN", "TO"],              # :55
+]
+next_hour_from = 7
+
+# Indexed by hour % 12.
+hours = [
+  "TWELVE", "ONE", "TWO", "THREE", "FOUR", "FIVE_HOUR",
+  "SIX", "SEVEN", "EIGHT", "NINE", "TEN_HOUR", "ELEVEN",
+]
+
+# Uses the actual hour (not the shown hour): 6:40 is "TWENTY TO SEVEN AT NIGHT".
+[[time.period]]
+hours = [7, 11]
+words = ["IN", "THE", "MORNING"]
+
+[[time.period]]
+hours = [12, 15]
+words = ["IN", "THE", "AFTERNOON"]
+
+[[time.period]]
+hours = [16, 20]
+words = ["IN", "THE", "EVENING"]
+
+[[time.period]]
+hours = [21, 6]                    # wraps past midnight
+words = ["AT", "NIGHT"]
