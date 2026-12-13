@@ -75,8 +75,8 @@ so no button should use EXTI line 1 (or the dispatcher must move). Buttons on EX
 
 | Item | Status | Notes |
 |---|---|---|
-| Matrix LED colour | **Decide** | Footprint is 2010 (5025 metric). White/blue LEDs (≈3 V forward) need the MAX7219 on 5 V. Pick colour after testing brightness through the real vinyl + diffuser stack |
-| ISET resistor (9.53 kΩ) | Check | Re-select after the brightness test |
+| Matrix LED colour | **Decided** (2026-12-13) | **Neutral white, ≈4000 K**, letters and corner dots alike. All from one bin/reel (white tint varies between bins), ≈120° viewing angle, pulse rating good for the MAX7219's peak current. Needs the MAX7219 on 5 V. Consider replacing the 2010 (5025 metric) footprint with a common package (3528 or 1206) |
+| ISET resistor (9.53 kΩ) | Check | ≈40 mA peak per segment, ≈5 mA average at the MAX7219's 1/8 duty. Confirm brightness through the real vinyl and diffuser in daylight, then re-select |
 | Minute LEDs | **Add** (decided 2026-12-13) | White, one in each corner, centred ≈7.5 mm from the edges (the corner squares outside the letter cells are 15 × 15 mm). White LEDs (V<sub>f</sub> ≈ 2.8–3.2 V) can't run reliably from a 3.3 V GPIO: drive each from 5 V through an N-MOSFET and a resistor, PWM on TIM2 so their brightness can follow the matrix's day/night intensity. Each needs a small light shield so it doesn't glow into the neighbouring letters. Same LED part as the matrix if that's white too (D5) |
 | Status LED(s) | **Fix** (decided 2026-12-13) | Move from the front (near the board centre, between letter cells) to the **back** of the board; no face opening. Add more if useful for bring-up (e.g. a power LED on 3.3 V, USB activity). Covered by the back plate |
 | Light sensor | **Add** (decided 2026-12-13) | Digital ambient-light sensor (lux, eye-matched response, wide range; e.g. VEML7700, OPT3001, BH1750) plus a 100 nF decoupling capacitor, on the **front** of the PCB at (175, 342.5) mm, centred in the bottom border behind the 3 mm face hole. It must not see the matrix LEDs: keep it away from the letter cells, give it a sealed baffle chamber, and cut the diffuser away in front of it. Firmware also compensates for the display's own known brightness |
@@ -97,7 +97,7 @@ so no button should use EXTI line 1 (or the dispatcher must move). Buttons on EX
 Tracked as D1–D9 in [`FEATURES.md`](../FEATURES.md); this list is the board-specific view.
 
 1. ~~Third button or USB serial~~: decided 2026-12-13, buttons **and** USB; **3 buttons** on r1 (SET, hour/−, minute/+). Their position on the enclosure is still open (item 6).
-2. **Matrix LED colour** (this sets the MAX7219 supply and ISET).
+2. ~~Matrix LED colour~~: decided 2026-12-13, neutral white (≈4000 K); ISET still to confirm on the breadboard.
 3. ~~Minute LEDs~~: decided 2026-12-13, keep, white, four corners.
 4. ~~Light sensor~~: decided 2026-12-13, an I2C ambient-light sensor at the bottom centre of the border.
 5. ~~Status LED~~: decided 2026-12-13, on the back (several if useful), no face opening.

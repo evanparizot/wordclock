@@ -232,3 +232,4 @@ _Newest first. One short entry per working session: what changed, what's next._
 - Face SVG now cuts the four minute dots (4 mm, 7.5 mm from the edges, +1 top-left then clockwise), configurable in `[face]`. Mounting holes left on the r1 board for now as placeholders; they move when the board is re-laid out (Issue #10).
 - Decision (D4): add an **I2C ambient-light sensor** at the bottom centre of the border, fixed night hours as fallback. Face SVG now cuts its 3 mm hole (`[face]` `light_sensor…`).
 - Decision (D9): status LED(s) on the **back** of the board, several if useful, covered by a back plate; no face opening. **Removed the heartbeat letter** from the firmware (resolves Issue #5).
+- Decision (D5): **neutral white (≈4000 K)** for r1, letters and corner dots from one bin. RGB deferred to a later revision; `FEATURES.md` lists the mechanical interface r1 should keep fixed so an RGB board fits the same enclosure.

@@ -51,7 +51,7 @@ update those two.
 | B2 | Brightness and night hours adjustable on the clock, saved | 📋 | EEPROM (on the board) | Settings struct, menu, EEPROM storage | — | Plan in `PROGRESS.md`; needs a way to set (D1) |
 | B3 | Automatic brightness from room light | 📋 | **I2C ambient-light sensor** (e.g. VEML7700, OPT3001, BH1750) on the existing I2C1 bus, on the front of the PCB at the bottom centre of the border (175, 342.5 mm) | Read about once a second; smooth over 10–30 s; logarithmic light → brightness curve between user min/max (EEPROM settings); hysteresis; minute dots follow via PWM. Fixed night hours (B1) stay as a fallback | 3 mm hole in the face, **generated in the face SVG** (`[face]` `light_sensor…`); diffuser cut away in front of it; own sealed baffle chamber so the clock's LEDs don't reach it | Decided 2026-12-13 (D4) |
 | B4 | ~~Heartbeat letter blinking each second~~ | ⛔ | — | **Removed 2026-12-13**: a flickering letter looks like a fault, and the minute dots already blink with the seconds. A heartbeat can go on a back status LED instead (B6) | — | |
-| B5 | LED colour | ❓ | Sets the MAX7219 supply and ISET resistor | — | Face and diffuser tested together | See D5 |
+| B5 | LED colour | 📋 | **Neutral white (≈4000 K)** for all 256 letters and the 4 corner dots: one part, one bin (one reel), ≈120° viewing angle. MAX7219 on 5 V (Issue #8). Consider a common package (3528 or 1206) instead of the current 2010 (5025 metric) footprint | — | Face and diffuser tested together | Decided 2026-12-13 (D5). Current (ISET) still to confirm on the breadboard |
 | B6 | Status LED(s) | 📋 | On the **back** of the PCB; more than one if useful (e.g. power, MCU running, USB). Board has one now (PA2 → PA4 in the proposed pin map) | Planned: heartbeat while running, error codes, USB activity. Mainly for bring-up and servicing | **No face opening.** Covered by the back plate; seen with it off (a small window or light pipe is optional) | Decided 2026-12-13 (D9) |
 
 ## 5. Power, updates and reliability
@@ -82,8 +82,23 @@ update those two.
 | D2 | Daylight saving time | ~~Manual · automatic~~ | **Decided 2026-12-13: automatic**, from the timezone setting (S5); the RTC keeps UTC (K5) |
 | D3 | Minute LEDs | ~~Keep · drop~~ | **Decided 2026-12-13: keep, white, in the four corners.** Moves the PCB mounting holes (they sit in the corners now) |
 | D4 | Light sensor | ~~Add · footprint only · none~~ | **Decided 2026-12-13: add** an I2C ambient-light sensor behind a hole at the bottom centre of the border; fixed night hours kept as a fallback |
-| D5 | Letter LED colour | White · warm white · a colour | Test through the real vinyl and diffuser first |
+| D5 | Letter LED colour | ~~White · warm · cool · a colour~~ | **Decided 2026-12-13: neutral white (≈4000 K)** for r1. RGB is for a later revision (see below) |
 | D6 | Power | USB only · USB + battery | USB only assumed |
 | D7 | Network time | None · add Wi-Fi module | None assumed |
 | D8 | Physical layout | ~~back centre · an edge · the side of the case~~ | **Decided 2026-12-13:** buttons on the back toward the bottom (hidden); USB-C as a panel-mount port in a back pocket with a channel to the bottom edge (M5), so the clock works on a wall or a stand. Replaces an earlier same-day choice of a downward-facing board-edge port. Hanging/stand method still open (M3) |
 | D9 | Status LED | ~~Keep hidden · back · face hole · drop~~ | **Decided 2026-12-13:** on the back of the board, several if useful, no face opening; the face heartbeat letter is removed |
+
+## Later revisions: RGB
+
+r1 is white only. An RGB version can't use the MAX7219s; it would be a new board, most likely with
+addressable LEDs (SK6812/WS2812-type, possibly RGBW). To let that board drop into the same
+enclosure, treat these as a fixed interface from r1 on:
+
+- Board outline 350 × 350 mm; LED grid 16 × 16 at 20 mm pitch, first LED centre 25 mm from each edge.
+- Minute dots (7.5 mm from each corner edge) and the light sensor (bottom centre of the border).
+- Mounting-hole positions (fixed when r1 is re-laid out, Issue #10).
+- Positions of the buttons, the internal USB-C extension's receptacle and the back-side status LEDs.
+
+The layout files, face SVG, baffle and enclosure carry over; only the firmware's output stage changes
+(the layout tool would generate per-LED data instead of MAX7219 bitmasks).
+
