@@ -98,11 +98,15 @@ _What's actively being worked on right now. Keep this short (1–3 items)._
 | ⬜ | Python layout generator | Stubbed in `0bbfe9a`, removed in #3 |
 | 🚧 | Settle on the final letter grids | Redesigned 2026-12-13: default spreads its words over all 16 rows; am packs the time into 12 rows and puts the messages in the bottom 4 so they read after the time. No words touch. Approved by owner 2026-12-13 |
 | ✅ | Generated filler letters for placeholders (no repeats among 8 neighbours, never spells a face word, seedable) | 2026-12-13. Shown as PRINTED FACE in each report |
-| ✅ | Layout file format + parser/validator, `[time]` rules, `[[event]]`, `extends` (`tools/layout`, 22 host tests, incl. all 288 sentences on every face) | 2026-12-13 |
+| ✅ | Layout file format + parser/validator, `[time]` rules, `[[event]]`, `extends` (`tools/layout`, 23 host tests, incl. all 288 sentences on every face) | 2026-12-13 |
 | ✅ | Per-layout report: face usage map (lit / defined / free), all 288 times from midnight, events. Written by every firmware build; also `layout-report` command | 2026-12-13 |
 | ⬜ | `layoutgen`: SVG face + lit-word preview images from the layout file | Next |
 | ✅ | Printed face SVG generated from each layout (`<name>.svg` next to the firmware; `layout-report --svg`) | 2026-12-13. Real size from the wordclock-r1 PCB (350 mm, 20 mm pitch, LED grid centred); letters checked against LED centres. Not yet opened in a viewer: no SVG renderer is installed here |
-| ⬜ | Choose how the face is made (printed film, vinyl, laser-cut) and a font | Laser cutting needs a stencil font, or the middles of A, B, D, O, P, Q, R fall out. Text must be converted to paths (Inkscape: Object to Path) before cutting |
+| ✅ | Face construction options documented (`graphics/face-construction.md`) | 2026-12-13. Plan: cut vinyl letters on acrylic. Recommended: clear acrylic, blackout vinyl on the back (mirrored cut), diffuser, baffle grid |
+| ✅ | Mirrored face SVG (`<name>-mirrored.svg`; `layout-report --mirrored-svg`) | 2026-12-13. For vinyl applied to the back of the acrylic |
+| ⬜ | Decide front vs back vinyl, font, and status LED hole | See `graphics/face-construction.md`, "Open decisions" |
+| ⬜ | Check cutter width: face 350 mm, letters about 310 mm | Most hobby cutters take 12–13 in material |
+| ⬜ | Baffle grid file (laser-cut interlocking strips at the 20 mm pitch) | Could be generated from `[face]` |
 | ✅ | Retire `graphics/text_layout.svg` | Removed 2026-12-13; superseded by the generated face SVG (still in git history) |
 | ⬜ | Hole or marker for the status LED on the face? | The r1 board has a 257th LED near the centre, between letter cells (about 180.6, 182.2 mm from the top-left board corner) |
 
@@ -199,3 +203,4 @@ _Newest first. One short entry per working session: what changed, what's next._
 ### 2026-12-13 (face SVG)
 - Every build now writes `<name>.svg`, the printed face at real size, with print / letters / guides layers. Sizes come from the r1 PCB (measured: 16×16 LEDs at 20 mm, centred on a 350 mm board).
 - **Next:** open the SVGs and check the look; choose a manufacturing method and font.
+- Documented face construction (vinyl on acrylic) in `graphics/face-construction.md`; added mirrored SVG output.

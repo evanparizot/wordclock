@@ -9,7 +9,8 @@
 //! layout is caught early. Each also gets a readable report of every time it can show
 //! (from midnight), its events, and which letters it uses, next to the firmware binary:
 //! `target/<triple>/<profile>/layouts/<name>.txt`, plus the printed face at real size,
-//! `<name>.svg`.
+//! `<name>.svg`, and a left-to-right flipped copy for vinyl applied to the back of
+//! acrylic, `<name>-mirrored.svg`.
 
 use std::{env, fs, path::PathBuf};
 
@@ -51,7 +52,8 @@ fn main() {
         }
 
         fs::write(report_dir.join(format!("{stem}.txt")), layout.report()).unwrap();
-        fs::write(report_dir.join(format!("{stem}.svg")), layout.face_svg()).unwrap();
+        fs::write(report_dir.join(format!("{stem}.svg")), layout.face_svg(false)).unwrap();
+        fs::write(report_dir.join(format!("{stem}-mirrored.svg")), layout.face_svg(true)).unwrap();
         if stem == selected {
             if layout.time.is_none() {
                 panic!("\n\nWORDCLOCK_LAYOUT={}: layouts/{}.toml has no [time] section\n\n", selected, stem);

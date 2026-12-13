@@ -379,7 +379,10 @@ impl Layout {
     ///   through the letters (e.g. print on transparency film);
     /// - "Letters" (hidden): the letters as plain text, to convert to paths for cutting;
     /// - "Guides" (hidden): outline, cell grid and LED centres, for checking alignment.
-    pub fn face_svg(&self) -> String {
+    ///
+    /// `mirrored` flips every layer left-to-right, for vinyl applied to the *back* of
+    /// clear acrylic (it reads correctly from the front once applied).
+    pub fn face_svg(&self, mirrored: bool) -> String {
         let st = &self.style;
         let size = st.size_mm;
         // Capital letters are about 0.72 em tall; put their middle on the LED centre.
@@ -405,18 +408,22 @@ impl Layout {
             out
         };
 
+        // Flip left-to-right about the face's vertical centre line.
+        let flip = if mirrored { format!(r#" transform="matrix(-1 0 0 1 {size} 0)""#) } else { String::new() };
+        let variant = if mirrored { " (MIRRORED: for vinyl applied to the back of the acrylic)" } else { "" };
+
         let mut out = String::new();
         let _ = writeln!(out, r#"<?xml version="1.0" encoding="UTF-8"?>"#);
         let _ = writeln!(
             out,
-            "<!-- Word clock face \"{}\", generated from layouts/{}.toml. Do not edit; edit the layout file instead. -->",
+            "<!-- Word clock face \"{}\"{variant}, generated from layouts/{}.toml. Do not edit; edit the layout file instead. -->",
             self.name, self.name
         );
         let _ = writeln!(
             out,
             r#"<svg xmlns="http://www.w3.org/2000/svg" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" width="{size}mm" height="{size}mm" viewBox="0 0 {size} {size}">"#
         );
-        let _ = writeln!(out, "  <title>Word clock face: {}</title>", xml_escape(&self.name));
+        let _ = writeln!(out, "  <title>Word clock face: {}{variant}</title>", xml_escape(&self.name));
         let _ = writeln!(out, "  <defs>");
         let _ = writeln!(
             out,
@@ -427,20 +434,20 @@ impl Layout {
         out.push_str(&letters("        "));
         let _ = writeln!(out, "      </g>\n    </mask>\n  </defs>");
 
-        let _ = writeln!(out, r#"  <g id="face" inkscape:groupmode="layer" inkscape:label="Face (print)">"#);
+        let _ = writeln!(out, r#"  <g id="face" inkscape:groupmode="layer" inkscape:label="Face (print)"{flip}>"#);
         let _ = writeln!(out, r#"    <rect width="{size}" height="{size}" fill="black" mask="url(#letter-holes)"/>"#);
         let _ = writeln!(out, "  </g>");
 
         let _ = writeln!(
             out,
-            r#"  <g id="letters" inkscape:groupmode="layer" inkscape:label="Letters" style="display:none" fill="black" {font}>"#
+            r#"  <g id="letters" inkscape:groupmode="layer" inkscape:label="Letters" style="display:none" fill="black" {font}{flip}>"#
         );
         out.push_str(&letters("    "));
         let _ = writeln!(out, "  </g>");
 
         let _ = writeln!(
             out,
-            r#"  <g id="guides" inkscape:groupmode="layer" inkscape:label="Guides" style="display:none" fill="none" stroke="red" stroke-width="0.2">"#
+            r#"  <g id="guides" inkscape:groupmode="layer" inkscape:label="Guides" style="display:none" fill="none" stroke="red" stroke-width="0.2"{flip}>"#
         );
         let _ = writeln!(out, r#"    <rect width="{size}" height="{size}"/>"#);
         let half = st.pitch_mm / 2.0;
@@ -1341,7 +1348,7 @@ mod tests {
     #[test]
     fn face_svg_puts_each_letter_on_its_led() {
         for l in [default_layout(), special("").unwrap()] {
-            let svg = l.face_svg();
+            let svg = l.face_svg(false);
             assert!(svg.contains(r#"width="350mm" height="350mm" viewBox="0 0 350 350""#));
             assert_eq!(svg.matches("<text ").count(), 2 * 256, "mask + Letters layer");
             for (r, c) in [(0, 0), (0, 15), (15, 0), (7, 8), (15, 15)] {
@@ -1363,5 +1370,20 @@ mod tests {
         assert!(bad("pitch_mm     = 20.0", "pitch_mm     = 25.0").contains("don't fit"));
         assert!(bad("font_size_mm = 14.0", "font_size_mm = 30.0").contains("larger than a cell"));
         assert!(bad("font_weight  = \"bold\"", "font_weight  = \"bold\"\ncolour = \"red\"").contains("unknown key `colour`"));
+    }
+
+    #[test]
+    fn mirrored_face_flips_every_layer_and_only_that() {
+        let l = default_layout();
+        let (plain, mirrored) = (l.face_svg(false), l.face_svg(true));
+        let flip = r#" transform="matrix(-1 0 0 1 350 0)""#;
+        assert!(!plain.contains("transform="));
+        assert_eq!(mirrored.matches(flip).count(), 3, "print, letters and guides layers");
+        assert!(mirrored.contains("MIRRORED"));
+        // Same content otherwise: removing the flips and the label gives the plain file back.
+        let unflipped = mirrored
+            .replace(flip, "")
+            .replace(" (MIRRORED: for vinyl applied to the back of the acrylic)", "");
+        assert_eq!(unflipped, plain);
     }
 }

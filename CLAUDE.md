@@ -9,7 +9,7 @@ A DIY word clock that spells out the time using words (e.g., "IT IS FIVE PAST TH
 - **`layouts/`** — Clock-face layout files (letter grid + word positions); single source of truth for LED bitmasks
 - **`tools/layout/`** — Host-side Rust library that parses layout files and generates Rust constants
 - **`schematics/`** — KiCad PCB schematics (two revisions: `wordclock-proto-r1` and `wordclock-r1`)
-- **`graphics/`** — early letter-grid drafts (`layouts/scratch.txt`); the printed face SVG is generated from `layouts/` by every build
+- **`graphics/`** — `face-construction.md` (how to build the physical face: vinyl, acrylic, diffuser, baffle) and early letter-grid drafts; the face SVGs themselves are generated from `layouts/` by every build
 - **`datasheets/`** — Reference PDFs for components (STM32F303, DS3231, MAX7219)
 
 ## Firmware Build & Flash
@@ -30,9 +30,9 @@ cargo run         # terminal 2: builds, flashes via gdb-multiarch + openocd.gdb
 
 Every build also writes, per layout, to `firmware/target/thumbv7em-none-eabihf/<profile>/layouts/`:
 - `<name>.txt` — readable report: face usage, printed face, every time from midnight, events;
-- `<name>.svg` — the printed face at real size (mm), in Inkscape layers: "Face (print)" (black with letters knocked out), "Letters" (hidden; text to convert to paths for cutting), "Guides" (hidden; outline, cell grid, LED centres).
+- `<name>.svg` / `<name>-mirrored.svg` — the printed face at real size (mm); the mirrored copy is for vinyl applied to the back of clear acrylic. Inkscape layers: "Face (print)" (black with letters knocked out), "Letters" (hidden; text to convert to paths for cutting), "Guides" (hidden; outline, cell grid, LED centres).
 
-Without building the firmware, from `tools/layout/`: `cargo run --bin layout-report -- ../../layouts/<name>.toml [--svg out.svg]`.
+Without building the firmware, from `tools/layout/`: `cargo run --bin layout-report -- ../../layouts/<name>.toml [--svg out.svg] [--mirrored-svg out.svg]`.
 
 The `.cargo/config.toml` sets the build target to `thumbv7em-none-eabihf`, the runner to `gdb-multiarch -q -x openocd.gdb`, and the default `WORDCLOCK_LAYOUT` (a value set in the shell overrides it). An unknown layout name fails the build and lists the available ones. Firmware tests are disabled in `Cargo.toml`; host-side tests for the layout tool run with `cargo test` from `tools/layout/`.
 
