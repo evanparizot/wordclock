@@ -1,12 +1,32 @@
 # Adrian & Morgan: the default clock plus personal messages on special dates.
 #
-# `extends = "default"` inherits the grid, words and time rules from default.toml;
-# this file only adds to them. To squeeze in different names, copy the `grid` here
-# and edit it — every word is re-located in the new grid, and the build fails with
-# a clear message if a word no longer fits or collides with a time word.
+# `extends = "default"` inherits the words and time rules from default.toml; this file
+# has its own grid (the default face plus the names and messages) and adds words and
+# events. Every word, including the inherited ones, is located in this grid, and the
+# build fails with a clear message if a word doesn't fit or collides with a time word.
 
 extends = "default"
 name = "am"
+
+grid = """
+ITxISxHA LFxTENxx
+AxQUARTE Rxxxxxxx
+TWENTYxF IVExxxxx
+HAPPYxxx BIRTHDAY
+xxxxxANN IVERSARY
+xTOxPAST MORGANxx
+xxxxxxAN DxADRIAN
+THREExxx TWOxxONE
+
+xxSEVENx xxEIGHTx
+FOURxxTW ELVEFIVE
+xxSIXxxx NINExxxx
+ELEVENxx xxxTENxx
+xxxxxxxx xxOCLOCK
+INxTHExM ORNINGxx
+AFTERNOO NEVENING
+xxATxMID NIGHTxxx
+"""
 
 [words]
 HAPPY       = {}

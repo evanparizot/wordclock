@@ -96,8 +96,9 @@ _What's actively being worked on right now. Keep this short (1–3 items)._
 | ✅ | Initial face layout `text_layout.svg` | `eb261c8` (2020), touched `a47238f` (2022) |
 | ✅ | Letter-grid drafts (`layouts/scratch.txt`, several 16×16 variants) | `0bbfe9a`, #2, #3 |
 | ⬜ | Python layout generator | Stubbed in `0bbfe9a`, removed in #3 |
-| 🚧 | Settle on the final letter grid | Working grid is in `layouts/default.toml` (copied from the `config/am.rs` comment) |
-| ✅ | Layout file format + parser/validator, `[time]` rules, `[[event]]`, `extends` (`tools/layout`, 17 host tests) | 2026-12-13 |
+| 🚧 | Settle on the final letter grid | The original grid (from the old `config/am.rs` comment) is now `am`'s, in `layouts/am.toml`. `layouts/default.toml` is the same grid with the personal words blanked to filler (2026-12-13) |
+| ⬜ | Fill or redesign default's blank rows | Rows 3, 4 and 6 and the right half of row 5 are all filler since the personal words were removed. A real face needs letters there: random filler letters, or a tighter grid |
+| ✅ | Layout file format + parser/validator, `[time]` rules, `[[event]]`, `extends` (`tools/layout`, 18 host tests) | 2026-12-13 |
 | ✅ | Per-layout report: face usage map (lit / defined / free), all 288 times from midnight, events. Written by every firmware build; also `layout-report` command | 2026-12-13 |
 | ⬜ | `layoutgen`: SVG face + lit-word preview images from the layout file | Next |
 | ⬜ | Update `text_layout.svg` to match the final grid | SVG predates the 16×16 layout work |
@@ -185,3 +186,4 @@ _Newest first. One short entry per working session: what changed, what's next._
 
 ### 2026-12-13 (cleanup)
 - Replaced Cargo-feature mode selection with `WORDCLOCK_LAYOUT`; removed per-mode Rust files, the mode registry, `TimeMode` and the heap. Generated output unchanged; frees 8 KB of RAM.
+- Moved the original grid to `am.toml` and removed HAPPY / BIRTHDAY / ANNIVERSARY / ADRIAN / AND / MORGAN from `default.toml`. Default frames unchanged; `am` output byte-identical.

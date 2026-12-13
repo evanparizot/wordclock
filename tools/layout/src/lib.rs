@@ -885,11 +885,11 @@ mod tests {
         let uneven = DEFAULT.replace("  [\"FIVE_MIN\", \"TO\"],              # :55\n", "");
         assert!(Layout::parse(&uneven).unwrap_err().contains("evenly divide 60"));
     }
-    /// A special configuration on top of default, the way layouts/am.toml is written.
+    const AM: &str = include_str!("../../../layouts/am.toml");
+
+    /// The real layouts/am.toml (which extends default), plus `extra` appended.
     fn special(extra: &str) -> Result<Layout, String> {
-        let src = format!(
-            "extends = \"default\"\nname = \"special\"\n\n[words]\nHAPPY = {{}}\nBIRTHDAY = {{}}\nADRIAN = {{}}\nMORGAN = {{}}\n{extra}"
-        );
+        let src = format!("{AM}\n{extra}");
         Layout::parse_with(&src, &|name: &str| {
             assert_eq!(name, "default");
             Ok(DEFAULT.to_string())
@@ -901,11 +901,20 @@ mod tests {
     #[test]
     fn extends_inherits_and_adds() {
         let l = special("").unwrap();
-        assert_eq!(l.name, "special");
+        assert_eq!(l.name, "am");
         assert!(l.word("QUARTER").is_some(), "inherits base words");
         assert!(l.word("HAPPY").is_some(), "adds its own words");
         assert!(l.time.is_some(), "inherits [time]");
         assert_eq!(l.frame(7, 30), default_layout().frame(7, 30));
+    }
+
+    #[test]
+    fn default_has_no_personal_words() {
+        for word in ["HAPPY", "BIRTHDAY", "ANNIVERSARY", "ADRIAN", "MORGAN"] {
+            let src = DEFAULT.replace("QUARTER  = {}", &format!("QUARTER  = {{}}\n{word} = {{}}"));
+            let err = Layout::parse(&src).unwrap_err();
+            assert!(err.contains("does not appear"), "{word}: {err}");
+        }
     }
 
     #[test]
