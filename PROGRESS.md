@@ -153,7 +153,8 @@ _Notable design decisions so the reasoning isn't lost._
 | 2026-12-13 | The `am.rs` 16×16 grid is the working base layout | Closest to final |
 | 2026-12-13 | One TOML file per layout feeds both firmware (via `build.rs`) and artwork (via `layoutgen`) | Face and firmware can't drift |
 | 2026-12-13 | Time→word rules live in the layout file (`[time]`), with a small fixed format; frames are precomputed at build time | The logic was really just tables. Keeping it in one place (`tools/layout`) means firmware, tests and previews always agree. Anything the format can't express goes in a hand-written Rust `TimeMode`, so the format doesn't grow into a programming language |
-| 2026-12-13 | Time of day follows the actual hour, not the shown hour | 6:40 → "TWENTY TO SEVEN AT NIGHT" |
+| 2026-12-13 | Time of day follows the actual hour, not the shown hour | 4:40 → "TWENTY TO FIVE AT NIGHT" |
+| 2026-12-13 | Time-of-day ranges: morning 5–11, afternoon 12–16, evening 17–20, night 21–4 | Everyday usage; previously 7–11 / 12–15 / 16–20 / 21–6, so 6 AM said "AT NIGHT" and 4 PM said "IN THE EVENING" |
 | 2026-12-13 | Special configurations are layout files with `extends` + `[[event]]` (date → extra words, lit all day) | Still plain data, so it fits the format; the face can't drift between base and special layouts |
 | 2026-12-13 | Event words may not share letters with time words | Otherwise the sentence is garbled; the build reports the clash so you can move a word |
 

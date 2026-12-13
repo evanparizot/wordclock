@@ -102,19 +102,20 @@ hours = [
   "SIX", "SEVEN", "EIGHT", "NINE", "TEN_HOUR", "ELEVEN",
 ]
 
-# Uses the actual hour (not the shown hour): 6:40 is "TWENTY TO SEVEN AT NIGHT".
+# Ranges follow everyday usage. They use the actual hour, not the shown hour:
+# 4:40 is "TWENTY TO FIVE AT NIGHT", and 5:00 becomes "IN THE MORNING".
 [[time.period]]
-hours = [7, 11]
+hours = [5, 11]                    # 5:00 AM – 11:59 AM
 words = ["IN", "THE", "MORNING"]
 
 [[time.period]]
-hours = [12, 15]
+hours = [12, 16]                   # noon – 4:59 PM
 words = ["IN", "THE", "AFTERNOON"]
 
 [[time.period]]
-hours = [16, 20]
+hours = [17, 20]                   # 5:00 PM – 8:59 PM
 words = ["IN", "THE", "EVENING"]
 
 [[time.period]]
-hours = [21, 6]                    # wraps past midnight
+hours = [21, 4]                    # 9:00 PM – 4:59 AM (wraps past midnight)
 words = ["AT", "NIGHT"]

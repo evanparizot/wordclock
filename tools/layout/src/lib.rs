@@ -845,7 +845,8 @@ mod tests {
 
     #[test]
     fn period_follows_actual_hour() {
-        assert_eq!(says(6, 40), "IT IS TWENTY TO SEVEN AT NIGHT");
+        assert_eq!(says(4, 40), "IT IS TWENTY TO FIVE AT NIGHT");
+        assert_eq!(says(5, 0), "IT IS FIVE OCLOCK IN THE MORNING");
         assert_eq!(says(11, 55), "IT IS FIVE TO TWELVE IN THE MORNING");
     }
 
@@ -875,10 +876,10 @@ mod tests {
         let bad_word = DEFAULT.replace(r#"always = ["IT", "IS"]"#, r#"always = ["IT", "ISS"]"#);
         assert!(Layout::parse(&bad_word).unwrap_err().contains("unknown word `ISS`"));
 
-        let gap = DEFAULT.replace("hours = [21, 6]", "hours = [22, 6]");
+        let gap = DEFAULT.replace("hours = [21, 4]", "hours = [22, 4]");
         assert!(Layout::parse(&gap).unwrap_err().contains("hour 21 is covered by 0 periods"));
 
-        let overlap = DEFAULT.replace("hours = [12, 15]", "hours = [11, 15]");
+        let overlap = DEFAULT.replace("hours = [12, 16]", "hours = [11, 16]");
         assert!(Layout::parse(&overlap).unwrap_err().contains("hour 11 is covered by 2 periods"));
 
         let uneven = DEFAULT.replace("  [\"FIVE_MIN\", \"TO\"],              # :55\n", "");
