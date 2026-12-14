@@ -294,7 +294,7 @@ apertures kept at the datasheet stencil size so reflow gets the intended solder 
 is ready, and the stock check is done once.
 *How:* add a field named `LCSC` (e.g. `C165948`) to each symbol; Claude can look the numbers up.
 *Status (2026-12-13):* 🚧 24 of 39 BOM lines done, from JLCPCB's BOM Tool (matched 2026-12-13).
-Still open: on purpose, MAX7219 (tool offered a GR clone), AP2112K and USBLC6 (TECH PUBLIC clones),
+MAX7219: the GR copy `MAX7219WS24ARAE` (C49443603), accepted by the owner for now. Still open: on purpose, AP2112K and USBLC6 (TECH PUBLIC clones),
 C23 (pre-order, MOQ 300); unmatched,
 U5, Y1, L1, F1, R2, BT1, SW1 and SW2–SW4. Matrix and minute-dot LEDs: C5210950 (see 2.5). Mounting holes H1–H4 are excluded from the BOM.
 

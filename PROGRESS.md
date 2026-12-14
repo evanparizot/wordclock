@@ -250,3 +250,4 @@ _Newest first. One short entry per working session: what changed, what's next._
 - 7.3 in progress: LCSC numbers on 24 BOM lines from the JLCPCB BOM Tool; R2 value 47, U5 value STM32F303RCT6, H1–H4 out of BOM. Netlist and ERC unchanged. 15 lines left (see change list 7.3).
 - Matrix LED chosen: OSRAM GW JTLMS1.EM-GWH4-XX55-1 (C5210950, JLCPCB stock 21k). New project footprint `LED_OSRAM_DURIS_E2835_HandSolder` (datasheet pads + 0.5 mm for the iron, datasheet paste). All 256 matrix LEDs set; netlist and ERC unchanged. Change list 2.5 and 7.2 done. D257–D260 still to decide.
 - Minute-dot LEDs D257–D260: same OSRAM LED and footprint as the matrix (owner decision). One BOM line, 260 × C5210950. Netlist and ERC unchanged.
+- MAX7219 U1–U4: LCSC C49443603 (GR MAX7219WS24ARAE copy), accepted by the owner for now.
