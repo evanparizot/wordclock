@@ -144,6 +144,11 @@ schematic; **Change** / **New** = to do. Part numbers are starting points: check
 datasheet, stock and price at an authorized distributor (Digi-Key, Mouser, LCSC) before committing,
 and buy each LED type from **one reel** so the colour bin matches.
 
+**Assembly: JLCPCB** (decided 2026-12-13). Its standard assembly takes boards up to 460 × 500 mm, so the
+350 mm r1 fits (PCBWay's limit is 250 × 500 mm). Prefer parts in LCSC stock, which JLCPCB places
+without shipping them in; record each part's LCSC number in the schematic. The first boards may be
+hand-soldered, so passives are 0603 or larger. Confirm the size limit with the instant quote.
+
 ### Display
 
 | Function | Qty | Recommended | Alternatives | Why / notes | Status |
@@ -173,7 +178,7 @@ and buy each LED type from **one reel** so the colour bin matches.
 
 | Function | Qty | Recommended | Alternatives | Why / notes | Status |
 |---|---|---|---|---|---|
-| USB-C receptacle (board) | 1 | **GCT USB4105-GF-A** (16-pin USB 2.0) or keep the USB4115 footprint | — | Fix the symbol (receptacle, not plug) and add **5.1 kΩ on CC1 and CC2** (Issue #9). Place it near the MCU; leave room for the extension's plug | **Change** |
+| USB-C receptacle (board) | 1 | **HRO TYPE-C-31-M-12** (16-pin USB 2.0; LCSC C165948 *(verify)*; KiCad footprint `USB_C_Receptacle_HRO_TYPE-C-31-M-12`) | GCT USB4105-GF-A | Fix the symbol (receptacle, not plug) and add **5.1 kΩ on CC1 and CC2** (Issue #9). Place it near the MCU; leave room for the extension's plug | **Change** |
 | Panel-mount USB-C extension | 1 | USB-C male (to the board) → female panel-mount with screw flange, 15–30 cm | — | Must carry **USB 2.0 data and CC**, not power only. Check before buying; some panel extensions are charge-only | **New** (enclosure) |
 | 90° USB-C cable (user side) | 1 | Any right-angle USB-C cable | — | Measure the plug before sizing the pocket (E10) | **New** (accessory) |
 | USB ESD protection | 1 | **USBLC6-2SC6** | — | Already in the design | Keep |

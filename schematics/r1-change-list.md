@@ -147,9 +147,9 @@ polarity against the LED's datasheet (2835 LEDs often have a large anode or cath
 *Why:* P1 uses the `USB_C_Plug` symbol (the cable end) on a receptacle footprint (the socket). The
 plug symbol has only one CC pin and one pair of data pins, so half the receptacle's pads have no
 connection.
-*How:* replace P1 with `Connector:USB_C_Receptacle_USB2.0_16P`. Keep footprint
-`USB_C_Receptacle_GCT_USB4115-03-C`, or switch to the GCT USB4105 16-pin footprint; check the pin
-names match the footprint's pads.
+*How:* replace P1 with `Connector:USB_C_Receptacle_USB2.0_16P`, footprint
+`Connector_USB:USB_C_Receptacle_HRO_TYPE-C-31-M-12` (a receptacle JLCPCB stocks; chosen 2026-12-13
+with JLCPCB as the assembler). Check the pin names match the footprint's pads.
 
 **3.2 Add the CC resistors.**
 *Why:* a USB-C charger keeps its 5 V **off** until it detects a device. The device announces itself
@@ -264,6 +264,29 @@ shared two-wire bus: each chip has its own address (EEPROM 0x50, RTC 0x68, VEML7
 - SDA → `I2C1_SDA`, SCL → `I2C1_SCL` (the existing 4.7 kΩ pull-ups serve the whole bus).
 - Layout later: **front** of the board at (175, 342.5) mm, behind the 3 mm face hole.
 *Check:* the I2C nets now have four chips (MCU, RTC, EEPROM, sensor) and one pair of pull-ups.
+
+---
+
+## Group 7: Ready for hand soldering and JLCPCB assembly
+
+Added 2026-12-13, when JLCPCB was chosen as the assembler and the first boards may be hand-soldered.
+
+**7.1 No passives smaller than 0603.**
+*Why:* 0402 parts (1.0 × 0.5 mm) are hard to solder by hand; 0603 is easy and costs nothing extra
+in assembly. Eighteen parts are 0402 today.
+*How:* Tools → Assign Footprints; change every `C_0402_1005Metric` to `C_0603_1608Metric` and every
+`R_0402_1005Metric` to `R_0603_1608Metric`.
+*Check:* no footprint name contains `0402`.
+
+**7.2 Matrix LED footprint for both methods** (with 2.5).
+*Why:* an iron needs pads that stick out past the LED body; reflow works either way.
+*How:* start from the chosen LED's recommended land pattern and lengthen the pads outward by
+≈0.5 mm, as KiCad's `_HandSolder` footprints do. Saved in the project footprint library.
+
+**7.3 Record the LCSC part number of every part.**
+*Why:* JLCPCB's assembly order is generated from the BOM; with an `LCSC` field on each symbol the BOM
+is ready, and the stock check is done once.
+*How:* add a field named `LCSC` (e.g. `C165948`) to each symbol; Claude can look the numbers up.
 
 ---
 
