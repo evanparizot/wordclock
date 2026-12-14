@@ -293,7 +293,7 @@ apertures kept at the datasheet stencil size so reflow gets the intended solder 
 *Why:* JLCPCB's assembly order is generated from the BOM; with an `LCSC` field on each symbol the BOM
 is ready, and the stock check is done once.
 *How:* add a field named `LCSC` (e.g. `C165948`) to each symbol; Claude can look the numbers up.
-*Status (2026-12-13):* 🚧 24 of 39 BOM lines done, from JLCPCB's BOM Tool (matched 2026-12-13).
+*Status (2026-12-13):* 🚧 32 of 37 BOM lines done, from two JLCPCB BOM Tool passes (2026-12-13). Matrix and minute-dot LEDs: C5210950 (see 2.5).
 MAX7219: the GR copy `MAX7219WS24ARAE` (C49443603), accepted by the owner for now. Second BOM Tool pass (2026-12-13): R2 C23182, U5 C65361 (STM32F303RCT6, only 36 in stock at
 JLCPCB, $9.94), L1 C1002 (Sunlord GZ1608D601TF), F1 C2442489 (Eaton PTS12066V100, 1 A hold, 6 V),
 Y1 C524714 (SJK 7U08000E10UCG, 8 MHz, 10 pF load, ±10 ppm), SW1 C221841 (C&K PCM12SMTR).
