@@ -308,6 +308,9 @@ BOM but is left out of the placement file. Still open: SW2–SW4 (footprint wait
 
 1. Full ERC: everything left is either fixed or deliberately excluded (e.g. off-grid warnings from
    KiCad 7).
+   ✅ 2026-12-13: no errors. Left: `endpoint_off_grid` (cosmetic, old wiring) and
+   `lib_symbol_mismatch` for U5 and U6 (embedded symbols kept: the library versions move the pins
+   off their wires, so don't accept "Update Symbols from Library" for those two).
 2. Claude re-exports the netlist and checks every group against this list.
 3. Update `schematics.ioc` (CubeMX) with the final pin map to confirm the alternate functions.
 4. Then the board layout list: USB receptacle near the MCU, buttons and status LEDs on the back toward
