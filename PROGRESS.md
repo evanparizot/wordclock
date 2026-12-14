@@ -136,7 +136,7 @@ _What's actively being worked on right now. Keep this short (1–3 items)._
 | 1 | SPI/I2C errors `.unwrap()` → panic stops the clock | Firmware | ⬜ Open |
 | 2 | `panic-semihosting` HardFaults on panic when no debugger is attached | Firmware | ⬜ Open |
 | 3 | ~~`mode-am` build fails: `modes.rs:16` says `create::config::am`~~ | Firmware | ✅ Fixed 2026-12-13 |
-| 4 | Neither KiCad board has the hour/minute buttons or the 4 minute LEDs the firmware drives; PB3 is wired as `TRACESWO` on both, but the firmware uses it as the minute button | Hardware/Firmware | ⬜ Open |
+| 4 | Neither KiCad board has the hour/minute buttons or the 4 minute LEDs the firmware drives; PB3 is wired as `TRACESWO` on both, but the firmware uses it as the minute button | Hardware/Firmware | 🚧 r1 schematic fixed 2026-12-13 (buttons on PA0/PC4/PC5, minute dots on PA5/PA1/PA2/PA3; PB3 stays SWO). Firmware must follow (Issue #11); proto-r1 not updated |
 | 6 | ~~7:31–7:34 (every hour) showed "HALF PAST *next hour*"~~: the hour match switched at :31 while HALF PAST ran to :34 | Firmware | ✅ Fixed 2026-12-13 (`next_hour_from`; regression test) |
 | 7 | Nothing sets the RTC **date**: buttons only change hour/minute, and after a battery loss the DS3231 resets to 2000-01-01, so events won't fire on the right day | Firmware | ⬜ Open |
 | 8 | MAX7219 `V+` is tied to +3.3 V on all four chips (confirmed by netlist); datasheet requires 4.0–5.5 V. Fix: 5 V supply + 3.3→5 V level shifter (e.g. 74AHCT125) | Hardware | ✅ Fixed in schematic 2026-12-13 (MAX7219 V+ and ISET on +5V; level shifter pending in change list 2.3) |
