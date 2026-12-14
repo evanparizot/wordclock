@@ -254,3 +254,4 @@ _Newest first. One short entry per working session: what changed, what's next._
 - LED driver alternatives (IS31FL3733/IS31FL3741, per-LED PWM over I²C) recorded in FEATURES.md as an option for a later revision, to decide together with RGB. r1 keeps the MAX7219.
 - 7.3: six more LCSC numbers (R2, U5, L1, F1, Y1, SW1). 32 of 37 BOM lines done. Open: U7, U6, C23, BT1, SW2–SW4. U5 has only 36 in stock at JLCPCB.
 - 7.3: U7/U6 TECH PUBLIC copies accepted, C23 Würth 865230345005 (C2163590), BT1 hand-soldered (out of the placement file). Only SW2–SW4 left; they wait on the enclosure.
+- C23 changed to DMBJ RVT1E101M0607 (C970685, 20k in stock); the Würth part was pre-order only.

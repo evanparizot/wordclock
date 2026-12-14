@@ -298,8 +298,8 @@ MAX7219: the GR copy `MAX7219WS24ARAE` (C49443603), accepted by the owner for no
 JLCPCB, $9.94), L1 C1002 (Sunlord GZ1608D601TF), F1 C2442489 (Eaton PTS12066V100, 1 A hold, 6 V),
 Y1 C524714 (SJK 7U08000E10UCG, 8 MHz, 10 pF load, ±10 ppm), SW1 C221841 (C&K PCM12SMTR).
 Owner decisions: U7 C23380830 and U6 C2827654 (TECH PUBLIC AP2112K-3.3 / USBLC6-2SC6) accepted;
-C23 C2163590 (Würth 865230345005, 100 µF 16 V, 6.3 × 7.7 mm, 5000 h at 105 °C; fallback Panasonic
-EEEHC1C101XP C278512); BT1 Keystone 3002 hand-soldered by the owner (not at LCSC), so it stays in the
+C23 C970685 (DMBJ RVT1E101M0607, 100 µF 25 V, 6.3 × 7.7 mm, 2800 h at 105 °C; JLCPCB stock 20,113;
+Würth and Panasonic 16 V parts were pre-order only; in-stock fallbacks KNSCHA C5250962, Lelon C249768); BT1 Keystone 3002 hand-soldered by the owner (not at LCSC), so it stays in the
 BOM but is left out of the placement file. Still open: SW2–SW4 (footprint waits on the enclosure).
 
 ---
