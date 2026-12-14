@@ -755,6 +755,18 @@
     [
       "98c86779-e3b9-40d5-9ce6-2f897d971cb3",
       "User I/O"
+    ],
+    [
+      "23d121fa-bb35-48e5-836b-b2f50f42ca65",
+      "Power & USB"
+    ],
+    [
+      "2155aa4e-852b-4d18-b68d-40ea01e9f695",
+      "MCU"
+    ],
+    [
+      "0339fcbc-6d0c-432b-bbd6-39f9c73448c0",
+      "Clock & memory"
     ]
   ],
   "text_variables": {},
