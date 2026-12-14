@@ -293,12 +293,14 @@ apertures kept at the datasheet stencil size so reflow gets the intended solder 
 *Why:* JLCPCB's assembly order is generated from the BOM; with an `LCSC` field on each symbol the BOM
 is ready, and the stock check is done once.
 *How:* add a field named `LCSC` (e.g. `C165948`) to each symbol; Claude can look the numbers up.
-*Status (2026-12-13):* 🚧 32 of 37 BOM lines done, from two JLCPCB BOM Tool passes (2026-12-13). Matrix and minute-dot LEDs: C5210950 (see 2.5).
+*Status (2026-12-13):* 🚧 35 of 37 BOM lines done (BT1 hand-soldered), from two JLCPCB BOM Tool passes (2026-12-13). Matrix and minute-dot LEDs: C5210950 (see 2.5).
 MAX7219: the GR copy `MAX7219WS24ARAE` (C49443603), accepted by the owner for now. Second BOM Tool pass (2026-12-13): R2 C23182, U5 C65361 (STM32F303RCT6, only 36 in stock at
 JLCPCB, $9.94), L1 C1002 (Sunlord GZ1608D601TF), F1 C2442489 (Eaton PTS12066V100, 1 A hold, 6 V),
 Y1 C524714 (SJK 7U08000E10UCG, 8 MHz, 10 pF load, ±10 ppm), SW1 C221841 (C&K PCM12SMTR).
-Still open: AP2112K and USBLC6 (TECH PUBLIC copies offered), C23 (pre-order, MOQ 300), BT1
-(Keystone 3002 is not at LCSC) and SW2–SW4 (footprint waits on the enclosure).
+Owner decisions: U7 C23380830 and U6 C2827654 (TECH PUBLIC AP2112K-3.3 / USBLC6-2SC6) accepted;
+C23 C2163590 (Würth 865230345005, 100 µF 16 V, 6.3 × 7.7 mm, 5000 h at 105 °C; fallback Panasonic
+EEEHC1C101XP C278512); BT1 Keystone 3002 hand-soldered by the owner (not at LCSC), so it stays in the
+BOM but is left out of the placement file. Still open: SW2–SW4 (footprint waits on the enclosure).
 
 ---
 
