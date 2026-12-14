@@ -147,7 +147,7 @@ _What's actively being worked on right now. Keep this short (1–3 items)._
 | 13 | Buck inductors look swapped: L2 (3.3 µH, the power inductor) is in an 0402 footprint, L1 (39 nH) in the larger Sunlord footprint | Hardware | ✅ Fixed in schematic 2026-12-13 (buck removed; L1 is now a 0603 ferrite bead) |
 | 14 | No 1.5 kΩ pull-up on USB D+: the STM32F303xC has none built in, so USB can't enumerate. Also D+/D− wired on one side of the USB-C connector only (see #9) | Hardware | ✅ Fixed in schematic 2026-12-13 (1.5 kΩ R9 from USB_D+ to +3.3V) |
 | 15 | MP2359 buck has no Schottky catch diode (SW → GND); C17 value unset. Moot if the buck becomes an LDO | Hardware | ✅ Fixed in schematic 2026-12-13 (buck removed) |
-| 16 | NRST has no 100 nF capacitor | Hardware | ⬜ Open |
+| 16 | NRST has no 100 nF capacitor | Hardware | ✅ Fixed in schematic 2026-12-13 (C29 100 nF on NRST) |
 | 17 | MAX7219s have 100 nF only; need 10 µF each plus 5 V bulk. LED 5 V must come after the fuse and not through FB1 | Hardware | ✅ Fixed in schematic 2026-12-13 (10 µF added per MAX7219) |
 | 5 | ~~Heartbeat (`clock.rs`: module 3, row 7, bit 7) is probably the **N** of NIGHT~~: the face heartbeat was removed (2026-12-13) | Firmware | ✅ Resolved |
 

@@ -728,7 +728,7 @@
         "uuid": "4f94f353-fcb1-446a-8ea4-44fbed72b7d1"
       }
     ],
-    "used_designators": "#FLG1-3,#PWR2-7,#PWR113-114,#PWR127,#PWR135-136,#PWR140,#PWR143,#PWR146,#PWR149,#PWR152-154,C16-17,C23-28,J2,R5-6,R9,U7,U10",
+    "used_designators": "#FLG1-3,#PWR2-8,#PWR113-114,#PWR127,#PWR131,#PWR135-136,#PWR140,#PWR143,#PWR146,#PWR149,#PWR152-154,C16-17,C23-29,J2,R3,R5-6,R9,U7,U10",
     "variants": []
   },
   "sheets": [
