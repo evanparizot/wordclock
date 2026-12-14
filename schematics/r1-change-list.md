@@ -141,7 +141,7 @@ polarity against the LED's datasheet (2835 LEDs often have a large anode or cath
 *Status (2026-12-13):* ✅ done with 7.2. LED chosen: OSRAM DURIS E 2835 `GW JTLMS1.EM-GWH4-XX55-1`
 (LCSC C5210950; 4000 K, CRI 80 min; JLCPCB stock 21,320, $0.0135 at 1500+). Footprint
 `wordclock:LED_OSRAM_DURIS_E2835_HandSolder`, pad 1 = cathode (large pad). Value `4000K`, `LCSC` field set.
-The minute-dot LEDs D257–D260 are not changed yet.
+The minute-dot LEDs D257–D260 use the same LED and footprint (≈20 mA from 5 V through 100 Ω).
 
 ---
 
@@ -295,8 +295,8 @@ is ready, and the stock check is done once.
 *How:* add a field named `LCSC` (e.g. `C165948`) to each symbol; Claude can look the numbers up.
 *Status (2026-12-13):* 🚧 24 of 39 BOM lines done, from JLCPCB's BOM Tool (matched 2026-12-13).
 Still open: on purpose, MAX7219 (tool offered a GR clone), AP2112K and USBLC6 (TECH PUBLIC clones),
-C23 (pre-order, MOQ 300) and the matrix LEDs (tool offered a red/white bicolour); unmatched,
-U5, Y1, L1, F1, R2, BT1, SW1, SW2–SW4 and D257–D260. Mounting holes H1–H4 are excluded from the BOM.
+C23 (pre-order, MOQ 300); unmatched,
+U5, Y1, L1, F1, R2, BT1, SW1 and SW2–SW4. Matrix and minute-dot LEDs: C5210950 (see 2.5). Mounting holes H1–H4 are excluded from the BOM.
 
 ---
 

@@ -3356,7 +3356,7 @@
 				(justify right)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "wordclock:LED_OSRAM_DURIS_E2835_HandSolder"
 			(at 44.45 78.74 90)
 			(hide yes)
 			(show_name no)
@@ -3390,6 +3390,17 @@
 			)
 		)
 		(property "Sim.Pins" "1=K 2=A"
+			(at 44.45 78.74 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C5210950"
 			(at 44.45 78.74 0)
 			(hide yes)
 			(show_name no)
@@ -4665,7 +4676,7 @@
 				(justify right)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "wordclock:LED_OSRAM_DURIS_E2835_HandSolder"
 			(at 195.58 78.74 90)
 			(hide yes)
 			(show_name no)
@@ -4699,6 +4710,17 @@
 			)
 		)
 		(property "Sim.Pins" "1=K 2=A"
+			(at 195.58 78.74 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C5210950"
 			(at 195.58 78.74 0)
 			(hide yes)
 			(show_name no)
@@ -5687,7 +5709,7 @@
 				(justify right)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "wordclock:LED_OSRAM_DURIS_E2835_HandSolder"
 			(at 144.78 77.47 90)
 			(hide yes)
 			(show_name no)
@@ -5721,6 +5743,17 @@
 			)
 		)
 		(property "Sim.Pins" "1=K 2=A"
+			(at 144.78 77.47 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C5210950"
 			(at 144.78 77.47 0)
 			(hide yes)
 			(show_name no)
@@ -6047,7 +6080,7 @@
 				(justify right)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "wordclock:LED_OSRAM_DURIS_E2835_HandSolder"
 			(at 95.25 77.47 90)
 			(hide yes)
 			(show_name no)
@@ -6081,6 +6114,17 @@
 			)
 		)
 		(property "Sim.Pins" "1=K 2=A"
+			(at 95.25 77.47 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C5210950"
 			(at 95.25 77.47 0)
 			(hide yes)
 			(show_name no)
