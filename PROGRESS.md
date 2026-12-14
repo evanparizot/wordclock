@@ -139,7 +139,7 @@ _What's actively being worked on right now. Keep this short (1–3 items)._
 | 4 | Neither KiCad board has the hour/minute buttons or the 4 minute LEDs the firmware drives; PB3 is wired as `TRACESWO` on both, but the firmware uses it as the minute button | Hardware/Firmware | ⬜ Open |
 | 6 | ~~7:31–7:34 (every hour) showed "HALF PAST *next hour*"~~: the hour match switched at :31 while HALF PAST ran to :34 | Firmware | ✅ Fixed 2026-12-13 (`next_hour_from`; regression test) |
 | 7 | Nothing sets the RTC **date**: buttons only change hour/minute, and after a battery loss the DS3231 resets to 2000-01-01, so events won't fire on the right day | Firmware | ⬜ Open |
-| 8 | MAX7219 `V+` is tied to +3.3 V on all four chips (confirmed by netlist); datasheet requires 4.0–5.5 V. Fix: 5 V supply + 3.3→5 V level shifter (e.g. 74AHCT125) | Hardware | ⬜ Open |
+| 8 | MAX7219 `V+` is tied to +3.3 V on all four chips (confirmed by netlist); datasheet requires 4.0–5.5 V. Fix: 5 V supply + 3.3→5 V level shifter (e.g. 74AHCT125) | Hardware | ✅ Fixed in schematic 2026-12-13 (MAX7219 V+ and ISET on +5V; level shifter pending in change list 2.3) |
 | 9 | USB-C CC is unconnected (confirmed): the schematic uses the `USB_C_Plug` symbol with a receptacle footprint. Swap to a receptacle symbol, 5.1 kΩ on CC1 and CC2; otherwise USB-C-to-C chargers won't power the board | Hardware | ⬜ Open |
 | 10 | r1 mounting holes are not symmetric (up to 3.6 mm off) and sit in the corners where the minute LEDs will go; proposed new positions on baffle-wall intersections, e.g. (35, 35) mm. USB-C and SW1 are at the board centre on the back | Hardware/Mechanical | ⬜ Open |
 | 11 | Firmware and r1 board disagree on pins: I2C1 SCL is PB8 on the board (firmware PB6); PA2 is the board's status LED (firmware uses it for minute LED 2). Firmware should follow the board | Firmware | ⬜ Open |
@@ -148,7 +148,7 @@ _What's actively being worked on right now. Keep this short (1–3 items)._
 | 14 | No 1.5 kΩ pull-up on USB D+: the STM32F303xC has none built in, so USB can't enumerate. Also D+/D− wired on one side of the USB-C connector only (see #9) | Hardware | ⬜ Open |
 | 15 | MP2359 buck has no Schottky catch diode (SW → GND); C17 value unset. Moot if the buck becomes an LDO | Hardware | ✅ Fixed in schematic 2026-12-13 (buck removed) |
 | 16 | NRST has no 100 nF capacitor | Hardware | ⬜ Open |
-| 17 | MAX7219s have 100 nF only; need 10 µF each plus 5 V bulk. LED 5 V must come after the fuse and not through FB1 | Hardware | ⬜ Open |
+| 17 | MAX7219s have 100 nF only; need 10 µF each plus 5 V bulk. LED 5 V must come after the fuse and not through FB1 | Hardware | ✅ Fixed in schematic 2026-12-13 (10 µF added per MAX7219) |
 | 5 | ~~Heartbeat (`clock.rs`: module 3, row 7, bit 7) is probably the **N** of NIGHT~~: the face heartbeat was removed (2026-12-13) | Firmware | ✅ Resolved |
 
 ---
