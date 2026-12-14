@@ -102,3 +102,13 @@ enclosure, treat these as a fixed interface from r1 on:
 The layout files, face SVG, baffle and enclosure carry over; only the firmware's output stage changes
 (the layout tool would generate per-LED data instead of MAX7219 bitmasks).
 
+### Later revisions: other LED drivers
+
+Noted 2026-12-13; r1 keeps the MAX7219 (owner decision). For a later white board, an I²C matrix
+driver with per-LED PWM, e.g. Lumissil **IS31FL3733** or **IS31FL3741**, would replace all four
+MAX7219s: words could fade, per-LED brightness could be evened out, and it would share the RTC's I²C
+bus at 3.3 V (no 74AHCT125, no SPI). Costs: the LED-array sheet is rewired to the chip's own matrix,
+the display firmware and the layout tool's output change, and the packages are probably QFN (hard to
+hand-solder). Package, stock and price not yet checked. An RGB board would change the driver anyway
+(see above), so decide this together with RGB.
+
