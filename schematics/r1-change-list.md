@@ -255,7 +255,7 @@ the letters.
 
 ## Group 6: Light sensor
 
-**6.1 Add the VEML7700.**
+**6.1 Add the VEML7700.** *Done 2026-12-13 (U11, C31 on the Clock & memory sheet).* Order the **VEML7700-TT** (top view); the -TR looks sideways. Footprint `wordclock:VEML7700-TT` (project library) uses the datasheet's top-view pads (4 × 0.7 × 1.6 mm, 1.27 mm pitch), pin 1 on the left with the leads toward you; its origin is the centre of the sensing area, so in layout it goes directly under the face hole. The datasheet doesn't dimension pad-to-body for the -TT: check against a real part before ordering boards. The optional 10 Ω + 10 µF supply filter from the application circuit is left out (the 3.3 V rail is clean).
 *Why:* automatic brightness (`FEATURES.md` B3). It talks over the existing I2C bus, which is a
 shared two-wire bus: each chip has its own address (EEPROM 0x50, RTC 0x68, VEML7700 0x10
 *(verify)*), so it needs no extra MCU pin.
