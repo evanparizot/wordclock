@@ -312,6 +312,11 @@ BOM but is left out of the placement file. Still open: SW2–SW4 (footprint wait
    `lib_symbol_mismatch` for U5 and U6 (embedded symbols kept: the library versions move the pins
    off their wires, so don't accept "Update Symbols from Library" for those two).
 2. Claude re-exports the netlist and checks every group against this list.
+   ✅ 2026-12-13: all 65 checks pass (groups 1–7: power sources and nets, MAX7219 on 5 V with
+   decoupling, level shifter wiring, USB-C CC/data/shield/D+ pull-up, NRST cap, EEPROM address,
+   SQW, buttons, status LED, minute-dot channels, four chips and one pull-up pair on I2C, no 0402).
+   U4 DOUT stays on the shared sheet's `MISO` label: in the last block it connects to nothing, which
+   is correct (a no-connect flag would break the chain in blocks 1–3).
 3. Update `schematics.ioc` (CubeMX) with the final pin map to confirm the alternate functions.
 4. Then the board layout list: USB receptacle near the MCU, buttons and status LEDs on the back toward
    the bottom, minute dots in the corners, sensor at the bottom centre, mounting holes moved
