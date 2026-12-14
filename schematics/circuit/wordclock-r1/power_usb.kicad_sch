@@ -5005,6 +5005,17 @@
 				)
 			)
 		)
+		(property "LCSC" "C2442489"
+			(at 63.5 102.87 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "ac4571b8-170f-427c-a682-269321918cff")
 		)

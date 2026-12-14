@@ -252,3 +252,4 @@ _Newest first. One short entry per working session: what changed, what's next._
 - Minute-dot LEDs D257–D260: same OSRAM LED and footprint as the matrix (owner decision). One BOM line, 260 × C5210950. Netlist and ERC unchanged.
 - MAX7219 U1–U4: LCSC C49443603 (GR MAX7219WS24ARAE copy), accepted by the owner for now.
 - LED driver alternatives (IS31FL3733/IS31FL3741, per-LED PWM over I²C) recorded in FEATURES.md as an option for a later revision, to decide together with RGB. r1 keeps the MAX7219.
+- 7.3: six more LCSC numbers (R2, U5, L1, F1, Y1, SW1). 32 of 37 BOM lines done. Open: U7, U6, C23, BT1, SW2–SW4. U5 has only 36 in stock at JLCPCB.
