@@ -4466,6 +4466,17 @@
 				)
 			)
 		)
+		(property "LCSC" "C23186"
+			(at 57.15 27.94 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "2"
 			(uuid "ac73bc83-8641-4642-8b69-a40f540037b0")
 		)
@@ -4613,6 +4624,17 @@
 			)
 		)
 		(property "Description" "USB 2.0-only 16P Type-C Receptacle connector"
+			(at 27.94 43.18 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C165948"
 			(at 27.94 43.18 0)
 			(hide yes)
 			(show_name no)
@@ -5145,6 +5167,17 @@
 				)
 			)
 		)
+		(property "LCSC" "C15849"
+			(at 53.34 147.32 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "05fab21a-8484-4cbf-b350-a7cd66df0c8e")
 		)
@@ -5371,6 +5404,17 @@
 		)
 		(property "Description" ""
 			(at 90.17 102.87 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C1017"
+			(at 90.17 102.87 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -5618,6 +5662,17 @@
 		)
 		(property "Description" ""
 			(at 38.1 105.41 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C15127"
+			(at 38.1 105.41 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -5958,6 +6013,17 @@
 				)
 			)
 		)
+		(property "LCSC" "C15849"
+			(at 33.02 147.32 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "11578cf1-4abe-47e6-8b3f-4132cd0c88dc")
 		)
@@ -6190,6 +6256,17 @@
 				)
 			)
 		)
+		(property "LCSC" "C15850"
+			(at 77.47 144.78 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "d08d3fbb-dc1a-4714-8b49-03c8b652aa5c")
 		)
@@ -6263,6 +6340,17 @@
 		)
 		(property "Description" ""
 			(at 95.25 107.95 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C15850"
+			(at 95.25 107.95 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -6500,6 +6588,17 @@
 			)
 		)
 		(property "Description" "Resistor, small symbol"
+			(at 57.15 35.56 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C23186"
 			(at 57.15 35.56 0)
 			(hide yes)
 			(show_name no)

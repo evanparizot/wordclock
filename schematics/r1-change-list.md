@@ -287,6 +287,10 @@ in assembly. Eighteen parts are 0402 today.
 *Why:* JLCPCB's assembly order is generated from the BOM; with an `LCSC` field on each symbol the BOM
 is ready, and the stock check is done once.
 *How:* add a field named `LCSC` (e.g. `C165948`) to each symbol; Claude can look the numbers up.
+*Status (2026-12-13):* 🚧 24 of 39 BOM lines done, from JLCPCB's BOM Tool (matched 2026-12-13).
+Still open: on purpose, MAX7219 (tool offered a GR clone), AP2112K and USBLC6 (TECH PUBLIC clones),
+C23 (pre-order, MOQ 300) and the matrix LEDs (tool offered a red/white bicolour); unmatched,
+U5, Y1, L1, F1, R2, BT1, SW1, SW2–SW4 and D257–D260. Mounting holes H1–H4 are excluded from the BOM.
 
 ---
 

@@ -2808,6 +2808,17 @@
 				)
 			)
 		)
+		(property "LCSC" "C15849"
+			(at 20.955 81.28 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "42801b22-2d4c-4e5a-a874-93f03c0e1d63")
 		)
@@ -2881,6 +2892,17 @@
 		)
 		(property "Description" ""
 			(at 30.48 81.28 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C14663"
+			(at 30.48 81.28 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -2970,6 +2992,17 @@
 				)
 			)
 		)
+		(property "LCSC" "C23162"
+			(at 95.25 80.01 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "a4121afc-6013-4bcf-835a-c336e07d5ebc")
 		)
@@ -3043,6 +3076,17 @@
 		)
 		(property "Description" ""
 			(at 44.45 38.1 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C722467"
+			(at 44.45 38.1 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -3142,6 +3186,17 @@
 		)
 		(property "Description" ""
 			(at 137.16 34.29 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C615473"
+			(at 137.16 34.29 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -3317,6 +3372,17 @@
 		)
 		(property "Description" ""
 			(at 104.775 80.01 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C23162"
+			(at 104.775 80.01 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -3552,6 +3618,17 @@
 			)
 		)
 		(property "Description" "Ambient light sensor, 16-bit, I2C address 0x10, 2.5-3.6 V. -TT = top view (window faces up)"
+			(at 200.66 38.1 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C1850416"
 			(at 200.66 38.1 0)
 			(hide yes)
 			(show_name no)
@@ -3961,6 +4038,17 @@
 				)
 			)
 		)
+		(property "LCSC" "C25804"
+			(at 91.44 27.94 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "7717df32-8cba-45a3-a0aa-a2f208800703")
 		)
@@ -4342,6 +4430,17 @@
 		)
 		(property "Description" ""
 			(at 226.06 38.1 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C14663"
+			(at 226.06 38.1 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects

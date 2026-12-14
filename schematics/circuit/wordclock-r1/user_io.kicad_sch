@@ -2524,6 +2524,17 @@
 				)
 			)
 		)
+		(property "LCSC" "C20917"
+			(at 41.91 87.63 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "3"
 			(uuid "b12c4ac3-a877-4805-9011-46c56716865c")
 		)
@@ -2765,6 +2776,17 @@
 				)
 			)
 		)
+		(property "LCSC" "C20917"
+			(at 92.71 86.36 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "3"
 			(uuid "9071cae1-cf24-45ee-a211-07049a95046b")
 		)
@@ -2921,6 +2943,17 @@
 		)
 		(property "Description" "Unpolarized capacitor, small symbol"
 			(at 88.9 49.53 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C14663"
+			(at 88.9 39.37 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3092,6 +3125,17 @@
 				)
 			)
 		)
+		(property "LCSC" "C22775"
+			(at 144.78 71.12 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "2"
 			(uuid "d7d869cc-d4ee-435e-8cbf-f9c69b957c1a")
 		)
@@ -3243,6 +3287,17 @@
 		)
 		(property "Description" "Unpolarized capacitor, small symbol"
 			(at 140.97 49.53 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C14663"
+			(at 140.97 39.37 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3505,6 +3560,17 @@
 				)
 			)
 		)
+		(property "LCSC" "C22775"
+			(at 95.25 71.12 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "2"
 			(uuid "1840a653-ea9d-4a91-8952-d0bdc55c304a")
 		)
@@ -3578,6 +3644,17 @@
 			)
 		)
 		(property "Description" "Resistor, small symbol"
+			(at 44.45 72.39 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C22775"
 			(at 44.45 72.39 0)
 			(hide yes)
 			(show_name no)
@@ -3747,6 +3824,17 @@
 				)
 			)
 		)
+		(property "LCSC" "C25804"
+			(at 88.9 29.21 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "3803a927-6c85-45d5-9d02-2cfc8822e2a8")
 		)
@@ -3822,6 +3910,17 @@
 			)
 		)
 		(property "Description" "30V Vds, 5.7A Id, N-Channel MOSFET, SOT-23"
+			(at 193.04 87.63 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C20917"
 			(at 193.04 87.63 0)
 			(hide yes)
 			(show_name no)
@@ -3908,6 +4007,17 @@
 			)
 		)
 		(property "Description" "Resistor, small symbol"
+			(at 182.88 91.44 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C25803"
 			(at 182.88 91.44 0)
 			(hide yes)
 			(show_name no)
@@ -4154,6 +4264,17 @@
 				)
 			)
 		)
+		(property "LCSC" "C25803"
+			(at 31.75 91.44 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "2"
 			(uuid "0d850009-6bc5-4993-92cd-251f709e382e")
 		)
@@ -4313,6 +4434,17 @@
 				)
 			)
 		)
+		(property "LCSC" "C25803"
+			(at 82.55 90.17 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "2"
 			(uuid "a378e9f5-566a-408e-845a-c0aa326ae6a7")
 		)
@@ -4386,6 +4518,17 @@
 			)
 		)
 		(property "Description" "Resistor, small symbol"
+			(at 132.08 90.17 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C25803"
 			(at 132.08 90.17 0)
 			(hide yes)
 			(show_name no)
@@ -4724,6 +4867,17 @@
 				)
 			)
 		)
+		(property "LCSC" "C22843"
+			(at 46.355 124.46 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "4620ba39-951a-4f92-a3aa-6f6e17c55e50")
 		)
@@ -4875,6 +5029,17 @@
 			)
 		)
 		(property "Description" "30V Vds, 5.7A Id, N-Channel MOSFET, SOT-23"
+			(at 142.24 86.36 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C20917"
 			(at 142.24 86.36 0)
 			(hide yes)
 			(show_name no)
@@ -5044,6 +5209,17 @@
 				)
 			)
 		)
+		(property "LCSC" "C25804"
+			(at 35.56 29.21 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "1f842f33-3f47-4905-9a2d-01cf2b0eddc6")
 		)
@@ -5116,6 +5292,17 @@
 		)
 		(property "Description" ""
 			(at 140.97 29.21 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C25804"
+			(at 140.97 29.21 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -5440,6 +5627,17 @@
 				)
 			)
 		)
+		(property "LCSC" "C434419"
+			(at 40.64 119.38 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "ff6cefa7-ec7a-4908-ad5d-28165901f5bd")
 		)
@@ -5616,6 +5814,17 @@
 				)
 			)
 		)
+		(property "LCSC" "C22775"
+			(at 195.58 72.39 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "2"
 			(uuid "344028b4-9069-4eb3-817f-68fa3b164ffd")
 		)
@@ -5690,6 +5899,17 @@
 		)
 		(property "Description" "Unpolarized capacitor, small symbol"
 			(at 35.56 49.53 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C14663"
+			(at 35.56 39.37 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
