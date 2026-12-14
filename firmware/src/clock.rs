@@ -28,7 +28,7 @@ pub struct Clock {
             I2c<
                 I2C1,
                 (
-                    Pin<Gpiob, U<6>, Alternate<OpenDrain, 4>>,
+                    Pin<Gpiob, U<8>, Alternate<OpenDrain, 4>>,
                     Pin<Gpiob, U<7>, Alternate<OpenDrain, 4>>,
                 ),
             >,

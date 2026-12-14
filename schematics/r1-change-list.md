@@ -231,6 +231,9 @@ GND) and a second status LED on a spare pin. Placing them on the back is a layou
 **4.7 Pin changes the firmware must follow** (no schematic action; for the firmware update):
 I2C1 SCL is **PB8** (firmware uses PB6); buttons PA0/PC4/PC5; minute dots PA5/PA1/PA2/PA3
 (TIM2 CH1–CH4); status PA4; SQW PC10; the 8 MHz crystal (HSE) for USB.
+*Status (2026-12-13):* ✅ firmware follows the pins (SCL PB8, minute button PC4/EXTI4, SET PC5 read but
+unused, dots PA5/PA1/PA2/PA3 as plain outputs, status PA4 off, PB14 pulled down). Not yet used: SQW
+on PC10, PWM dimming of the dots, HSE and USB.
 
 ---
 

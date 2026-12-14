@@ -39,11 +39,14 @@ The `.cargo/config.toml` sets the build target to `thumbv7em-none-eabihf`, the r
 ## Architecture
 
 ### Hardware
-- **MCU**: STM32F303xC at 64 MHz
-- **RTC**: DS3231 over I2C (PB6/PB7, I2C1)
-- **LED matrix driver**: 4× MAX7219 over SPI (PB12–PB15, SPI2)
-- **Minute LEDs**: 4 discrete LEDs on PA1–PA4 (sub-5-minute indicators)
-- **Buttons**: Hour (PA0/EXTI0), Minute (PB3/EXTI3), active-low with internal pull-ups
+Pins follow the `wordclock-r1` board (`schematics/schematics.ioc`, `schematics/r1-change-list.md` 4.7). A breadboard must be wired the same way.
+- **MCU**: STM32F303xC at 64 MHz (HSI; the board's 8 MHz crystal is for USB later)
+- **RTC**: DS3231 over I2C1 (SCL PB8, SDA PB7); the AT24CS02 EEPROM and VEML7700 light sensor share the bus
+- **LED matrix driver**: 4× MAX7219 over SPI2 (SCK PB13, MOSI PB15, LOAD PB12) through a 74AHCT125 level shifter; PB14 (MISO) is unused, pulled down
+- **Minute dots**: 4 white LEDs in the corners via MOSFETs, high = on: +1 PA5, +2 PA1, +3 PA2, +4 PA3 (TIM2 CH1–4, for PWM later)
+- **Status LED**: PA4 (back of the board)
+- **Buttons**: Hour (PA0/EXTI0), Minute (PC4/EXTI4), SET (PC5, read but unused yet); active-low, external 10 kΩ pull-ups plus internal ones
+- **Not used by the firmware yet**: DS3231 1 Hz SQW on PC10, USB on PA11/PA12, SWO on PB3
 
 ### Firmware Structure
 
@@ -91,7 +94,7 @@ Create `layouts/<name>.toml` (grid, words, `[time]`, or `extends = "default"` pl
 |------|---------|------|
 | `render_tick` | Async loop, 100 ms | Re-renders and rechecks brightness when the hour or minute changes; blinks the newest minute LED with the RTC's seconds (1 s on, 1 s off). No heartbeat on the face (removed 2026-12-13) |
 | `update_hour` | EXTI0 ISR | Debounced hour increment, spawns `hour_hold_repeat` on long press |
-| `update_minutes` | EXTI3 ISR | Debounced minute increment, spawns `minute_hold_repeat` on long press |
+| `update_minutes` | EXTI4 ISR | Debounced minute increment, spawns `minute_hold_repeat` on long press |
 | `hour_hold_repeat` | Async task | Repeats hour increment every 120 ms after 700 ms hold |
 | `minute_hold_repeat` | Async task | Repeats minute increment every 120 ms after 700 ms hold |
 

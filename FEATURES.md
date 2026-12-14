@@ -36,8 +36,8 @@ update those two.
 
 | # | Feature | Status | Board | Firmware | Enclosure / face | Notes |
 |---|---|---|---|---|---|---|
-| S1 | Set hour with a button (hold to repeat) | ✅ | Button (**not on the board**, Issue #4) | EXTI, debounce, hold-repeat | Button access (**position ❓**) | |
-| S2 | Set minutes with a button (hold to repeat) | ✅ | Button (**not on the board**; firmware pin PB3 conflicts with SWO) | As S1 | As S1 | |
+| S1 | Set hour with a button (hold to repeat) | ✅ | Button on PA0 (r1 board, 4.5 in the change list) | EXTI, debounce, hold-repeat | Button access (**position ❓**) | |
+| S2 | Set minutes with a button (hold to repeat) | ✅ | Button on PC4 (r1 board; moved off PB3/SWO, firmware follows since 2026-12-13) | As S1 | As S1 | |
 | S3 | Set the date | 📋 | Buttons (S6) and USB (S4) | Not implemented (Issue #7) | — | Decided 2026-12-13 (D1) |
 | S4 | Set time, date and timezone from a computer over USB | 📋 | USB data lines are wired | USB serial (CDC) with simple text commands; needs the 8 MHz crystal | USB port reachable | Decided 2026-12-13 (D1) |
 | S5 | Set the timezone, with automatic DST | 📋 | EEPROM (on the board) to save it | Store a POSIX-style rule (e.g. `PST8PDT,M3.2.0,M11.1.0`: offset plus DST start/end). Buttons choose from a short preset list; USB can set any rule | — | Decided 2026-12-13 |
@@ -52,7 +52,7 @@ update those two.
 | B3 | Automatic brightness from room light | 📋 | **I2C ambient-light sensor** (e.g. VEML7700, OPT3001, BH1750) on the existing I2C1 bus, on the front of the PCB at the bottom centre of the border (175, 342.5 mm) | Read about once a second; smooth over 10–30 s; logarithmic light → brightness curve between user min/max (EEPROM settings); hysteresis; minute dots follow via PWM. Fixed night hours (B1) stay as a fallback | 3 mm hole in the face, **generated in the face SVG** (`[face]` `light_sensor…`); diffuser cut away in front of it; own sealed baffle chamber so the clock's LEDs don't reach it | Decided 2026-12-13 (D4) |
 | B4 | ~~Heartbeat letter blinking each second~~ | ⛔ | — | **Removed 2026-12-13**: a flickering letter looks like a fault, and the minute dots already blink with the seconds. A heartbeat can go on a back status LED instead (B6) | — | |
 | B5 | LED colour | 📋 | **Neutral white (≈4000 K)** for all 256 letters and the 4 corner dots: one part, one bin (one reel), ≈120° viewing angle. MAX7219 on 5 V (Issue #8). Consider a common package (3528 or 1206) instead of the current 2010 (5025 metric) footprint | — | Face and diffuser tested together | Decided 2026-12-13 (D5). Current (ISET) still to confirm on the breadboard |
-| B6 | Status LED(s) | 📋 | On the **back** of the PCB; more than one if useful (e.g. power, MCU running, USB). Board has one now (PA2 → PA4 in the proposed pin map) | Planned: heartbeat while running, error codes, USB activity. Mainly for bring-up and servicing | **No face opening.** Covered by the back plate; seen with it off (a small window or light pipe is optional) | Decided 2026-12-13 (D9) |
+| B6 | Status LED(s) | 📋 | On the **back** of the PCB; more than one if useful (e.g. power, MCU running, USB). Board has one, D500 on PA4 (firmware sets it up, off) | Planned: heartbeat while running, error codes, USB activity. Mainly for bring-up and servicing | **No face opening.** Covered by the back plate; seen with it off (a small window or light pipe is optional) | Decided 2026-12-13 (D9) |
 
 ## 5. Power, updates and reliability
 

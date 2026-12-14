@@ -27,7 +27,7 @@ mod app {
     use rtic_monotonics::fugit::MillisDurationU32;
     use cortex_m_semihosting::hprintln;
     use hal::{
-        gpio::{Input, PA0, PA2, PB2, PB3},
+        gpio::{Input, PA0, PC4},
         // time::duration::Milliseconds,
     };
     use rtic_monotonics::Monotonic;
@@ -55,7 +55,7 @@ mod app {
     #[local]
     struct Local {
         hour_button: PA0<Input>,
-        minute_button: PB3<Input>,
+        minute_button: PC4<Input>,
     }
 
     #[init]
@@ -197,7 +197,7 @@ mod app {
         }
     }
 
-    #[task(binds = EXTI3, local = [minute_button], shared = [clock, last_minute_press, last_minute_hold_start])]
+    #[task(binds = EXTI4, local = [minute_button], shared = [clock, last_minute_press, last_minute_hold_start])]
     fn update_minutes(mut ctx: update_minutes::Context) {
         ctx.local.minute_button.clear_interrupt();
         let now = Mono::now();
@@ -289,7 +289,7 @@ mod app {
 
     #[inline]
     fn minute_button_pressed() -> bool {
-        unsafe { (*hal::pac::GPIOB::ptr()).idr.read().idr3().bit_is_clear() }
+        unsafe { (*hal::pac::GPIOC::ptr()).idr.read().idr4().bit_is_clear() }
     }
 
     #[inline]
@@ -298,7 +298,9 @@ mod app {
     }
 
     const MIN_LED_PORT: *const hal::pac::gpioa::RegisterBlock = hal::pac::GPIOA::ptr();
-    const MIN_LED_PINS: [u8; 4] = [1,2,3,4];
+    /// GPIOA pins of minute dots +1 to +4 (wordclock-r1: top-left, top-right, bottom-right,
+    /// bottom-left).
+    const MIN_LED_PINS: [u8; 4] = [5, 1, 2, 3];
 
     #[inline]
     fn set_led_pa(pin: u8, on: bool) {
