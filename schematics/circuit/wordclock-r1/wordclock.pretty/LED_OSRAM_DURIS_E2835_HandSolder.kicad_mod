@@ -1,0 +1,182 @@
+(footprint "LED_OSRAM_DURIS_E2835_HandSolder"
+	(version 20260206)
+	(generator "pcbnew")
+	(layer "F.Cu")
+	(descr "OSRAM DURIS E 2835 (GW JTLMS1.EM), 3.5 x 2.8 mm. Copper from the datasheet recommended solder pad (v1.10, 2021-08-26), outer ends extended 0.5 mm for hand soldering; paste apertures as the datasheet stencil. Pad 1 = cathode (large pad, chamfered corner on the package)")
+	(tags "LED 2835 OSRAM DURIS handsolder")
+	(property "Reference" "REF**"
+		(at 0 -2.5 0)
+		(layer "F.SilkS")
+		(uuid "412ca388-53b6-4e40-b3d6-d2bd3620f347")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Value" "LED_OSRAM_DURIS_E2835"
+		(at 0 2.5 0)
+		(layer "F.Fab")
+		(uuid "307da2db-00fd-4667-82bd-388b7405d934")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(attr smd)
+	(duplicate_pad_numbers_are_jumpers no)
+	(fp_line
+		(start -1.29 -1.4)
+		(end 1.75 -1.4)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "521b7bb4-7353-4844-938f-ab9ced9f7171")
+	)
+	(fp_line
+		(start 1.75 -1.4)
+		(end 1.75 1.4)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "ac2c5053-0994-4893-87a4-4d326b9fe8d4")
+	)
+	(fp_line
+		(start 1.75 1.4)
+		(end -1.75 1.4)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "b4bda3b6-bac5-4757-ab5f-123928f0714d")
+	)
+	(fp_line
+		(start -1.75 1.4)
+		(end -1.75 -0.94)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "5d2f119f-1a4d-4956-9796-8b7f3a00374b")
+	)
+	(fp_line
+		(start -1.75 -0.94)
+		(end -1.29 -1.4)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "4d3414bd-b300-4354-a64a-af8a0bc3b6ea")
+	)
+	(fp_line
+		(start -2.55 -1.55)
+		(end 1.9 -1.55)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "0c556a55-ed92-4529-ab87-a6d4e654e5e1")
+	)
+	(fp_line
+		(start -2.55 1.55)
+		(end 1.9 1.55)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "29c0ea5c-6f61-40b6-a68c-484b51817bb2")
+	)
+	(fp_line
+		(start -2.55 -1.55)
+		(end -2.55 1.55)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "477539eb-d51a-441c-b380-31c65ce70266")
+	)
+	(fp_line
+		(start -2.8 -1.8)
+		(end 2.55 -1.8)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "d8564995-6a2e-40b4-8a60-cb0083037248")
+	)
+	(fp_line
+		(start 2.55 -1.8)
+		(end 2.55 1.8)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "3145500d-2132-4348-9398-3c97766701a2")
+	)
+	(fp_line
+		(start 2.55 1.8)
+		(end -2.8 1.8)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "bbe7d69f-4405-4736-a845-96ef73c693ea")
+	)
+	(fp_line
+		(start -2.8 1.8)
+		(end -2.8 -1.8)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "4542d92f-b56a-4db3-b2dd-a281de9f005b")
+	)
+	(pad "1" smd rect
+		(at -0.96 0)
+		(size 2.62 2.1)
+		(layers "F.Cu" "F.Mask")
+		(uuid "261a7b03-5419-4265-bde4-acfc3bb586c6")
+	)
+	(pad "2" smd rect
+		(at 1.56 0)
+		(size 1.42 2.1)
+		(layers "F.Cu" "F.Mask")
+		(uuid "2e9ba8d0-3738-4d09-8199-a4d6b21a7d03")
+	)
+	(pad "" smd rect
+		(at -1.235 0)
+		(size 0.97 2.0)
+		(layers "F.Paste")
+		(uuid "bb5b23f6-84a2-40cb-9b38-13fa0c96bfdd")
+	)
+	(pad "" smd rect
+		(at -0.075 0)
+		(size 0.75 2.0)
+		(layers "F.Paste")
+		(uuid "da880370-5203-4033-a7b4-017036213b95")
+	)
+	(pad "" smd rect
+		(at 1.31 0)
+		(size 0.82 2.0)
+		(layers "F.Paste")
+		(uuid "0dcc7b5e-5a39-440e-8e6b-aedf5a4191dc")
+	)
+	(embedded_fonts no)
+)

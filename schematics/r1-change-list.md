@@ -138,6 +138,10 @@ bins so all letters match (`FEATURES.md` B5). The current footprint is a 2010 (5
 Footprints, select all 256 matrix LEDs and assign the matching footprint; check its pad layout and
 polarity against the LED's datasheet (2835 LEDs often have a large anode or cathode pad).
 *Check:* all 256 LEDs show the same new footprint.
+*Status (2026-12-13):* ✅ done with 7.2. LED chosen: OSRAM DURIS E 2835 `GW JTLMS1.EM-GWH4-XX55-1`
+(LCSC C5210950; 4000 K, CRI 80 min; JLCPCB stock 21,320, $0.0135 at 1500+). Footprint
+`wordclock:LED_OSRAM_DURIS_E2835_HandSolder`, pad 1 = cathode (large pad). Value `4000K`, `LCSC` field set.
+The minute-dot LEDs D257–D260 are not changed yet.
 
 ---
 
@@ -282,6 +286,8 @@ in assembly. Eighteen parts are 0402 today.
 *Why:* an iron needs pads that stick out past the LED body; reflow works either way.
 *How:* start from the chosen LED's recommended land pattern and lengthen the pads outward by
 ≈0.5 mm, as KiCad's `_HandSolder` footprints do. Saved in the project footprint library.
+*Status (2026-12-13):* ✅ done: OSRAM datasheet v1.10 recommended pad, outer ends +0.5 mm; paste
+apertures kept at the datasheet stencil size so reflow gets the intended solder volume.
 
 **7.3 Record the LCSC part number of every part.**
 *Why:* JLCPCB's assembly order is generated from the BOM; with an `LCSC` field on each symbol the BOM

@@ -4791,7 +4791,7 @@
 				)
 			)
 		)
-		(property "Value" "LED"
+		(property "Value" "4000K"
 			(at 208.28 142.5575 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4801,7 +4801,7 @@
 				)
 			)
 		)
-		(property "Footprint" "LED_SMD:LED_2010_5025Metric_Pad1.52x2.65mm_HandSolder"
+		(property "Footprint" "wordclock:LED_OSRAM_DURIS_E2835_HandSolder"
 			(at 212.09 140.97 0)
 			(hide yes)
 			(show_name no)
@@ -4825,6 +4825,17 @@
 		)
 		(property "Description" ""
 			(at 212.09 140.97 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C5210950"
+			(at 212.09 140.97 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -4882,7 +4893,7 @@
 				)
 			)
 		)
-		(property "Value" "LED"
+		(property "Value" "4000K"
 			(at 194.31 117.1575 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4892,7 +4903,7 @@
 				)
 			)
 		)
-		(property "Footprint" "LED_SMD:LED_2010_5025Metric_Pad1.52x2.65mm_HandSolder"
+		(property "Footprint" "wordclock:LED_OSRAM_DURIS_E2835_HandSolder"
 			(at 198.12 115.57 0)
 			(hide yes)
 			(show_name no)
@@ -4916,6 +4927,17 @@
 		)
 		(property "Description" ""
 			(at 198.12 115.57 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C5210950"
+			(at 198.12 115.57 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -4973,7 +4995,7 @@
 				)
 			)
 		)
-		(property "Value" "LED"
+		(property "Value" "4000K"
 			(at 208.28 129.8575 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4983,7 +5005,7 @@
 				)
 			)
 		)
-		(property "Footprint" "LED_SMD:LED_2010_5025Metric_Pad1.52x2.65mm_HandSolder"
+		(property "Footprint" "wordclock:LED_OSRAM_DURIS_E2835_HandSolder"
 			(at 212.09 128.27 0)
 			(hide yes)
 			(show_name no)
@@ -5007,6 +5029,17 @@
 		)
 		(property "Description" ""
 			(at 212.09 128.27 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C5210950"
+			(at 212.09 128.27 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -5064,7 +5097,7 @@
 				)
 			)
 		)
-		(property "Value" "LED"
+		(property "Value" "4000K"
 			(at 254 129.8575 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5074,7 +5107,7 @@
 				)
 			)
 		)
-		(property "Footprint" "LED_SMD:LED_2010_5025Metric_Pad1.52x2.65mm_HandSolder"
+		(property "Footprint" "wordclock:LED_OSRAM_DURIS_E2835_HandSolder"
 			(at 257.81 128.27 0)
 			(hide yes)
 			(show_name no)
@@ -5098,6 +5131,17 @@
 		)
 		(property "Description" ""
 			(at 257.81 128.27 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C5210950"
+			(at 257.81 128.27 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -5155,7 +5199,7 @@
 				)
 			)
 		)
-		(property "Value" "LED"
+		(property "Value" "4000K"
 			(at 223.52 91.7575 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5165,7 +5209,7 @@
 				)
 			)
 		)
-		(property "Footprint" "LED_SMD:LED_2010_5025Metric_Pad1.52x2.65mm_HandSolder"
+		(property "Footprint" "wordclock:LED_OSRAM_DURIS_E2835_HandSolder"
 			(at 227.33 90.17 0)
 			(hide yes)
 			(show_name no)
@@ -5189,6 +5233,17 @@
 		)
 		(property "Description" ""
 			(at 227.33 90.17 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C5210950"
+			(at 227.33 90.17 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -5246,7 +5301,7 @@
 				)
 			)
 		)
-		(property "Value" "LED"
+		(property "Value" "4000K"
 			(at 194.31 79.0575 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5256,7 +5311,7 @@
 				)
 			)
 		)
-		(property "Footprint" "LED_SMD:LED_2010_5025Metric_Pad1.52x2.65mm_HandSolder"
+		(property "Footprint" "wordclock:LED_OSRAM_DURIS_E2835_HandSolder"
 			(at 198.12 77.47 0)
 			(hide yes)
 			(show_name no)
@@ -5280,6 +5335,17 @@
 		)
 		(property "Description" ""
 			(at 198.12 77.47 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C5210950"
+			(at 198.12 77.47 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -5337,7 +5403,7 @@
 				)
 			)
 		)
-		(property "Value" "LED"
+		(property "Value" "4000K"
 			(at 148.59 79.0575 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5347,7 +5413,7 @@
 				)
 			)
 		)
-		(property "Footprint" "LED_SMD:LED_2010_5025Metric_Pad1.52x2.65mm_HandSolder"
+		(property "Footprint" "wordclock:LED_OSRAM_DURIS_E2835_HandSolder"
 			(at 152.4 77.47 0)
 			(hide yes)
 			(show_name no)
@@ -5371,6 +5437,17 @@
 		)
 		(property "Description" ""
 			(at 152.4 77.47 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C5210950"
+			(at 152.4 77.47 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -5428,7 +5505,7 @@
 				)
 			)
 		)
-		(property "Value" "LED"
+		(property "Value" "4000K"
 			(at 163.83 91.7575 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5438,7 +5515,7 @@
 				)
 			)
 		)
-		(property "Footprint" "LED_SMD:LED_2010_5025Metric_Pad1.52x2.65mm_HandSolder"
+		(property "Footprint" "wordclock:LED_OSRAM_DURIS_E2835_HandSolder"
 			(at 167.64 90.17 0)
 			(hide yes)
 			(show_name no)
@@ -5462,6 +5539,17 @@
 		)
 		(property "Description" ""
 			(at 167.64 90.17 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C5210950"
+			(at 167.64 90.17 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -5519,7 +5607,7 @@
 				)
 			)
 		)
-		(property "Value" "LED"
+		(property "Value" "4000K"
 			(at 254 53.6575 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5529,7 +5617,7 @@
 				)
 			)
 		)
-		(property "Footprint" "LED_SMD:LED_2010_5025Metric_Pad1.52x2.65mm_HandSolder"
+		(property "Footprint" "wordclock:LED_OSRAM_DURIS_E2835_HandSolder"
 			(at 257.81 52.07 0)
 			(hide yes)
 			(show_name no)
@@ -5553,6 +5641,17 @@
 		)
 		(property "Description" ""
 			(at 257.81 52.07 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C5210950"
+			(at 257.81 52.07 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -5610,7 +5709,7 @@
 				)
 			)
 		)
-		(property "Value" "LED"
+		(property "Value" "4000K"
 			(at 238.76 142.5575 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5620,7 +5719,7 @@
 				)
 			)
 		)
-		(property "Footprint" "LED_SMD:LED_2010_5025Metric_Pad1.52x2.65mm_HandSolder"
+		(property "Footprint" "wordclock:LED_OSRAM_DURIS_E2835_HandSolder"
 			(at 242.57 140.97 0)
 			(hide yes)
 			(show_name no)
@@ -5644,6 +5743,17 @@
 		)
 		(property "Description" ""
 			(at 242.57 140.97 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C5210950"
+			(at 242.57 140.97 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -5701,7 +5811,7 @@
 				)
 			)
 		)
-		(property "Value" "LED"
+		(property "Value" "4000K"
 			(at 163.83 117.1575 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5711,7 +5821,7 @@
 				)
 			)
 		)
-		(property "Footprint" "LED_SMD:LED_2010_5025Metric_Pad1.52x2.65mm_HandSolder"
+		(property "Footprint" "wordclock:LED_OSRAM_DURIS_E2835_HandSolder"
 			(at 167.64 115.57 0)
 			(hide yes)
 			(show_name no)
@@ -5735,6 +5845,17 @@
 		)
 		(property "Description" ""
 			(at 167.64 115.57 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C5210950"
+			(at 167.64 115.57 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -5792,7 +5913,7 @@
 				)
 			)
 		)
-		(property "Value" "LED"
+		(property "Value" "4000K"
 			(at 194.31 66.3575 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5802,7 +5923,7 @@
 				)
 			)
 		)
-		(property "Footprint" "LED_SMD:LED_2010_5025Metric_Pad1.52x2.65mm_HandSolder"
+		(property "Footprint" "wordclock:LED_OSRAM_DURIS_E2835_HandSolder"
 			(at 198.12 64.77 0)
 			(hide yes)
 			(show_name no)
@@ -5826,6 +5947,17 @@
 		)
 		(property "Description" ""
 			(at 198.12 64.77 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C5210950"
+			(at 198.12 64.77 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -5883,7 +6015,7 @@
 				)
 			)
 		)
-		(property "Value" "LED"
+		(property "Value" "4000K"
 			(at 208.28 53.6575 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5893,7 +6025,7 @@
 				)
 			)
 		)
-		(property "Footprint" "LED_SMD:LED_2010_5025Metric_Pad1.52x2.65mm_HandSolder"
+		(property "Footprint" "wordclock:LED_OSRAM_DURIS_E2835_HandSolder"
 			(at 212.09 52.07 0)
 			(hide yes)
 			(show_name no)
@@ -5917,6 +6049,17 @@
 		)
 		(property "Description" ""
 			(at 212.09 52.07 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C5210950"
+			(at 212.09 52.07 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -5974,7 +6117,7 @@
 				)
 			)
 		)
-		(property "Value" "LED"
+		(property "Value" "4000K"
 			(at 179.07 91.7575 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5984,7 +6127,7 @@
 				)
 			)
 		)
-		(property "Footprint" "LED_SMD:LED_2010_5025Metric_Pad1.52x2.65mm_HandSolder"
+		(property "Footprint" "wordclock:LED_OSRAM_DURIS_E2835_HandSolder"
 			(at 182.88 90.17 0)
 			(hide yes)
 			(show_name no)
@@ -6008,6 +6151,17 @@
 		)
 		(property "Description" ""
 			(at 182.88 90.17 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C5210950"
+			(at 182.88 90.17 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -6065,7 +6219,7 @@
 				)
 			)
 		)
-		(property "Value" "LED"
+		(property "Value" "4000K"
 			(at 238.76 79.0575 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6075,7 +6229,7 @@
 				)
 			)
 		)
-		(property "Footprint" "LED_SMD:LED_2010_5025Metric_Pad1.52x2.65mm_HandSolder"
+		(property "Footprint" "wordclock:LED_OSRAM_DURIS_E2835_HandSolder"
 			(at 242.57 77.47 0)
 			(hide yes)
 			(show_name no)
@@ -6099,6 +6253,17 @@
 		)
 		(property "Description" ""
 			(at 242.57 77.47 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C5210950"
+			(at 242.57 77.47 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -6156,7 +6321,7 @@
 				)
 			)
 		)
-		(property "Value" "LED"
+		(property "Value" "4000K"
 			(at 208.28 79.0575 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6166,7 +6331,7 @@
 				)
 			)
 		)
-		(property "Footprint" "LED_SMD:LED_2010_5025Metric_Pad1.52x2.65mm_HandSolder"
+		(property "Footprint" "wordclock:LED_OSRAM_DURIS_E2835_HandSolder"
 			(at 212.09 77.47 0)
 			(hide yes)
 			(show_name no)
@@ -6190,6 +6355,17 @@
 		)
 		(property "Description" ""
 			(at 212.09 77.47 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C5210950"
+			(at 212.09 77.47 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -6247,7 +6423,7 @@
 				)
 			)
 		)
-		(property "Value" "LED"
+		(property "Value" "4000K"
 			(at 223.52 117.1575 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6257,7 +6433,7 @@
 				)
 			)
 		)
-		(property "Footprint" "LED_SMD:LED_2010_5025Metric_Pad1.52x2.65mm_HandSolder"
+		(property "Footprint" "wordclock:LED_OSRAM_DURIS_E2835_HandSolder"
 			(at 227.33 115.57 0)
 			(hide yes)
 			(show_name no)
@@ -6281,6 +6457,17 @@
 		)
 		(property "Description" ""
 			(at 227.33 115.57 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C5210950"
+			(at 227.33 115.57 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -6338,7 +6525,7 @@
 				)
 			)
 		)
-		(property "Value" "LED"
+		(property "Value" "4000K"
 			(at 254 66.3575 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6348,7 +6535,7 @@
 				)
 			)
 		)
-		(property "Footprint" "LED_SMD:LED_2010_5025Metric_Pad1.52x2.65mm_HandSolder"
+		(property "Footprint" "wordclock:LED_OSRAM_DURIS_E2835_HandSolder"
 			(at 257.81 64.77 0)
 			(hide yes)
 			(show_name no)
@@ -6372,6 +6559,17 @@
 		)
 		(property "Description" ""
 			(at 257.81 64.77 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C5210950"
+			(at 257.81 64.77 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -6429,7 +6627,7 @@
 				)
 			)
 		)
-		(property "Value" "LED"
+		(property "Value" "4000K"
 			(at 148.59 104.4575 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6439,7 +6637,7 @@
 				)
 			)
 		)
-		(property "Footprint" "LED_SMD:LED_2010_5025Metric_Pad1.52x2.65mm_HandSolder"
+		(property "Footprint" "wordclock:LED_OSRAM_DURIS_E2835_HandSolder"
 			(at 152.4 102.87 0)
 			(hide yes)
 			(show_name no)
@@ -6463,6 +6661,17 @@
 		)
 		(property "Description" ""
 			(at 152.4 102.87 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C5210950"
+			(at 152.4 102.87 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -6520,7 +6729,7 @@
 				)
 			)
 		)
-		(property "Value" "LED"
+		(property "Value" "4000K"
 			(at 223.52 79.0575 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6530,7 +6739,7 @@
 				)
 			)
 		)
-		(property "Footprint" "LED_SMD:LED_2010_5025Metric_Pad1.52x2.65mm_HandSolder"
+		(property "Footprint" "wordclock:LED_OSRAM_DURIS_E2835_HandSolder"
 			(at 227.33 77.47 0)
 			(hide yes)
 			(show_name no)
@@ -6554,6 +6763,17 @@
 		)
 		(property "Description" ""
 			(at 227.33 77.47 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C5210950"
+			(at 227.33 77.47 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -6700,7 +6920,7 @@
 				)
 			)
 		)
-		(property "Value" "LED"
+		(property "Value" "4000K"
 			(at 208.28 117.1575 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6710,7 +6930,7 @@
 				)
 			)
 		)
-		(property "Footprint" "LED_SMD:LED_2010_5025Metric_Pad1.52x2.65mm_HandSolder"
+		(property "Footprint" "wordclock:LED_OSRAM_DURIS_E2835_HandSolder"
 			(at 212.09 115.57 0)
 			(hide yes)
 			(show_name no)
@@ -6734,6 +6954,17 @@
 		)
 		(property "Description" ""
 			(at 212.09 115.57 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C5210950"
+			(at 212.09 115.57 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -6791,7 +7022,7 @@
 				)
 			)
 		)
-		(property "Value" "LED"
+		(property "Value" "4000K"
 			(at 238.76 91.7575 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6801,7 +7032,7 @@
 				)
 			)
 		)
-		(property "Footprint" "LED_SMD:LED_2010_5025Metric_Pad1.52x2.65mm_HandSolder"
+		(property "Footprint" "wordclock:LED_OSRAM_DURIS_E2835_HandSolder"
 			(at 242.57 90.17 0)
 			(hide yes)
 			(show_name no)
@@ -6825,6 +7056,17 @@
 		)
 		(property "Description" ""
 			(at 242.57 90.17 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C5210950"
+			(at 242.57 90.17 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -6882,7 +7124,7 @@
 				)
 			)
 		)
-		(property "Value" "LED"
+		(property "Value" "4000K"
 			(at 179.07 53.6575 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6892,7 +7134,7 @@
 				)
 			)
 		)
-		(property "Footprint" "LED_SMD:LED_2010_5025Metric_Pad1.52x2.65mm_HandSolder"
+		(property "Footprint" "wordclock:LED_OSRAM_DURIS_E2835_HandSolder"
 			(at 182.88 52.07 0)
 			(hide yes)
 			(show_name no)
@@ -6916,6 +7158,17 @@
 		)
 		(property "Description" ""
 			(at 182.88 52.07 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C5210950"
+			(at 182.88 52.07 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -6973,7 +7226,7 @@
 				)
 			)
 		)
-		(property "Value" "LED"
+		(property "Value" "4000K"
 			(at 254 104.4575 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6983,7 +7236,7 @@
 				)
 			)
 		)
-		(property "Footprint" "LED_SMD:LED_2010_5025Metric_Pad1.52x2.65mm_HandSolder"
+		(property "Footprint" "wordclock:LED_OSRAM_DURIS_E2835_HandSolder"
 			(at 257.81 102.87 0)
 			(hide yes)
 			(show_name no)
@@ -7007,6 +7260,17 @@
 		)
 		(property "Description" ""
 			(at 257.81 102.87 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C5210950"
+			(at 257.81 102.87 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -7064,7 +7328,7 @@
 				)
 			)
 		)
-		(property "Value" "LED"
+		(property "Value" "4000K"
 			(at 194.31 129.8575 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7074,7 +7338,7 @@
 				)
 			)
 		)
-		(property "Footprint" "LED_SMD:LED_2010_5025Metric_Pad1.52x2.65mm_HandSolder"
+		(property "Footprint" "wordclock:LED_OSRAM_DURIS_E2835_HandSolder"
 			(at 198.12 128.27 0)
 			(hide yes)
 			(show_name no)
@@ -7098,6 +7362,17 @@
 		)
 		(property "Description" ""
 			(at 198.12 128.27 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C5210950"
+			(at 198.12 128.27 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -7155,7 +7430,7 @@
 				)
 			)
 		)
-		(property "Value" "LED"
+		(property "Value" "4000K"
 			(at 238.76 117.1575 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7165,7 +7440,7 @@
 				)
 			)
 		)
-		(property "Footprint" "LED_SMD:LED_2010_5025Metric_Pad1.52x2.65mm_HandSolder"
+		(property "Footprint" "wordclock:LED_OSRAM_DURIS_E2835_HandSolder"
 			(at 242.57 115.57 0)
 			(hide yes)
 			(show_name no)
@@ -7189,6 +7464,17 @@
 		)
 		(property "Description" ""
 			(at 242.57 115.57 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C5210950"
+			(at 242.57 115.57 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -7350,7 +7636,7 @@
 				)
 			)
 		)
-		(property "Value" "LED"
+		(property "Value" "4000K"
 			(at 223.52 142.5575 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7360,7 +7646,7 @@
 				)
 			)
 		)
-		(property "Footprint" "LED_SMD:LED_2010_5025Metric_Pad1.52x2.65mm_HandSolder"
+		(property "Footprint" "wordclock:LED_OSRAM_DURIS_E2835_HandSolder"
 			(at 227.33 140.97 0)
 			(hide yes)
 			(show_name no)
@@ -7384,6 +7670,17 @@
 		)
 		(property "Description" ""
 			(at 227.33 140.97 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C5210950"
+			(at 227.33 140.97 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -7441,7 +7738,7 @@
 				)
 			)
 		)
-		(property "Value" "LED"
+		(property "Value" "4000K"
 			(at 148.59 117.1575 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7451,7 +7748,7 @@
 				)
 			)
 		)
-		(property "Footprint" "LED_SMD:LED_2010_5025Metric_Pad1.52x2.65mm_HandSolder"
+		(property "Footprint" "wordclock:LED_OSRAM_DURIS_E2835_HandSolder"
 			(at 152.4 115.57 0)
 			(hide yes)
 			(show_name no)
@@ -7475,6 +7772,17 @@
 		)
 		(property "Description" ""
 			(at 152.4 115.57 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C5210950"
+			(at 152.4 115.57 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -7532,7 +7840,7 @@
 				)
 			)
 		)
-		(property "Value" "LED"
+		(property "Value" "4000K"
 			(at 179.07 117.1575 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7542,7 +7850,7 @@
 				)
 			)
 		)
-		(property "Footprint" "LED_SMD:LED_2010_5025Metric_Pad1.52x2.65mm_HandSolder"
+		(property "Footprint" "wordclock:LED_OSRAM_DURIS_E2835_HandSolder"
 			(at 182.88 115.57 0)
 			(hide yes)
 			(show_name no)
@@ -7566,6 +7874,17 @@
 		)
 		(property "Description" ""
 			(at 182.88 115.57 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C5210950"
+			(at 182.88 115.57 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -7713,7 +8032,7 @@
 				)
 			)
 		)
-		(property "Value" "LED"
+		(property "Value" "4000K"
 			(at 238.76 53.6575 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7723,7 +8042,7 @@
 				)
 			)
 		)
-		(property "Footprint" "LED_SMD:LED_2010_5025Metric_Pad1.52x2.65mm_HandSolder"
+		(property "Footprint" "wordclock:LED_OSRAM_DURIS_E2835_HandSolder"
 			(at 242.57 52.07 0)
 			(hide yes)
 			(show_name no)
@@ -7747,6 +8066,17 @@
 		)
 		(property "Description" ""
 			(at 242.57 52.07 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C5210950"
+			(at 242.57 52.07 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -7804,7 +8134,7 @@
 				)
 			)
 		)
-		(property "Value" "LED"
+		(property "Value" "4000K"
 			(at 163.83 79.0575 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7814,7 +8144,7 @@
 				)
 			)
 		)
-		(property "Footprint" "LED_SMD:LED_2010_5025Metric_Pad1.52x2.65mm_HandSolder"
+		(property "Footprint" "wordclock:LED_OSRAM_DURIS_E2835_HandSolder"
 			(at 167.64 77.47 0)
 			(hide yes)
 			(show_name no)
@@ -7838,6 +8168,17 @@
 		)
 		(property "Description" ""
 			(at 167.64 77.47 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C5210950"
+			(at 167.64 77.47 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -7895,7 +8236,7 @@
 				)
 			)
 		)
-		(property "Value" "LED"
+		(property "Value" "4000K"
 			(at 179.07 104.4575 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7905,7 +8246,7 @@
 				)
 			)
 		)
-		(property "Footprint" "LED_SMD:LED_2010_5025Metric_Pad1.52x2.65mm_HandSolder"
+		(property "Footprint" "wordclock:LED_OSRAM_DURIS_E2835_HandSolder"
 			(at 182.88 102.87 0)
 			(hide yes)
 			(show_name no)
@@ -7929,6 +8270,17 @@
 		)
 		(property "Description" ""
 			(at 182.88 102.87 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C5210950"
+			(at 182.88 102.87 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -7986,7 +8338,7 @@
 				)
 			)
 		)
-		(property "Value" "LED"
+		(property "Value" "4000K"
 			(at 208.28 104.4575 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7996,7 +8348,7 @@
 				)
 			)
 		)
-		(property "Footprint" "LED_SMD:LED_2010_5025Metric_Pad1.52x2.65mm_HandSolder"
+		(property "Footprint" "wordclock:LED_OSRAM_DURIS_E2835_HandSolder"
 			(at 212.09 102.87 0)
 			(hide yes)
 			(show_name no)
@@ -8020,6 +8372,17 @@
 		)
 		(property "Description" ""
 			(at 212.09 102.87 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C5210950"
+			(at 212.09 102.87 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -8077,7 +8440,7 @@
 				)
 			)
 		)
-		(property "Value" "LED"
+		(property "Value" "4000K"
 			(at 163.83 129.8575 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8087,7 +8450,7 @@
 				)
 			)
 		)
-		(property "Footprint" "LED_SMD:LED_2010_5025Metric_Pad1.52x2.65mm_HandSolder"
+		(property "Footprint" "wordclock:LED_OSRAM_DURIS_E2835_HandSolder"
 			(at 167.64 128.27 0)
 			(hide yes)
 			(show_name no)
@@ -8111,6 +8474,17 @@
 		)
 		(property "Description" ""
 			(at 167.64 128.27 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C5210950"
+			(at 167.64 128.27 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -8258,7 +8632,7 @@
 				)
 			)
 		)
-		(property "Value" "LED"
+		(property "Value" "4000K"
 			(at 194.31 91.7575 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8268,7 +8642,7 @@
 				)
 			)
 		)
-		(property "Footprint" "LED_SMD:LED_2010_5025Metric_Pad1.52x2.65mm_HandSolder"
+		(property "Footprint" "wordclock:LED_OSRAM_DURIS_E2835_HandSolder"
 			(at 198.12 90.17 0)
 			(hide yes)
 			(show_name no)
@@ -8292,6 +8666,17 @@
 		)
 		(property "Description" ""
 			(at 198.12 90.17 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C5210950"
+			(at 198.12 90.17 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -8349,7 +8734,7 @@
 				)
 			)
 		)
-		(property "Value" "LED"
+		(property "Value" "4000K"
 			(at 238.76 66.3575 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8359,7 +8744,7 @@
 				)
 			)
 		)
-		(property "Footprint" "LED_SMD:LED_2010_5025Metric_Pad1.52x2.65mm_HandSolder"
+		(property "Footprint" "wordclock:LED_OSRAM_DURIS_E2835_HandSolder"
 			(at 242.57 64.77 0)
 			(hide yes)
 			(show_name no)
@@ -8383,6 +8768,17 @@
 		)
 		(property "Description" ""
 			(at 242.57 64.77 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C5210950"
+			(at 242.57 64.77 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -8440,7 +8836,7 @@
 				)
 			)
 		)
-		(property "Value" "LED"
+		(property "Value" "4000K"
 			(at 194.31 53.6575 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8450,7 +8846,7 @@
 				)
 			)
 		)
-		(property "Footprint" "LED_SMD:LED_2010_5025Metric_Pad1.52x2.65mm_HandSolder"
+		(property "Footprint" "wordclock:LED_OSRAM_DURIS_E2835_HandSolder"
 			(at 198.12 52.07 0)
 			(hide yes)
 			(show_name no)
@@ -8474,6 +8870,17 @@
 		)
 		(property "Description" ""
 			(at 198.12 52.07 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C5210950"
+			(at 198.12 52.07 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -8531,7 +8938,7 @@
 				)
 			)
 		)
-		(property "Value" "LED"
+		(property "Value" "4000K"
 			(at 179.07 66.3575 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8541,7 +8948,7 @@
 				)
 			)
 		)
-		(property "Footprint" "LED_SMD:LED_2010_5025Metric_Pad1.52x2.65mm_HandSolder"
+		(property "Footprint" "wordclock:LED_OSRAM_DURIS_E2835_HandSolder"
 			(at 182.88 64.77 0)
 			(hide yes)
 			(show_name no)
@@ -8565,6 +8972,17 @@
 		)
 		(property "Description" ""
 			(at 182.88 64.77 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C5210950"
+			(at 182.88 64.77 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -8622,7 +9040,7 @@
 				)
 			)
 		)
-		(property "Value" "LED"
+		(property "Value" "4000K"
 			(at 254 117.1575 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8632,7 +9050,7 @@
 				)
 			)
 		)
-		(property "Footprint" "LED_SMD:LED_2010_5025Metric_Pad1.52x2.65mm_HandSolder"
+		(property "Footprint" "wordclock:LED_OSRAM_DURIS_E2835_HandSolder"
 			(at 257.81 115.57 0)
 			(hide yes)
 			(show_name no)
@@ -8656,6 +9074,17 @@
 		)
 		(property "Description" ""
 			(at 257.81 115.57 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C5210950"
+			(at 257.81 115.57 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -8713,7 +9142,7 @@
 				)
 			)
 		)
-		(property "Value" "LED"
+		(property "Value" "4000K"
 			(at 254 142.5575 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8723,7 +9152,7 @@
 				)
 			)
 		)
-		(property "Footprint" "LED_SMD:LED_2010_5025Metric_Pad1.52x2.65mm_HandSolder"
+		(property "Footprint" "wordclock:LED_OSRAM_DURIS_E2835_HandSolder"
 			(at 257.81 140.97 0)
 			(hide yes)
 			(show_name no)
@@ -8747,6 +9176,17 @@
 		)
 		(property "Description" ""
 			(at 257.81 140.97 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C5210950"
+			(at 257.81 140.97 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -8804,7 +9244,7 @@
 				)
 			)
 		)
-		(property "Value" "LED"
+		(property "Value" "4000K"
 			(at 163.83 66.3575 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8814,7 +9254,7 @@
 				)
 			)
 		)
-		(property "Footprint" "LED_SMD:LED_2010_5025Metric_Pad1.52x2.65mm_HandSolder"
+		(property "Footprint" "wordclock:LED_OSRAM_DURIS_E2835_HandSolder"
 			(at 167.64 64.77 0)
 			(hide yes)
 			(show_name no)
@@ -8838,6 +9278,17 @@
 		)
 		(property "Description" ""
 			(at 167.64 64.77 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C5210950"
+			(at 167.64 64.77 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -8895,7 +9346,7 @@
 				)
 			)
 		)
-		(property "Value" "LED"
+		(property "Value" "4000K"
 			(at 208.28 91.7575 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8905,7 +9356,7 @@
 				)
 			)
 		)
-		(property "Footprint" "LED_SMD:LED_2010_5025Metric_Pad1.52x2.65mm_HandSolder"
+		(property "Footprint" "wordclock:LED_OSRAM_DURIS_E2835_HandSolder"
 			(at 212.09 90.17 0)
 			(hide yes)
 			(show_name no)
@@ -8929,6 +9380,17 @@
 		)
 		(property "Description" ""
 			(at 212.09 90.17 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C5210950"
+			(at 212.09 90.17 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -8986,7 +9448,7 @@
 				)
 			)
 		)
-		(property "Value" "LED"
+		(property "Value" "4000K"
 			(at 148.59 142.5575 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8996,7 +9458,7 @@
 				)
 			)
 		)
-		(property "Footprint" "LED_SMD:LED_2010_5025Metric_Pad1.52x2.65mm_HandSolder"
+		(property "Footprint" "wordclock:LED_OSRAM_DURIS_E2835_HandSolder"
 			(at 152.4 140.97 0)
 			(hide yes)
 			(show_name no)
@@ -9020,6 +9482,17 @@
 		)
 		(property "Description" ""
 			(at 152.4 140.97 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C5210950"
+			(at 152.4 140.97 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -9182,7 +9655,7 @@
 				)
 			)
 		)
-		(property "Value" "LED"
+		(property "Value" "4000K"
 			(at 179.07 142.5575 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9192,7 +9665,7 @@
 				)
 			)
 		)
-		(property "Footprint" "LED_SMD:LED_2010_5025Metric_Pad1.52x2.65mm_HandSolder"
+		(property "Footprint" "wordclock:LED_OSRAM_DURIS_E2835_HandSolder"
 			(at 182.88 140.97 0)
 			(hide yes)
 			(show_name no)
@@ -9216,6 +9689,17 @@
 		)
 		(property "Description" ""
 			(at 182.88 140.97 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C5210950"
+			(at 182.88 140.97 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -9273,7 +9757,7 @@
 				)
 			)
 		)
-		(property "Value" "LED"
+		(property "Value" "4000K"
 			(at 194.31 142.5575 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9283,7 +9767,7 @@
 				)
 			)
 		)
-		(property "Footprint" "LED_SMD:LED_2010_5025Metric_Pad1.52x2.65mm_HandSolder"
+		(property "Footprint" "wordclock:LED_OSRAM_DURIS_E2835_HandSolder"
 			(at 198.12 140.97 0)
 			(hide yes)
 			(show_name no)
@@ -9307,6 +9791,17 @@
 		)
 		(property "Description" ""
 			(at 198.12 140.97 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C5210950"
+			(at 198.12 140.97 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -9364,7 +9859,7 @@
 				)
 			)
 		)
-		(property "Value" "LED"
+		(property "Value" "4000K"
 			(at 148.59 91.7575 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9374,7 +9869,7 @@
 				)
 			)
 		)
-		(property "Footprint" "LED_SMD:LED_2010_5025Metric_Pad1.52x2.65mm_HandSolder"
+		(property "Footprint" "wordclock:LED_OSRAM_DURIS_E2835_HandSolder"
 			(at 152.4 90.17 0)
 			(hide yes)
 			(show_name no)
@@ -9398,6 +9893,17 @@
 		)
 		(property "Description" ""
 			(at 152.4 90.17 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C5210950"
+			(at 152.4 90.17 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -9455,7 +9961,7 @@
 				)
 			)
 		)
-		(property "Value" "LED"
+		(property "Value" "4000K"
 			(at 223.52 53.6575 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9465,7 +9971,7 @@
 				)
 			)
 		)
-		(property "Footprint" "LED_SMD:LED_2010_5025Metric_Pad1.52x2.65mm_HandSolder"
+		(property "Footprint" "wordclock:LED_OSRAM_DURIS_E2835_HandSolder"
 			(at 227.33 52.07 0)
 			(hide yes)
 			(show_name no)
@@ -9489,6 +9995,17 @@
 		)
 		(property "Description" ""
 			(at 227.33 52.07 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C5210950"
+			(at 227.33 52.07 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -9546,7 +10063,7 @@
 				)
 			)
 		)
-		(property "Value" "LED"
+		(property "Value" "4000K"
 			(at 194.31 104.4575 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9556,7 +10073,7 @@
 				)
 			)
 		)
-		(property "Footprint" "LED_SMD:LED_2010_5025Metric_Pad1.52x2.65mm_HandSolder"
+		(property "Footprint" "wordclock:LED_OSRAM_DURIS_E2835_HandSolder"
 			(at 198.12 102.87 0)
 			(hide yes)
 			(show_name no)
@@ -9580,6 +10097,17 @@
 		)
 		(property "Description" ""
 			(at 198.12 102.87 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C5210950"
+			(at 198.12 102.87 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -9637,7 +10165,7 @@
 				)
 			)
 		)
-		(property "Value" "LED"
+		(property "Value" "4000K"
 			(at 254 79.0575 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9647,7 +10175,7 @@
 				)
 			)
 		)
-		(property "Footprint" "LED_SMD:LED_2010_5025Metric_Pad1.52x2.65mm_HandSolder"
+		(property "Footprint" "wordclock:LED_OSRAM_DURIS_E2835_HandSolder"
 			(at 257.81 77.47 0)
 			(hide yes)
 			(show_name no)
@@ -9671,6 +10199,17 @@
 		)
 		(property "Description" ""
 			(at 257.81 77.47 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C5210950"
+			(at 257.81 77.47 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -9728,7 +10267,7 @@
 				)
 			)
 		)
-		(property "Value" "LED"
+		(property "Value" "4000K"
 			(at 148.59 129.8575 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9738,7 +10277,7 @@
 				)
 			)
 		)
-		(property "Footprint" "LED_SMD:LED_2010_5025Metric_Pad1.52x2.65mm_HandSolder"
+		(property "Footprint" "wordclock:LED_OSRAM_DURIS_E2835_HandSolder"
 			(at 152.4 128.27 0)
 			(hide yes)
 			(show_name no)
@@ -9762,6 +10301,17 @@
 		)
 		(property "Description" ""
 			(at 152.4 128.27 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C5210950"
+			(at 152.4 128.27 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -9819,7 +10369,7 @@
 				)
 			)
 		)
-		(property "Value" "LED"
+		(property "Value" "4000K"
 			(at 238.76 104.4575 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9829,7 +10379,7 @@
 				)
 			)
 		)
-		(property "Footprint" "LED_SMD:LED_2010_5025Metric_Pad1.52x2.65mm_HandSolder"
+		(property "Footprint" "wordclock:LED_OSRAM_DURIS_E2835_HandSolder"
 			(at 242.57 102.87 0)
 			(hide yes)
 			(show_name no)
@@ -9853,6 +10403,17 @@
 		)
 		(property "Description" ""
 			(at 242.57 102.87 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C5210950"
+			(at 242.57 102.87 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -9910,7 +10471,7 @@
 				)
 			)
 		)
-		(property "Value" "LED"
+		(property "Value" "4000K"
 			(at 223.52 104.4575 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9920,7 +10481,7 @@
 				)
 			)
 		)
-		(property "Footprint" "LED_SMD:LED_2010_5025Metric_Pad1.52x2.65mm_HandSolder"
+		(property "Footprint" "wordclock:LED_OSRAM_DURIS_E2835_HandSolder"
 			(at 227.33 102.87 0)
 			(hide yes)
 			(show_name no)
@@ -9944,6 +10505,17 @@
 		)
 		(property "Description" ""
 			(at 227.33 102.87 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C5210950"
+			(at 227.33 102.87 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -10001,7 +10573,7 @@
 				)
 			)
 		)
-		(property "Value" "LED"
+		(property "Value" "4000K"
 			(at 238.76 129.8575 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10011,7 +10583,7 @@
 				)
 			)
 		)
-		(property "Footprint" "LED_SMD:LED_2010_5025Metric_Pad1.52x2.65mm_HandSolder"
+		(property "Footprint" "wordclock:LED_OSRAM_DURIS_E2835_HandSolder"
 			(at 242.57 128.27 0)
 			(hide yes)
 			(show_name no)
@@ -10035,6 +10607,17 @@
 		)
 		(property "Description" ""
 			(at 242.57 128.27 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C5210950"
+			(at 242.57 128.27 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -10196,7 +10779,7 @@
 				)
 			)
 		)
-		(property "Value" "LED"
+		(property "Value" "4000K"
 			(at 179.07 79.0575 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10206,7 +10789,7 @@
 				)
 			)
 		)
-		(property "Footprint" "LED_SMD:LED_2010_5025Metric_Pad1.52x2.65mm_HandSolder"
+		(property "Footprint" "wordclock:LED_OSRAM_DURIS_E2835_HandSolder"
 			(at 182.88 77.47 0)
 			(hide yes)
 			(show_name no)
@@ -10230,6 +10813,17 @@
 		)
 		(property "Description" ""
 			(at 182.88 77.47 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C5210950"
+			(at 182.88 77.47 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -10287,7 +10881,7 @@
 				)
 			)
 		)
-		(property "Value" "LED"
+		(property "Value" "4000K"
 			(at 223.52 129.8575 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10297,7 +10891,7 @@
 				)
 			)
 		)
-		(property "Footprint" "LED_SMD:LED_2010_5025Metric_Pad1.52x2.65mm_HandSolder"
+		(property "Footprint" "wordclock:LED_OSRAM_DURIS_E2835_HandSolder"
 			(at 227.33 128.27 0)
 			(hide yes)
 			(show_name no)
@@ -10321,6 +10915,17 @@
 		)
 		(property "Description" ""
 			(at 227.33 128.27 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C5210950"
+			(at 227.33 128.27 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -10378,7 +10983,7 @@
 				)
 			)
 		)
-		(property "Value" "LED"
+		(property "Value" "4000K"
 			(at 179.07 129.8575 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10388,7 +10993,7 @@
 				)
 			)
 		)
-		(property "Footprint" "LED_SMD:LED_2010_5025Metric_Pad1.52x2.65mm_HandSolder"
+		(property "Footprint" "wordclock:LED_OSRAM_DURIS_E2835_HandSolder"
 			(at 182.88 128.27 0)
 			(hide yes)
 			(show_name no)
@@ -10412,6 +11017,17 @@
 		)
 		(property "Description" ""
 			(at 182.88 128.27 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C5210950"
+			(at 182.88 128.27 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -10469,7 +11085,7 @@
 				)
 			)
 		)
-		(property "Value" "LED"
+		(property "Value" "4000K"
 			(at 163.83 142.5575 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10479,7 +11095,7 @@
 				)
 			)
 		)
-		(property "Footprint" "LED_SMD:LED_2010_5025Metric_Pad1.52x2.65mm_HandSolder"
+		(property "Footprint" "wordclock:LED_OSRAM_DURIS_E2835_HandSolder"
 			(at 167.64 140.97 0)
 			(hide yes)
 			(show_name no)
@@ -10503,6 +11119,17 @@
 		)
 		(property "Description" ""
 			(at 167.64 140.97 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C5210950"
+			(at 167.64 140.97 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -10560,7 +11187,7 @@
 				)
 			)
 		)
-		(property "Value" "LED"
+		(property "Value" "4000K"
 			(at 163.83 53.6575 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10570,7 +11197,7 @@
 				)
 			)
 		)
-		(property "Footprint" "LED_SMD:LED_2010_5025Metric_Pad1.52x2.65mm_HandSolder"
+		(property "Footprint" "wordclock:LED_OSRAM_DURIS_E2835_HandSolder"
 			(at 167.64 52.07 0)
 			(hide yes)
 			(show_name no)
@@ -10594,6 +11221,17 @@
 		)
 		(property "Description" ""
 			(at 167.64 52.07 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C5210950"
+			(at 167.64 52.07 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -10651,7 +11289,7 @@
 				)
 			)
 		)
-		(property "Value" "LED"
+		(property "Value" "4000K"
 			(at 223.52 66.3575 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10661,7 +11299,7 @@
 				)
 			)
 		)
-		(property "Footprint" "LED_SMD:LED_2010_5025Metric_Pad1.52x2.65mm_HandSolder"
+		(property "Footprint" "wordclock:LED_OSRAM_DURIS_E2835_HandSolder"
 			(at 227.33 64.77 0)
 			(hide yes)
 			(show_name no)
@@ -10685,6 +11323,17 @@
 		)
 		(property "Description" ""
 			(at 227.33 64.77 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C5210950"
+			(at 227.33 64.77 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -10742,7 +11391,7 @@
 				)
 			)
 		)
-		(property "Value" "LED"
+		(property "Value" "4000K"
 			(at 148.59 66.3575 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10752,7 +11401,7 @@
 				)
 			)
 		)
-		(property "Footprint" "LED_SMD:LED_2010_5025Metric_Pad1.52x2.65mm_HandSolder"
+		(property "Footprint" "wordclock:LED_OSRAM_DURIS_E2835_HandSolder"
 			(at 152.4 64.77 0)
 			(hide yes)
 			(show_name no)
@@ -10776,6 +11425,17 @@
 		)
 		(property "Description" ""
 			(at 152.4 64.77 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C5210950"
+			(at 152.4 64.77 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -10992,7 +11652,7 @@
 				)
 			)
 		)
-		(property "Value" "LED"
+		(property "Value" "4000K"
 			(at 254 91.7575 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11002,7 +11662,7 @@
 				)
 			)
 		)
-		(property "Footprint" "LED_SMD:LED_2010_5025Metric_Pad1.52x2.65mm_HandSolder"
+		(property "Footprint" "wordclock:LED_OSRAM_DURIS_E2835_HandSolder"
 			(at 257.81 90.17 0)
 			(hide yes)
 			(show_name no)
@@ -11026,6 +11686,17 @@
 		)
 		(property "Description" ""
 			(at 257.81 90.17 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C5210950"
+			(at 257.81 90.17 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -11083,7 +11754,7 @@
 				)
 			)
 		)
-		(property "Value" "LED"
+		(property "Value" "4000K"
 			(at 208.28 66.3575 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11093,7 +11764,7 @@
 				)
 			)
 		)
-		(property "Footprint" "LED_SMD:LED_2010_5025Metric_Pad1.52x2.65mm_HandSolder"
+		(property "Footprint" "wordclock:LED_OSRAM_DURIS_E2835_HandSolder"
 			(at 212.09 64.77 0)
 			(hide yes)
 			(show_name no)
@@ -11117,6 +11788,17 @@
 		)
 		(property "Description" ""
 			(at 212.09 64.77 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C5210950"
+			(at 212.09 64.77 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -11174,7 +11856,7 @@
 				)
 			)
 		)
-		(property "Value" "LED"
+		(property "Value" "4000K"
 			(at 163.83 104.4575 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11184,7 +11866,7 @@
 				)
 			)
 		)
-		(property "Footprint" "LED_SMD:LED_2010_5025Metric_Pad1.52x2.65mm_HandSolder"
+		(property "Footprint" "wordclock:LED_OSRAM_DURIS_E2835_HandSolder"
 			(at 167.64 102.87 0)
 			(hide yes)
 			(show_name no)
@@ -11208,6 +11890,17 @@
 		)
 		(property "Description" ""
 			(at 167.64 102.87 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C5210950"
+			(at 167.64 102.87 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -11265,7 +11958,7 @@
 				)
 			)
 		)
-		(property "Value" "LED"
+		(property "Value" "4000K"
 			(at 148.59 53.6575 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11275,7 +11968,7 @@
 				)
 			)
 		)
-		(property "Footprint" "LED_SMD:LED_2010_5025Metric_Pad1.52x2.65mm_HandSolder"
+		(property "Footprint" "wordclock:LED_OSRAM_DURIS_E2835_HandSolder"
 			(at 152.4 52.07 0)
 			(hide yes)
 			(show_name no)
@@ -11299,6 +11992,17 @@
 		)
 		(property "Description" ""
 			(at 152.4 52.07 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C5210950"
+			(at 152.4 52.07 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
