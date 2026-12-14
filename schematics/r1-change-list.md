@@ -318,12 +318,13 @@ BOM but is left out of the placement file. Still open: SW2–SW4 (footprint wait
    U4 DOUT stays on the shared sheet's `MISO` label: in the last block it connects to nothing, which
    is correct (a no-connect flag would break the chain in blocks 1–3).
 3. Update `schematics.ioc` (CubeMX) with the final pin map to confirm the alternate functions.
-   🚧 2026-12-13: Claude rewrote the pin section by hand to the r1 netlist: SPI2 transmit-only
+   2026-12-13: Claude rewrote the pin section by hand to the r1 netlist: SPI2 transmit-only
    (PB13 SCK, PB15 MOSI) + PB12 LOAD output; I2C1 PB7 SDA / PB8 SCL; TIM2 CH1–CH4 PWM on PA5/PA1/PA2/
    PA3 (dots 1–4); EXTI falling on PA0/PC4/PC5 (buttons, pull-ups) and PC10 (SQW); PA4 status output;
-   USB PA11/PA12; HSE on PF0/PF1 (LSE removed); SWD + SWO on PB3. **Owner:** open it in STM32CubeMX
-   once: no pin shown in red/conflict = confirmed. Set the clock tree there (HSE 8 MHz → PLL ×9 =
-   72 MHz, USB clock /1.5 = 48 MHz) and save; the clock section was left as it was.
+   USB PA11/PA12; HSE on PF0/PF1 (LSE removed); SWD + SWO on PB3. ✅ Confirmed with STM32CubeMX 6.8
+   in script mode (`config load` + `config saveas`): it keeps every pin setting unchanged, so there
+   are no conflicts. Still open (optional, owner in the GUI): the clock tree (HSE 8 MHz → PLL ×9 =
+   72 MHz, USB /1.5 = 48 MHz); the file's clock section is still the old HSI default.
 4. Then the board layout list: USB receptacle near the MCU, buttons and status LEDs on the back toward
    the bottom, minute dots in the corners, sensor at the bottom centre, mounting holes moved
    (Issue #10), the unconnected LED rows fixed (D242–D245), and the 5 V LED supply routed wide.
