@@ -4580,7 +4580,7 @@
 				)
 			)
 		)
-		(property "Value" "USB_C_Receptacle_USB2.0_16P"
+		(property "Value" "TYPE-C-31-M-12"
 			(at 27.94 22.86 0)
 			(show_name no)
 			(do_not_autoplace no)
